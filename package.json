@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc.9",
+    "axios": "^1.13.2",
+    "cheerio": "^1.1.2",
+    "google-translate-api-x": "^10.7.2",
+    "groq-sdk": "^0.37.0",
+    "moment-timezone": "^0.6.0",
+    "node-cron": "^4.2.1",
+    "pdf-parse": "^2.4.5",
+    "pino": "^10.1.0",
+    "puppeteer": "^24.32.1",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "qrcode-terminal": "^0.12.0",
+    "tesseract.js": "^6.0.1",
+    "wa-sticker-formatter": "^4.4.4",
+    "xlsx": "^0.18.5",
+    "yt-search": "^2.13.1"
+  }
+}
