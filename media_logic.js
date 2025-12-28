@@ -326,7 +326,7 @@ async function handleVideo(sock, from, text, isOwner) {
         const video = search.all[0];
         if (!video) return sock.sendMessage(from, { text: "❌ Video Not Found.", edit: initMsg.key });
 
-        if (!isOwner && video.seconds > 1800) return sock.sendMessage(from, { text: "⚠️ Video too long (Max 30 mins).", edit: initMsg.key });
+        if (!isOwner && video.seconds > 3600) return sock.sendMessage(from, { text: "⚠️ Video too long (Max 60 mins).", edit: initMsg.key });
 
         const fileName = `yt_${video.videoId}.mp4`;
         const cachedFile = checkCache(fileName, CONFIG.FILES.videoCacheDir);
