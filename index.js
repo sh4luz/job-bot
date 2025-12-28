@@ -356,24 +356,29 @@ if (mongoose.connection.readyState !== 1) {
         retryRequestDelayMs: 5000,
         syncFullHistory: false 
     });
-
-    // 🔴 PAIRING CODE LOGIC (මෙතනට අලුතෙන් එකතු වේ)
+// 🔴 PAIRING CODE LOGIC (Updated Config Version)
     if (!sock.authState.creds.registered) {
-        // 👇 ඔයාගේ නම්බර් එක මෙතනට දාන්න
-        const phoneNumber = "94761358233"; 
         
-        console.log("⏳ Waiting for Pairing Code...");
-        setTimeout(async () => {
-            try {
-                let code = await sock.requestPairingCode(phoneNumber);
-                code = code?.match(/.{1,4}/g)?.join("-") || code;
-                console.log("\n==================================================");
-                console.log("🔐 YOUR PAIRING CODE:  " + code);
-                console.log("==================================================\n");
-            } catch (err) {
-                console.log("❌ Pairing Code Error: ", err);
-            }
-        }, 5000);
+        // 🔥 Config එකෙන් නම්බර් එක ගන්නවා
+        const phoneNumber = CONFIG.PAIRING_NUMBER;
+
+        if (!phoneNumber) {
+            console.log("⚠️ Pairing Number not found in config.js! Please add PAIRING_NUMBER.");
+        } else {
+            console.log(`⏳ Waiting for Pairing Code for: ${phoneNumber}`);
+            
+            setTimeout(async () => {
+                try {
+                    let code = await sock.requestPairingCode(phoneNumber);
+                    code = code?.match(/.{1,4}/g)?.join("-") || code;
+                    console.log("\n==================================================");
+                    console.log("🔐 YOUR PAIRING CODE:  " + code);
+                    console.log("==================================================\n");
+                } catch (err) {
+                    console.log("❌ Pairing Code Error: ", err);
+                }
+            }, 5000);
+        }
     }
 
 
@@ -1325,4 +1330,5 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
