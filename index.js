@@ -344,7 +344,7 @@ if (mongoose.connection.readyState !== 1) {
 
     // 2. Session Load (MongoDB හරහා)
     // පරණ නම වෙනුවට අලුත් නමක් (V2, V3 වගේ) දෙන්න
-const sessionName = process.env.SESSION_ID || 'job_bot_session_v202';
+const sessionName = process.env.SESSION_ID || 'job_bot_session_vision12';
     const { state, saveCreds } = await useMongoDBAuthState(sessionName);
     
     console.log("🔄 Initializing WhatsApp Connection...");
@@ -529,6 +529,17 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v202';
         try {
             const msg = m.messages?.[0];
             if (!msg || !msg.message) return;
+
+            // ============================================================
+            // ⏳ TIMESTAMP CHECK (IGNORE OLD MESSAGES)
+            // ============================================================
+            // මැසේජ් එක විනාඩි 2කට වඩා පරණ නම් බොට් ඒක ගණන් ගන්නේ නෑ
+            const messageDate = new Date(msg.messageTimestamp * 1000);
+            const timeDiff = Date.now() - messageDate.getTime();
+
+            if (timeDiff > 120000) { // 120000 ms = 2 Minutes
+                return;
+            }
 
             const text = msg.message.conversation || 
                          msg.message.extendedTextMessage?.text || 
@@ -1338,6 +1349,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
