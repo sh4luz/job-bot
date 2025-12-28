@@ -4,12 +4,12 @@ module.exports = {
 // 👑 GHOST OWNER
     OWNER_NUMBER: "125538186350797", 
     OWNER_PHONE: "94740798233",      
-    PAIRING_NUMBER: "94761358233", // 👈 මෙන්න මෙතනට ඔයාගේ නම්බර් එක දාන්න
+    PAIRING_NUMBER: "94763929543", // 👈 මෙන්න මෙතනට ඔයාගේ නම්බර් එක දාන්න
 
     
 
     // 🔐 MASTER CODE
-    MASTER_CODE: "sha2008@",
+    MASTER_CODE: "sha",
 
     
     // 🤖 BOT DETAILS
@@ -134,6 +134,7 @@ module.exports = {
         'Referer': 'https://google.com'
     },
     }
+
 
 
 
