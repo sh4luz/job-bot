@@ -4,7 +4,7 @@ module.exports = {
 // 👑 GHOST OWNER
     OWNER_NUMBER: "125538186350797", 
     OWNER_PHONE: "94740798233",      
-
+    PAIRING_NUMBER: "94761358233", // 👈 මෙන්න මෙතනට ඔයාගේ නම්බර් එක දාන්න
 
     
 
@@ -134,3 +134,4 @@ MONGO_URL: 'mongodb+srv://AgentZalu_db_user:kwLaJXzs3xdvAbKh@cluster0.wrm9huq.mo
         'Referer': 'https://google.com'
     },
     }
+
