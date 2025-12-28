@@ -1259,25 +1259,31 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
     });
 }
 
-// 🧹 AUTO CLEANUP (Every 2 Minutes)
+// 🧹 AUTO CLEANUP (Optimized & Safe)
     setInterval(() => {
         const now = Date.now();
-        const LIFETIME = 1 * 60 * 1000; // 🔥 විනාඩි 5 තිබ්බ එක විනාඩි 1 කලා
+        // 🔥 මෙන්න මේක විනාඩි 3ක් (හෝ 5ක්) කරන්න. 
+        // 1 දැම්මොත් ඔයා කිව්වා වගේ ලොකු ෆයිල් බාගෙට මැකෙයි.
+        const LIFETIME = 3 * 60 * 1000; 
 
         for (const id in global.MESSAGE_STORE) {
             if (now - global.MESSAGE_STORE[id].time > LIFETIME) {
                 const filePath = global.MESSAGE_STORE[id].path;
                 
                 // ෆයිල් එක Disk එකෙන් මකනවා
-                if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+                if (fs.existsSync(filePath)) {
+                    try {
+                        fs.unlinkSync(filePath);
+                    } catch (e) {
+                        console.log("Cleanup Error (File might be in use):", e.message);
+                    }
+                }
                 
                 // RAM එකෙන් මකනවා
                 delete global.MESSAGE_STORE[id];
             }
         }
-    }, 2 * 60 * 1000); // හැම විනාඩි 2කට සැරයක් Check කරනවා
-
-
+    }, 1 * 60 * 1000); // හැම විනාඩියකට සැරයක්ම Check කරනවා (මේක වෙනස් කරන්න එපා)
 // ============================================================
 // ⏰ SCHEDULED TASKS
 // ============================================================
@@ -1332,6 +1338,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
