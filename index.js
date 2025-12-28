@@ -515,19 +515,28 @@ if (mongoose.connection.readyState !== 1) {
     
     sock.ev.on('messages.upsert', async (m) => {
         try {
-            // ============================================================
-            // 🟢 1. මූලික මැසේජ් එක සහ TEXT/MEDIA හඳුනාගැනීම
-            // ============================================================
             const msg = m.messages?.[0];
             if (!msg || !msg.message) return;
 
-            // ... (Text සහ Media හඳුනාගැනීමේ කෝඩ් ටික මෙතන තියෙන්න දෙන්න) ...
+            const text = msg.message.conversation || 
+                         msg.message.extendedTextMessage?.text || 
+                         msg.message.imageMessage?.caption || 
+                         msg.message.videoMessage?.caption || 
+                         '';
 
-        const from = msg.key?.remoteJid;
-        if (!from) return;
+            // 2. මෙන්න Loop නවත්වන කෑල්ල (මේක ඊළඟටම තියෙන්න ඕනේ)
+            // බොට් යවන මැසේජ් වලට රිප්ලයි කරන්නේ නෑ, හැබැයි Command (.menu) ගැහුවොත් වැඩ.
+            if (msg.key.fromMe && !text.startsWith('.')) {
+                return;
+            }
 
-        const isGroup = from.endsWith('@g.us');
+            const from = msg.key.remoteJid;
+            if (from && from.includes('@newsletter')) return;
 
+            // ============================================================
+            
+            // ... (මෙතනින් එහාට ඔයාගේ පරණ කෝඩ් එකේ senderNum, isOwner, isVip හදන කොටස් දිගටම තියාගන්න) ...
+        const isGroup = from.endsWith('@g.us');   
         // 🔥 FIX: isVip සහ Owner කලින්ම Define කරගන්න
         const senderJid = msg.key.participant || from;
         const senderNum = cleanNum(senderJid.split('@')[0]);
@@ -539,12 +548,7 @@ if (mongoose.connection.readyState !== 1) {
             ? vipNumbers.map(v => cleanNum(v)).includes(senderNum)
             : cleanNum(vipNumbers) === senderNum;
 
-            // Text එක හදාගන්නවා
-            const text = msg.message.conversation || 
-                         msg.message.extendedTextMessage?.text || 
-                         msg.message.imageMessage?.caption || 
-                         msg.message.videoMessage?.caption || 
-                         '';
+           
 
             // Media එක හදාගන්නවා (ViewOnce / 1-Time එක්කම)
             const isMedia = !!(
