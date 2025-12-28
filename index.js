@@ -337,7 +337,8 @@ if (mongoose.connection.readyState !== 1) {
     // ... ඉතිරි කේතය
 
     // 2. Session Load (MongoDB හරහා)
-    const sessionName = process.env.SESSION_ID || 'auth_info_baileys';
+    // පරණ නම වෙනුවට අලුත් නමක් (V2, V3 වගේ) දෙන්න
+const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
     const { state, saveCreds } = await useMongoDBAuthState(sessionName);
     
     console.log("🔄 Initializing WhatsApp Connection...");
@@ -1330,5 +1331,6 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
