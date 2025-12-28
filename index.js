@@ -781,9 +781,10 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
 
             dMsg = dMsg.replace('{{LINK}}', CONFIG.CHANNEL_LINK);
 
-            return await sock.sendMessage(from, { text: dMsg });
-
-        }
+            return await sock.sendMessage(from, { 
+                image: { url: CONFIG.MENU_IMAGE }, // Config එකෙන් ෆොටෝ එක ගනී
+                caption: dMsg 
+            });
         
 
         //============================================================
@@ -825,9 +826,10 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
 
                     menu = menu.replace('{{SYSTEM_STATUS}}', SETTINGS.system ? '✅':'❌');
                     menu = menu.replace('{{LINK}}', CONFIG.CHANNEL_LINK);
-                    return sock.sendMessage(from, { text: menu });
-                }
-
+                   return sock.sendMessage(from, { 
+                        image: { url: CONFIG.MENU_IMAGE }, 
+                        caption: menu 
+                    });
                 // B. GROUP GLOBAL PANEL DISPLAY LOGIC
                 if (parts[1] === 'group' || parts[2] === 'group') {
                       let subCmd = isOwner ? parts[2] : parts[3];
@@ -1331,6 +1333,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
