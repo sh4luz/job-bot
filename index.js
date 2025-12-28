@@ -1118,6 +1118,30 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
                 }
             }
 
+            // 🔥 3. VIDEO LOGIC (.sv) - (දැන් මේක Groups වලත් වැඩ!)
+            const isVideoRequest = /^\.?\s*sv\b/i.test(text);
+
+            if (isVideoRequest) {
+                if (SETTINGS.media && SETTINGS.video) {
+                    // 🔥 CHECK LIMIT
+                    if (!isVip && !isOwner) {
+                        const todayUsage = VIDEO_USAGE[senderNum] || 0;
+                        if (todayUsage >= 5) {
+                            return await sock.sendMessage(from, { 
+                                text: `⛔ *Daily Limit Exceeded*\n\nඔබ අද දිනට අදාළ වීඩියෝ 5 ලබාගෙන ඇත. හෙට නැවත උත්සාහ කරන්න.\n\n(VIP අයට Limit නැත).` 
+                            });
+                        }
+                        // Increment Usage
+                        VIDEO_USAGE[senderNum] = todayUsage + 1;
+                        saveUsage();
+                    }
+                    // Proceed to Download
+                    return await mediaBot.handleVideo(silentSock, from, text, isVip);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Video downloading is currently turned OFF by Owner." });
+                }
+            }
+            
             // --- B. MEDIA HANDLING (Inbox Only - Group is handled by group_logic now) ---
             if (!from.endsWith('@g.us')) {
                 // Check for Video Command (.sv)
@@ -1333,6 +1357,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
