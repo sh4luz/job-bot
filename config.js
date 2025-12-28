@@ -18,8 +18,8 @@ module.exports = {
     CHANNEL_LINK: "https://whatsapp.com/channel/0029Vb6o3EiGJP8CoA3Olr28",
     FOOTER: "\n\n⚡ Powered by sh4lu_z ⚡",
     
-MONGO_URL: 'mongodb+srv://AgentZalu_db_user:kwLaJXzs3xdvAbKh@cluster0.wrm9huq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0',
-  
+    MONGO_URL: 'mongodb+srv://AgentZalu_db_user:kwLaJXzs3xdvAbKh@cluster0.wrm9huq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0',
+    MENU_IMAGE: "https://i.imgur.com/P7s34Hk.jpeg",
 
     // 📁 FILES & FOLDERS
     FILES: {
@@ -134,4 +134,5 @@ MONGO_URL: 'mongodb+srv://AgentZalu_db_user:kwLaJXzs3xdvAbKh@cluster0.wrm9huq.mo
         'Referer': 'https://google.com'
     },
     }
+
 
