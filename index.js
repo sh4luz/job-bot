@@ -1070,20 +1070,21 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
             return;
         }
 
-       // ============================================================
+      // ============================================================
         // 🔥 NEW GROUP LOGIC CONNECTION
         // ============================================================
         if (from.endsWith('@g.us')) {
-            // Passing silentSock here ensuring Ghost Mode in Group Logic too
+            // Group Logic එක මෙතනින් රන් වෙනවා
             await groupBot.handleGroupLogic(silentSock, msg, text, senderJid, from, isOwner);
         }
 
         // ============================================================
-        // 🚀 QUEUE TASKS (FINAL FIXED VERSION)
+        // 🚀 QUEUE TASKS (ALL FEATURES UNLOCKED - WORKS EVERYWHERE)
         // ============================================================
         const queueTask = async () => {
 
-            // 1. MOVIE
+            // 1. MOVIE DOWNLOADER
+            // -------------------
             const isMovieCmd = text.toLowerCase().startsWith('.movie');
             const isNumReply = text.match(/^\d+$/) && msg.message.extendedTextMessage?.contextInfo?.quotedMessage;
 
@@ -1096,14 +1097,17 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
                  }
             }
 
-            // 2. STICKER
+            // 2. STICKER (Works Everywhere)
+            // -----------------------------
             const isSticker = text.toLowerCase().startsWith('.sticker') || (msg.message.imageMessage && text.toLowerCase().includes('sticker'));
+            
             if (isSticker) { 
                 if (SETTINGS.sticker) return await stickerBot.handleSticker(silentSock, msg, from, senderNum);
                 else return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Sticker feature is OFF." });
             }
 
-            // 3. VIDEO (.sv)
+            // 3. VIDEO LOGIC (.sv) (Works Everywhere)
+            // ---------------------------------------
             const isVideoRequest = /^\.?\s*sv\b/i.test(text);
             if (isVideoRequest) {
                 if (SETTINGS.media && SETTINGS.video) {
@@ -1118,7 +1122,8 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
                 } else return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Video downloading is OFF." });
             }
 
-            // 4. OTHER MEDIA (Song, Weather, Links)
+            // 4. SONG, WEATHER & LINKS (Works Everywhere)
+            // -------------------------------------------
             const isSongRequest = /^\.?\s*ss\b/i.test(text);
             const isWeatherRequest = /^\.?\s*weather\b/i.test(text);
             const isTiktokLink = text.includes('tiktok.com');
@@ -1272,6 +1277,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
