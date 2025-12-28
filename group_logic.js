@@ -455,7 +455,11 @@ _Type any command above to toggle or execute._
             caption: menuText 
         });
         
+      
         await sock.sendMessage(from, { text: "📩 *Dashboard Sent!* Please check your inbox." });
+
+    }
+    
     // ---------------------------------------------------
     // 🌍 PUBLIC COMMANDS
     // ---------------------------------------------------
