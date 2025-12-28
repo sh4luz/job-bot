@@ -1264,7 +1264,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v111';
         const now = Date.now();
         // 🔥 මෙන්න මේක විනාඩි 3ක් (හෝ 5ක්) කරන්න. 
         // 1 දැම්මොත් ඔයා කිව්වා වගේ ලොකු ෆයිල් බාගෙට මැකෙයි.
-        const LIFETIME = 3 * 60 * 1000; 
+        const LIFETIME = 5 * 60 * 1000; 
 
         for (const id in global.MESSAGE_STORE) {
             if (now - global.MESSAGE_STORE[id].time > LIFETIME) {
@@ -1338,6 +1338,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
