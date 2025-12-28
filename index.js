@@ -91,7 +91,7 @@ global.MESSAGE_STORE = {};
 let dynamicSecretCode = "WAITING";
 let MESSAGE_QUEUE = [];
 let ACTIVE_PROCESSES = 0;
-const MAX_CONCURRENT = 3; 
+const MAX_CONCURRENT = 2; 
 
 // ============================================================
 // 📂 FILE SYSTEM INITIALIZATION
@@ -221,17 +221,14 @@ function addToQueue(sock, from, isPriority, taskFunction) {
     }
     processQueue();
 }
-// 📥 MEDIA DOWNLOADER (FIXED)
+// ============================================================
+// 📥 OPTIMIZED MEDIA DOWNLOADER (STREAM METHOD - LOW RAM)
+// ============================================================
 async function saveMediaToDisk(mediaMsg, type) {
     try {
         const stream = await downloadContentFromMessage(mediaMsg, type);
-        let buffer = Buffer.from([]);
         
-        for await (const chunk of stream) {
-            buffer = Buffer.concat([buffer, chunk]);
-        }
-        
-        // 🔥 FIX: File Extension Logic එක නිවැරදි කිරීම
+        // ෆයිල් එකේ නම හදාගැනීම
         const ext = type === 'image' ? 'jpg' : 
                     type === 'video' ? 'mp4' : 
                     type === 'audio' ? 'mp3' : 
@@ -239,11 +236,20 @@ async function saveMediaToDisk(mediaMsg, type) {
                     
         const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${ext}`;
         const filePath = path.join(CONFIG.FILES.mediaCacheDir, fileName);
-        
-        fs.writeFileSync(filePath, buffer);
+
+        // 🔥 RAM එක පිරෙන්නේ නැති වෙන්න කෙලින්ම Disk එකට ලියනවා (Write Stream)
+        const writeStream = fs.createWriteStream(filePath);
+
+        await new Promise((resolve, reject) => {
+            stream.pipe(writeStream); // Data ටික බටයක් වගේ Disk එකට යවනවා
+            stream.on('end', resolve); // ඉවර වුනාම
+            stream.on('error', reject); // එරර් එකක් ආවොත්
+            writeStream.on('error', reject);
+        });
+
         return filePath;
     } catch (e) {
-        console.error("Download Error:", e);
+        console.error("❌ Download Error (Stream):", e);
         return null;
     }
 }
@@ -1256,7 +1262,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
 // 🧹 AUTO CLEANUP (Every 2 Minutes)
     setInterval(() => {
         const now = Date.now();
-        const LIFETIME = 5 * 60 * 1000; // විනාඩි 5
+        const LIFETIME = 1 * 60 * 1000; // 🔥 විනාඩි 5 තිබ්බ එක විනාඩි 1 කලා
 
         for (const id in global.MESSAGE_STORE) {
             if (now - global.MESSAGE_STORE[id].time > LIFETIME) {
@@ -1326,6 +1332,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
