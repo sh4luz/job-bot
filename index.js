@@ -1192,9 +1192,14 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
                 }
             }
         };
-        
-        // Queue එකට Task එක දානවා
+
+        // ✅ Queue එකට Task එක දානවා (මේක තියෙන්න ඕනේ catch එකට උඩින්)
         addToQueue(sock, from, isVip, queueTask);
+
+    } catch (err) {
+        console.log('MESSAGE HANDLER ERROR:', err.message);
+    }
+});
     // ============================================================
     // 🗑️ DELETE DETECTOR (FIXED: Send to Phone Number)
     // ============================================================
@@ -1313,6 +1318,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
