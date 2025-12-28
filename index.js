@@ -1079,166 +1079,122 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
         }
 
         // ============================================================
-        // 🚀 QUEUE & INBOX TASKS (UPDATED)
+        // 🚀 QUEUE TASKS (ALL FEATURES UNLOCKED - NO GROUP LIMITS)
         // ============================================================
         const queueTask = async () => {
 
             // ====================================================
-            // 🎬 MOVIE DOWNLOADER LOGIC (START)
+            // 🎬 1. MOVIE DOWNLOADER
             // ====================================================
             const isMovieCmd = text.toLowerCase().startsWith('.movie');
-            // Check for number reply
             const isNumReply = text.match(/^\d+$/) && msg.message.extendedTextMessage?.contextInfo?.quotedMessage;
 
             if (isMovieCmd || isNumReply) {
                  if (SETTINGS.movie) {
-                     // Pass 'silentSock' because the rest of the bot uses it
                      await movieBot.handleMovie(silentSock, from, text, senderNum); 
-                     
-                     // Stop processing if it was a command
                      if (isMovieCmd) return; 
                  } else {
-                     if (isMovieCmd) return sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Movie Downloading is currently turned OFF by Owner." });
+                     if (isMovieCmd) return sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Movie Downloading is OFF." });
                  }
             }
-            // ====================================================
-            // 🎬 MOVIE DOWNLOADER LOGIC (END)
-            // ====================================================
 
-            
-            // --- A. STICKER (Allowed Everywhere) ---
+            // ====================================================
+            // 🖼️ 2. STICKER (Works Everywhere)
+            // ====================================================
             const isSticker = text.toLowerCase().startsWith('.sticker') || (msg.message.imageMessage && text.toLowerCase().includes('sticker'));
             
             if (isSticker) { 
                 if (SETTINGS.sticker) {
                     return await stickerBot.handleSticker(silentSock, msg, from, senderNum);
                 } else {
-                    // 🔥 SILENT FAILURE FIX: Feature Disabled Message
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Sticker feature is currently turned OFF by Owner." });
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Sticker feature is OFF." });
                 }
             }
 
-            // 🔥 3. VIDEO LOGIC (.sv) - (දැන් මේක Groups වලත් වැඩ!)
+            // ====================================================
+            // 🎬 3. VIDEO LOGIC (.sv) - (Works Everywhere)
+            // ====================================================
             const isVideoRequest = /^\.?\s*sv\b/i.test(text);
 
             if (isVideoRequest) {
                 if (SETTINGS.media && SETTINGS.video) {
-                    // 🔥 CHECK LIMIT
+                    // 🔥 CHECK LIMIT (Optional: ඔයාට ඕනෙනම් මේ ටික මකලා දාන්න)
                     if (!isVip && !isOwner) {
                         const todayUsage = VIDEO_USAGE[senderNum] || 0;
                         if (todayUsage >= 5) {
                             return await sock.sendMessage(from, { 
-                                text: `⛔ *Daily Limit Exceeded*\n\nඔබ අද දිනට අදාළ වීඩියෝ 5 ලබාගෙන ඇත. හෙට නැවත උත්සාහ කරන්න.\n\n(VIP අයට Limit නැත).` 
+                                text: `⛔ *Daily Limit Exceeded*\n\nඔබ අද දිනට අදාළ වීඩියෝ 5 ලබාගෙන ඇත. (VIP අයට Limit නැත).` 
                             });
                         }
-                        // Increment Usage
                         VIDEO_USAGE[senderNum] = todayUsage + 1;
                         saveUsage();
                     }
-                    // Proceed to Download
                     return await mediaBot.handleVideo(silentSock, from, text, isVip);
                 } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Video downloading is currently turned OFF by Owner." });
-                }
-            }
-            
-            // --- B. MEDIA HANDLING (Inbox Only - Group is handled by group_logic now) ---
-            if (!from.endsWith('@g.us')) {
-                // Check for Video Command (.sv)
-                const isVideoRequest = /^\.?\s*sv\b/i.test(text);
-                
-                // Other Media Commands (.ss, tiktok, fb, weather, spotify)
-                const isSongRequest = /^\.?\s*ss\b/i.test(text);
-                const isWeatherRequest = /^\.?\s*weather\b/i.test(text);
-                
-                // Link Detection
-                const isTiktokLink = text.includes('tiktok.com');
-                const isFbLink = text.includes('facebook.com') || text.includes('fb.watch');
-                const isSpotifyLink = text.includes('http') && text.includes('spotify');
-
-                // ✅ Execute Allowed Media with Specific Switches (WITH ELSE BLOCKS)
-                
-                // 1. SONG LOGIC
-                if (isSongRequest) {
-                    if (SETTINGS.media && SETTINGS.song) {
-                        return await mediaBot.handleSong(silentSock, from, text);
-                    } else {
-                        return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Song downloading is currently turned OFF by Owner." });
-                    }
-                }
-
-                // 2. VIDEO LOGIC (WITH DAILY LIMIT FOR NORMAL USERS)
-                if (isVideoRequest) {
-                    if (SETTINGS.media && SETTINGS.video) {
-                        // 🔥 CHECK LIMIT
-                        if (!isVip && !isOwner) {
-                            const todayUsage = VIDEO_USAGE[senderNum] || 0;
-                            if (todayUsage >= 5) {
-                                return await sock.sendMessage(from, { 
-                                    text: `⛔ *Daily Limit Exceeded*\n\nඔබ අද දිනට අදාළ වීඩියෝ 5 ලබාගෙන ඇත. හෙට නැවත උත්සාහ කරන්න.\n\n(VIP අයට Limit නැත).` 
-                                });
-                            }
-                            // Increment Usage
-                            VIDEO_USAGE[senderNum] = todayUsage + 1;
-                            saveUsage();
-                        }
-                        // Proceed to Download
-                        return await mediaBot.handleVideo(silentSock, from, text, isVip);
-                    } else {
-                        return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Video downloading is currently turned OFF by Owner." });
-                    }
-                }
-
-                // 3. WEATHER LOGIC
-                if (isWeatherRequest) {
-                    if (SETTINGS.weather) {
-                        return await mediaBot.handleWeather(silentSock, from, text);
-                    } else {
-                        return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Weather feature is currently turned OFF by Owner." });
-                    }
-                }
-                
-                // 4. AUTO LINK - TIKTOK
-                if (isTiktokLink) {
-                    if (SETTINGS.media && SETTINGS.tiktok) {
-                        return await mediaBot.downloadTikTok(text, silentSock, from);
-                    } else {
-                        return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* TikTok downloading is currently turned OFF by Owner." });
-                    }
-                }
-
-                // 5. AUTO LINK - FACEBOOK
-                if (isFbLink) {
-                    if (SETTINGS.media && SETTINGS.fb) {
-                        return await mediaBot.downloadFB(text, silentSock, from);
-                    } else {
-                        return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Facebook downloading is currently turned OFF by Owner." });
-                    }
-                }
-
-                // 6. AUTO LINK - SPOTIFY
-                if (isSpotifyLink) {
-                    if (SETTINGS.media && SETTINGS.spotify) {
-                        return await mediaBot.downloadSpotify(text, silentSock, from);
-                    } else {
-                        return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Spotify downloading is currently turned OFF by Owner." });
-                    }
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Video downloading is OFF." });
                 }
             }
 
+            // ====================================================
+            // 🎵 4. SONG, WEATHER & LINKS (Now Works Everywhere!)
+            // ====================================================
+            // කලින් තිබුණ "if (!from.endsWith('@g.us'))" කෑල්ල අයින් කළා ✅
             
+            const isSongRequest = /^\.?\s*ss\b/i.test(text);
+            const isWeatherRequest = /^\.?\s*weather\b/i.test(text);
+            
+            const isTiktokLink = text.includes('tiktok.com');
+            const isFbLink = text.includes('facebook.com') || text.includes('fb.watch');
+            const isSpotifyLink = text.includes('http') && text.includes('spotify');
+
+            // ✅ SONG LOGIC (.ss)
+            if (isSongRequest) {
+                if (SETTINGS.media && SETTINGS.song) {
+                    return await mediaBot.handleSong(silentSock, from, text);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Song downloading is OFF." });
+                }
+            }
+
+            // ✅ WEATHER LOGIC
+            if (isWeatherRequest) {
+                if (SETTINGS.weather) {
+                    return await mediaBot.handleWeather(silentSock, from, text);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Weather feature is OFF." });
+                }
+            }
+            
+            // ✅ AUTO LINK - TIKTOK
+            if (isTiktokLink) {
+                if (SETTINGS.media && SETTINGS.tiktok) {
+                    return await mediaBot.downloadTikTok(text, silentSock, from);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* TikTok downloading is OFF." });
+                }
+            }
+
+            // ✅ AUTO LINK - FACEBOOK
+            if (isFbLink) {
+                if (SETTINGS.media && SETTINGS.fb) {
+                    return await mediaBot.downloadFB(text, silentSock, from);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Facebook downloading is OFF." });
+                }
+            }
+
+            // ✅ AUTO LINK - SPOTIFY
+            if (isSpotifyLink) {
+                if (SETTINGS.media && SETTINGS.spotify) {
+                    return await mediaBot.downloadSpotify(text, silentSock, from);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Spotify downloading is OFF." });
+                }
+            }
         };
-
-    
-    
-       addToQueue(sock, from, isVip, queueTask);
-
-        } catch (err) {
-            // ✅ අර උඩින් මකපු catch එක අපි අන්තිමට දැම්මා
-            console.log('MESSAGE HANDLER ERROR:', err.message);
-        }
-    });
-
+        
+        // Queue එකට Task එක දානවා
+        addToQueue(sock, from, isVip, queueTask);
     // ============================================================
     // 🗑️ DELETE DETECTOR (FIXED: Send to Phone Number)
     // ============================================================
@@ -1357,6 +1313,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
