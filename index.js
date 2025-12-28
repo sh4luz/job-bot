@@ -1070,7 +1070,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
             return;
         }
 
-        // ============================================================
+       // ============================================================
         // 🔥 NEW GROUP LOGIC CONNECTION
         // ============================================================
         if (from.endsWith('@g.us')) {
@@ -1079,13 +1079,11 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
         }
 
         // ============================================================
-        // 🚀 QUEUE TASKS (ALL FEATURES UNLOCKED - NO GROUP LIMITS)
+        // 🚀 QUEUE TASKS (FINAL FIXED VERSION)
         // ============================================================
         const queueTask = async () => {
 
-            // ====================================================
-            // 🎬 1. MOVIE DOWNLOADER
-            // ====================================================
+            // 1. MOVIE
             const isMovieCmd = text.toLowerCase().startsWith('.movie');
             const isNumReply = text.match(/^\d+$/) && msg.message.extendedTextMessage?.contextInfo?.quotedMessage;
 
@@ -1098,101 +1096,58 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v2';
                  }
             }
 
-            // ====================================================
-            // 🖼️ 2. STICKER (Works Everywhere)
-            // ====================================================
+            // 2. STICKER
             const isSticker = text.toLowerCase().startsWith('.sticker') || (msg.message.imageMessage && text.toLowerCase().includes('sticker'));
-            
             if (isSticker) { 
-                if (SETTINGS.sticker) {
-                    return await stickerBot.handleSticker(silentSock, msg, from, senderNum);
-                } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Sticker feature is OFF." });
-                }
+                if (SETTINGS.sticker) return await stickerBot.handleSticker(silentSock, msg, from, senderNum);
+                else return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Sticker feature is OFF." });
             }
 
-            // ====================================================
-            // 🎬 3. VIDEO LOGIC (.sv) - (Works Everywhere)
-            // ====================================================
+            // 3. VIDEO (.sv)
             const isVideoRequest = /^\.?\s*sv\b/i.test(text);
-
             if (isVideoRequest) {
                 if (SETTINGS.media && SETTINGS.video) {
-                    // 🔥 CHECK LIMIT (VIP & Owner only bypass)
+                    // 🔥 CHECK LIMIT
                     if (!isVip && !isOwner) {
                         const todayUsage = VIDEO_USAGE[senderNum] || 0;
-                        if (todayUsage >= 5) {
-                            return await sock.sendMessage(from, { 
-                                text: `⛔ *Daily Limit Exceeded*\n\nඔබ අද දිනට අදාළ වීඩියෝ 5 ලබාගෙන ඇත. (VIP අයට Limit නැත).` 
-                            });
-                        }
+                        if (todayUsage >= 5) return await sock.sendMessage(from, { text: `⛔ *Daily Limit Exceeded*` });
                         VIDEO_USAGE[senderNum] = todayUsage + 1;
                         saveUsage();
                     }
                     return await mediaBot.handleVideo(silentSock, from, text, isVip);
-                } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Video downloading is OFF." });
-                }
+                } else return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Video downloading is OFF." });
             }
 
-            // ====================================================
-            // 🎵 4. SONG, WEATHER & LINKS (Now Works Everywhere!)
-            // ====================================================
-            
+            // 4. OTHER MEDIA (Song, Weather, Links)
             const isSongRequest = /^\.?\s*ss\b/i.test(text);
             const isWeatherRequest = /^\.?\s*weather\b/i.test(text);
-            
             const isTiktokLink = text.includes('tiktok.com');
             const isFbLink = text.includes('facebook.com') || text.includes('fb.watch');
             const isSpotifyLink = text.includes('http') && text.includes('spotify');
 
-            // ✅ SONG LOGIC (.ss)
             if (isSongRequest) {
-                if (SETTINGS.media && SETTINGS.song) {
-                    return await mediaBot.handleSong(silentSock, from, text);
-                } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Song downloading is OFF." });
-                }
+                if (SETTINGS.media && SETTINGS.song) return await mediaBot.handleSong(silentSock, from, text);
+                else return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Song downloading is OFF." });
             }
-
-            // ✅ WEATHER LOGIC
             if (isWeatherRequest) {
-                if (SETTINGS.weather) {
-                    return await mediaBot.handleWeather(silentSock, from, text);
-                } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Weather feature is OFF." });
-                }
+                if (SETTINGS.weather) return await mediaBot.handleWeather(silentSock, from, text);
+                else return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Weather feature is OFF." });
             }
-            
-            // ✅ AUTO LINK - TIKTOK
             if (isTiktokLink) {
-                if (SETTINGS.media && SETTINGS.tiktok) {
-                    return await mediaBot.downloadTikTok(text, silentSock, from);
-                } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* TikTok downloading is OFF." });
-                }
+                if (SETTINGS.media && SETTINGS.tiktok) return await mediaBot.downloadTikTok(text, silentSock, from);
+                else return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* TikTok downloading is OFF." });
             }
-
-            // ✅ AUTO LINK - FACEBOOK
             if (isFbLink) {
-                if (SETTINGS.media && SETTINGS.fb) {
-                    return await mediaBot.downloadFB(text, silentSock, from);
-                } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Facebook downloading is OFF." });
-                }
+                if (SETTINGS.media && SETTINGS.fb) return await mediaBot.downloadFB(text, silentSock, from);
+                else return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Facebook downloading is OFF." });
             }
-
-            // ✅ AUTO LINK - SPOTIFY
             if (isSpotifyLink) {
-                if (SETTINGS.media && SETTINGS.spotify) {
-                    return await mediaBot.downloadSpotify(text, silentSock, from);
-                } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Spotify downloading is OFF." });
-                }
+                if (SETTINGS.media && SETTINGS.spotify) return await mediaBot.downloadSpotify(text, silentSock, from);
+                else return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Spotify downloading is OFF." });
             }
         };
 
-        // ✅ Queue එකට Task එක දානවා (මේක තියෙන්න ඕනේ catch එකට උඩින්)
+        // Queue එකට Task එක දානවා
         addToQueue(sock, from, isVip, queueTask);
 
     } catch (err) {
@@ -1317,6 +1272,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
