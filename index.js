@@ -354,7 +354,7 @@ async function startBot() {
     }
 
     // ... (ඉතිරි කෝඩ් එක Session Load etc. එහෙම්මම තියෙන්න දෙන්න) ...
-    const sessionName = process.env.SESSION_ID || 'job_bot_session_vision130';
+    const sessionName = process.env.SESSION_ID || 'job_bot_session_v45';
     // ...
     const { state, saveCreds } = await useMongoDBAuthState(sessionName);
     
@@ -1364,6 +1364,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
