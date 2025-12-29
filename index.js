@@ -15,6 +15,23 @@ const Tesseract = require('tesseract.js');
 const path = require('path'); 
 
 // ============================================================
+// 💾 MONGODB SCHEMAS (අලුතින් එකතු කළ කොටස)
+// ============================================================
+// 1. Instance Lock Schema (Koyeb Fix එකට)
+const lockSchema = new mongoose.Schema({ _id: String, active: Boolean });
+const InstanceLock = mongoose.model('InstanceLock', lockSchema);
+
+// 2. Global Data Schema (Settings, Ban, Video Usage ඔක්කොම එකට)
+const globalDataSchema = new mongoose.Schema({
+    _id: String,
+    bannedUsers: Object,
+    badWords: Array,
+    settings: Object,
+    videoUsage: Object
+});
+const GlobalData = mongoose.model('GlobalData', globalDataSchema);
+
+// ============================================================
 // 📂 IMPORTS & MODULES
 // ============================================================
 const CONFIG = require('./config');
@@ -116,55 +133,25 @@ const initDirectories = () => {
 
 initDirectories();
 
-// 📥 LOAD DATABASES (Safe Loading)
 
-try { 
-    BANNED_USERS = JSON.parse(fs.readFileSync(CONFIG.FILES.bannedUsers)); 
-} catch(e) { 
-    BANNED_USERS = {}; 
-}
-
-try { 
-    BAD_WORDS = JSON.parse(fs.readFileSync(CONFIG.FILES.badWords)); 
-} catch(e) { 
-    BAD_WORDS = ["hutto", "ponnaya", "paka"]; 
-}
-
-try { 
-    const saved = JSON.parse(fs.readFileSync(CONFIG.FILES.settings)); 
-    SETTINGS = { ...SETTINGS, ...saved };
-} catch(e) {}
-
-// 🔥 LOAD VIDEO USAGE DATABASE
-const USAGE_FILE = './database/video_usage.json';
-try { 
-    if (fs.existsSync(USAGE_FILE)) {
-        VIDEO_USAGE = JSON.parse(fs.readFileSync(USAGE_FILE));
-    } else {
-        fs.writeFileSync(USAGE_FILE, JSON.stringify({}));
-    }
-} catch(e) { 
-    VIDEO_USAGE = {}; 
-    console.log("⚠️ Resetting Video Usage DB due to error.");
-}
-
-// 💾 SAVE FUNCTIONS
-const saveBanned = () => {
-    fs.writeFileSync(CONFIG.FILES.bannedUsers, JSON.stringify(BANNED_USERS));
+// ==========================================
+// 3. NEW MONGODB SAVE FUNCTION
+// ==========================================
+const syncDb = async () => {
+    try {
+        await GlobalData.findByIdAndUpdate("bot_master_data", {
+            bannedUsers: BANNED_USERS,
+            badWords: BAD_WORDS,
+            settings: SETTINGS,
+            videoUsage: VIDEO_USAGE
+        }, { upsert: true });
+    } catch (e) { console.log("DB Save Error"); }
 };
 
-const saveBadWords = () => {
-    fs.writeFileSync(CONFIG.FILES.badWords, JSON.stringify(BAD_WORDS));
-};
-
-const saveSettings = () => {
-    fs.writeFileSync(CONFIG.FILES.settings, JSON.stringify(SETTINGS)); 
-};
-
-// 🔥 SAVE USAGE FUNCTION
-const saveUsage = () => {
-    fs.writeFileSync(USAGE_FILE, JSON.stringify(VIDEO_USAGE));
-};
+const saveBanned = () => syncDb();
+const saveBadWords = () => syncDb();
+const saveSettings = () => syncDb();
+const saveUsage = () => syncDb();
 
 // ============================================================
 // 🛠️ HELPER FUNCTIONS
@@ -317,27 +304,43 @@ async function handleOneTimeMedia(sock, msg) {
 // 🤖 MAIN BOT START FUNCTION
 // ============================================================
 async function startBot() {
+
+    // ==========================================
+    // 4. KOYEB LOCK & LOAD (Start එකේ මුලටම)
+    // ==========================================
+    const lockId = "main_bot_lock";
+    // A. Check Lock
+    let lock = await InstanceLock.findById(lockId);
+    if (lock && lock.active) {
+        console.log("⚠️ Another instance active. Waiting 100s...");
+        await new Promise(r => setTimeout(r, 100000));
+    }
+    // B. Set Lock
+    await InstanceLock.findByIdAndUpdate(lockId, { active: true }, { upsert: true });
+
+    // C. Load Data
+    const dbData = await GlobalData.findById("bot_master_data");
+    if (dbData) {
+        BANNED_USERS = dbData.bannedUsers || {};
+        BAD_WORDS = dbData.badWords || [];
+        SETTINGS = { ...SETTINGS, ...dbData.settings }; 
+        VIDEO_USAGE = dbData.videoUsage || {};
+        console.log("✅ Database Loaded Successfully!");
+    }
     // 1. Database Connection
     
+    // 1. Database Connection
     const MONGO_URI = CONFIG.MONGO_URL; 
-    
-    // සොයා ගන්න: const MONGO_URI = CONFIG.MONGO_URL;
-// ඉන්පසු පහත කොටස ඒ වෙනුවට දමන්න:
 
-if (mongoose.connection.readyState !== 1) {
-    if (MONGO_URI) {
-        // පරණ options (useNewUrlParser, useUnifiedTopology) ඉවත් කර ඇත
-        await mongoose.connect(MONGO_URI)
-        .then(() => {
-            console.log("🛢️ MongoDB Database Connected Successfully!");
-        })
-        .catch(err => {
-            console.error("❌ MongoDB Connection Error:", err);
-        });
-    } else {
-        console.log("⚠️ No MONGO_URL found in config.js!");
+    if (mongoose.connection.readyState !== 1) {
+        if (MONGO_URI) {
+            await mongoose.connect(MONGO_URI)
+            .then(() => console.log("🛢️ MongoDB Database Connected Successfully!"))
+            .catch(err => console.error("❌ MongoDB Connection Error:", err));
+        } else {
+            console.log("⚠️ No MONGO_URL found in config.js!");
+        }
     }
-}
     
     // ... ඉතිරි කේතය (session load, etc.)
     // ... ඉතිරි කේතය
@@ -482,13 +485,17 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_vision127';
     sock.ev.on('creds.update', saveCreds);
 
     // Connection Updates
-    sock.ev.on('connection.update', (update) => {
+    sock.ev.on('connection.update', async (update) => {
 
         
         const { connection, lastDisconnect } = update;
         //if(qr) qrcode.generate(qr, { small: true });
         
         if(connection === 'close') {
+            // ==========================================
+            // 5. REMOVE LOCK (On Close)
+            // ==========================================
+            await InstanceLock.findByIdAndUpdate("main_bot_lock", { active: false });
             const reason = lastDisconnect?.error?.output?.statusCode;
             console.log("❌ Connection Closed. Reason:", reason);
             
@@ -1349,20 +1356,3 @@ server.listen(port, () => {
 });
 
 // --------------------
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
