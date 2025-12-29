@@ -192,22 +192,38 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     const botNum = sock.user.id.split(':')[0];
     const isBotAdmin = participants.some(p => p.id.includes(botNum) && (p.admin === 'admin' || p.admin === 'superadmin'));
     
-    // 3. 🔥 ADMIN GATEKEEPER (LOCK SYSTEM)
-    // බොට් ලොක් වෙලාද බලනවා
+   // ============================================================
+    // 🔒 3. ADMIN GATEKEEPER (LOCK / UNLOCK SYSTEM)
+    // ============================================================
+    
+    // බොට්ගේ JID එක සහ මෙන්ෂන් කරලද කියලා බලනවා
+    const botJid = sock.user.id.split(':')[0] + "@s.whatsapp.net";
+    const isBotMentioned = mentions.includes(botJid);
+
+    const cmdText = text.toLowerCase();
+    const isUnlockCmd = cmdText.includes('.activate') || cmdText.includes('.unlock');
+    const isLockCmd = cmdText.includes('.lock') || cmdText.includes('.deactivate');
+
+    // A. බොට් LOCK වෙලා නම් (UNLOCK කරන විදිහ)
     if (db.isBotLocked) {
-        const isUnlockCmd = text.toLowerCase() === '.activate' || text.toLowerCase() === '.unlock';
-        
-        // Unlock Command එක ගැහුවෙ ඇඩ්මින් කෙනෙක් නම් විතරක් බොට්ව Activate කරනවා
-        if (isUnlockCmd && isSenderAdmin) {
+        // Unlock කරන්න නම්: Command + Admin + TAG (@BotName) අනිවාර්යයි!
+        if (isUnlockCmd && isSenderAdmin && isBotMentioned) {
             db.isBotLocked = false;
             await updateGroupData(from, { isBotLocked: false });
             await sock.sendMessage(from, { text: "🔓 *Bot Activated!* System is now Online." });
-        } else {
-            return; // නැත්නම් බොට් වැඩ කරන්නේ නෑ (Silent)
         }
+        return; // Locked නම් මෙතනින් එහාට යන්නේ නෑ (Silent Mode)
     }
 
-    const mentions = msg.message.extendedTextMessage?.contextInfo?.mentionedJid || [];
+    // B. බොට් වැඩ නම් (LOCK කරන විදිහ)
+    // Lock කරන්නත්: Command + Admin + TAG (@BotName) ඕනේ
+    if (isLockCmd && isSenderAdmin && isBotMentioned) {
+        db.isBotLocked = true;
+        await updateGroupData(from, { isBotLocked: true });
+        await sock.sendMessage(from, { text: "🔒 *Bot Locked!* System going Offline." });
+        return;
+    }
+    // ============================================================
     
     // ==================================================================================
     // 🎭 FEATURE: AUTO REACTION (NEW)
