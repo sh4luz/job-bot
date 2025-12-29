@@ -3,6 +3,13 @@ const { proto, initAuthCreds, BufferJSON } = require('@whiskeysockets/baileys');
 
 const authSchema = new mongoose.Schema({ _id: String, creds: Object });
 const Auth = mongoose.model('Auth', authSchema);
+// Instance එකක් දැනට වැඩද බලන්න පාවිච්චි කරන මොඩල් එක
+const lockSchema = new mongoose.Schema({ 
+    _id: String, 
+    active: Boolean, 
+    lastHeartbeat: Date 
+});
+const InstanceLock = mongoose.model('InstanceLock', lockSchema);
 
 const useMongoDBAuthState = async (collectionName) => {
     
