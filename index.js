@@ -15,13 +15,14 @@ const Tesseract = require('tesseract.js');
 const path = require('path'); 
 
 // ============================================================
-// 💾 MONGODB SCHEMAS (අලුතින් එකතු කළ කොටස)
+// 💾 MONGODB SCHEMAS (Safe Mode)
 // ============================================================
-// 1. Instance Lock Schema (Koyeb Fix එකට)
+// 1. Instance Lock Schema
 const lockSchema = new mongoose.Schema({ _id: String, active: Boolean });
-const InstanceLock = mongoose.model('InstanceLock', lockSchema);
+// 👇 මෙන්න මේ වෙනස (mongoose.models.InstanceLock || ...) නිසා Error එන්නේ නෑ
+const InstanceLock = mongoose.models.InstanceLock || mongoose.model('InstanceLock', lockSchema);
 
-// 2. Global Data Schema (Settings, Ban, Video Usage ඔක්කොම එකට)
+// 2. Global Data Schema
 const globalDataSchema = new mongoose.Schema({
     _id: String,
     bannedUsers: Object,
@@ -29,7 +30,8 @@ const globalDataSchema = new mongoose.Schema({
     settings: Object,
     videoUsage: Object
 });
-const GlobalData = mongoose.model('GlobalData', globalDataSchema);
+// 👇 මෙතනත් ඒ වෙනසම කරන්න
+const GlobalData = mongoose.models.GlobalData || mongoose.model('GlobalData', globalDataSchema);
 
 // ============================================================
 // 📂 IMPORTS & MODULES
@@ -313,7 +315,7 @@ async function startBot() {
     let lock = await InstanceLock.findById(lockId);
     if (lock && lock.active) {
         console.log("⚠️ Another instance active. Waiting 100s...");
-        await new Promise(r => setTimeout(r, 100000));
+        await new Promise(r => setTimeout(r, 150000));
     }
     // B. Set Lock
     await InstanceLock.findByIdAndUpdate(lockId, { active: true }, { upsert: true });
@@ -1356,3 +1358,4 @@ server.listen(port, () => {
 });
 
 // --------------------
+
