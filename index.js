@@ -354,7 +354,7 @@ async function startBot() {
     }
 
     // ... (ඉතිරි කෝඩ් එක Session Load etc. එහෙම්මම තියෙන්න දෙන්න) ...
-    const sessionName = process.env.SESSION_ID || 'job_bot_session_vision127';
+    const sessionName = process.env.SESSION_ID || 'job_bot_session_vision130';
     // ...
     const { state, saveCreds } = await useMongoDBAuthState(sessionName);
     
@@ -366,7 +366,7 @@ async function startBot() {
         version,
         auth: state,
         logger: pino({ level: 'silent' }),
-        browser: ["Zorin", "Chrome", "20.0.04"], 
+        browser: ["Windows", "Chrome", "20.0.04"], 
         printQRInTerminal: false, // QR පෙන්වන්නේ නෑ
         markOnlineOnConnect: true, 
         generateHighQualityLinkPreview: true,
@@ -1364,5 +1364,6 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
