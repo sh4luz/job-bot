@@ -21,12 +21,13 @@ let ACTIVE_MATH_GAMES = {};
 // Ensure Database Directory Exists
 if (!fs.existsSync(GROUPS_DIR)) fs.mkdirSync(GROUPS_DIR, { recursive: true });
 
-// Load Forbidden Words
-let BAD_WORDS = [];
-try { BAD_WORDS = JSON.parse(fs.readFileSync(BAD_WORDS_FILE)); } catch(e) { BAD_WORDS = []; }
-
-const saveBadWords = () => fs.writeFileSync(BAD_WORDS_FILE, JSON.stringify(BAD_WORDS, null, 2));
-
+// ============================================================
+// 📡 LOAD GLOBAL DATA MODEL
+// ============================================================
+// index.js එකේ හැදූ GlobalData මොඩල් එක මෙතනට ගන්නවා
+const GlobalData = mongoose.models.GlobalData || mongoose.model('GlobalData', new mongoose.Schema({
+    _id: String, bannedUsers: Object, badWords: Array, settings: Object, videoUsage: Object
+}));
 // Random Facts Database
 const FACTS = [
     "Honey never spoils.", "Octopuses have three hearts.", 
@@ -36,72 +37,72 @@ const FACTS = [
 ];
 
 // ============================================================
+// 💾 MONGODB CONNECTION & SCHEMA
+// ============================================================
+const mongoose = require('mongoose');
+
+const groupSchema = new mongoose.Schema({
+    _id: String,       // Group ID
+    isBotLocked: { type: Boolean, default: true }, // 🔥 Lock Status
+    settings: Object,  // Welcome, Antilink etc.
+    members: Object,
+    afk_users: Object,
+    smart_stats: Object
+});
+
+// Model එක කලින් හැදිලා නැත්නම් විතරක් හදනවා
+const GroupDB = mongoose.models.GroupDB || mongoose.model('GroupDB', groupSchema);
+
+// ============================================================
 // 🛠️ DATABASE MANAGEMENT (READ/WRITE)
 // ============================================================
-function getGroupDB(jid) {
-    const filePath = path.join(GROUPS_DIR, `${jid}.json`);
+// ============================================================
+// 🛠️ NEW MONGODB FUNCTIONS (ASYNC)
+// ============================================================
+async function getGroupData(jid) {
+    // 1. Database එකෙන් දත්ත ඉල්ලනවා
+    let data = await GroupDB.findById(jid);
     
-    if (fs.existsSync(filePath)) {
-        return JSON.parse(fs.readFileSync(filePath));
-    } else {
-        // Default Schema
+    if (!data) {
+        // 2. දත්ත නැත්නම් (අලුත් ගෲප් එකක් නම්) අලුතින් හදනවා
         const defaultData = {
-            group_id: jid,
+            _id: jid,
+            isBotLocked: true, // 🔥 මුලින්ම ලොක් වෙලා එන්නේ
             settings: {
-                // 🛡️ SECURITY
-                antilink: false, 
-                antibadword: false, 
-                antifake: false, 
-                antiviewonce: false, 
-                antighost: true, // Anti-Spam Tagging
-                
-                // 🎵 MEDIA
-                autotiktok: true, 
-                autofb: true, 
-                autospotify: true, 
-                autoplaylist: false,
-
-                // ⚙️ FEATURES
-                welcome_sys: false, 
-                games_sys: false, 
-                rank_sys: false, 
-                extras_sys: false,
-                mood_detector: true,
-
-                // 📝 TEXTS
-                welcome_msg: "Welcome to the community! Please respect the rules.", 
-                bye_msg: "Goodbye! We hope to see you again."
+                antilink: false, antibadword: false, antifake: false, 
+                antiviewonce: false, antighost: true,
+                autotiktok: true, autofb: true, autospotify: true, autoplaylist: false,
+                welcome_sys: false, games_sys: false, rank_sys: false, extras_sys: false,
+                welcome_msg: "Welcome to the community!", 
+                bye_msg: "Goodbye!"
             },
-            members: {}, 
-            warnings: {}, 
-            afk_users: {}, 
-            smart_stats: { 
-                mood_score: { anger: 0, happy: 50, spam: 0 } 
-            }
+            members: {}, afk_users: {}, 
+            smart_stats: { mood_score: { anger: 0, happy: 50, spam: 0 } }
         };
-        fs.writeFileSync(filePath, JSON.stringify(defaultData, null, 2));
+        // MongoDB එකේ සේව් කරනවා
+        await GroupDB.create(defaultData);
         return defaultData;
     }
+    return data;
 }
 
-function updateGroupDB(jid, data) {
-    const filePath = path.join(GROUPS_DIR, `${jid}.json`);
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+async function updateGroupData(jid, data) {
+    // තියෙන දත්ත අප්ඩේට් කරනවා
+    await GroupDB.findByIdAndUpdate(jid, data, { upsert: true });
 }
-
 // ============================================================
 // 👋 EVENT HANDLER: WELCOME & GOODBYE (PREMIUM ENGLISH)
 // ============================================================
 async function handleGroupEvent(sock, update) {
     const { id, participants, action } = update;
     
-    // Check Global Master Switch
-    let GLOBAL_SETTINGS = {};
-    try { GLOBAL_SETTINGS = JSON.parse(fs.readFileSync(GLOBAL_SETTINGS_FILE)); } catch(e) {}
-    if (GLOBAL_SETTINGS.g_welcome === false) return; 
+    // Check Global Master Switch (MongoDB)
+    const gData = await GlobalData.findById("bot_master_data");
+    const GLOBAL_SETTINGS = gData?.settings || { g_welcome: true };
+    if (GLOBAL_SETTINGS.g_welcome === false) return;
 
     // Check Group Local Switch
-    let db = getGroupDB(id);
+    let db = await getGroupData(id); // await දැම්මා
     if (!db.settings.welcome_sys) return; 
 
     // Fetch Group Metadata
@@ -173,24 +174,40 @@ It's sad to see you go. Best of luck on your journey!
 async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     if (!from.endsWith('@g.us')) return; 
 
-    // Load Global & Local Configs
-    let GLOBAL_SETTINGS = { tiktok: true, fb: true, spotify: true, media: true, g_welcome: true, g_games: true, g_rank: true, g_extras: true, g_playlist: true }; 
-    try { GLOBAL_SETTINGS = JSON.parse(fs.readFileSync(GLOBAL_SETTINGS_FILE)); } catch(e) {}
+    // 1. Global Settings & Bad Words ඩේටාබේස් එකෙන් ගන්නවා
+    const gData = await GlobalData.findById("bot_master_data");
+    const GLOBAL_SETTINGS = gData?.settings || { tiktok: true, fb: true, media: true }; 
+    const BAD_WORDS = gData?.badWords || [];
 
-    let db = getGroupDB(from);
+    let db = await getGroupData(from); 
     let settings = db.settings; 
-    let saveNeeded = false;      
+    let saveNeeded = false;
 
-    // Get Group Participants
+    // 2. Participants විස්තර ගන්නවා (Admin කවුද බලන්න)
     let participants = [];
     try { participants = (await sock.groupMetadata(from)).participants; } catch(e) {}
-
+    
     const senderNum = sender.split('@')[0];
     const isSenderAdmin = isOwner || participants.some(p => p.id.includes(senderNum) && (p.admin === 'admin' || p.admin === 'superadmin'));
     const botNum = sock.user.id.split(':')[0];
     const isBotAdmin = participants.some(p => p.id.includes(botNum) && (p.admin === 'admin' || p.admin === 'superadmin'));
-    const mentions = msg.message.extendedTextMessage?.contextInfo?.mentionedJid || [];
     
+    // 3. 🔥 ADMIN GATEKEEPER (LOCK SYSTEM)
+    // බොට් ලොක් වෙලාද බලනවා
+    if (db.isBotLocked) {
+        const isUnlockCmd = text.toLowerCase() === '.activate' || text.toLowerCase() === '.unlock';
+        
+        // Unlock Command එක ගැහුවෙ ඇඩ්මින් කෙනෙක් නම් විතරක් බොට්ව Activate කරනවා
+        if (isUnlockCmd && isSenderAdmin) {
+            db.isBotLocked = false;
+            await updateGroupData(from, { isBotLocked: false });
+            await sock.sendMessage(from, { text: "🔓 *Bot Activated!* System is now Online." });
+        } else {
+            return; // නැත්නම් බොට් වැඩ කරන්නේ නෑ (Silent)
+        }
+    }
+
+    const mentions = msg.message.extendedTextMessage?.contextInfo?.mentionedJid || [];
     
     // ==================================================================================
     // 🎭 FEATURE: AUTO REACTION (NEW)
@@ -570,11 +587,20 @@ _Type any command above to toggle or execute._
         if (cmd === '.setname') await sock.groupUpdateSubject(from, argText); 
         if (cmd === '.setdesc') await sock.groupUpdateDescription(from, argText); 
         
-        if (cmd === '.addbadword' && args[0]) { BAD_WORDS.push(args[0]); saveBadWords(); sock.sendMessage(from, { text: `✅ Word "${args[0]}" added to blocklist.` }); }
-        if (cmd === '.resetgroup') { try { fs.unlinkSync(path.join(GROUPS_DIR, `${from}.json`)); sock.sendMessage(from, { text: "⚠️ Group Configurations Reset." }); } catch{} }
+       if (cmd === '.addbadword' && args[0]) { 
+            // කුණුහරුපයක් ඇඩ් කරන්න Global Data අප්ඩේට් කරනවා
+            await GlobalData.findByIdAndUpdate("bot_master_data", { $push: { badWords: args[0] } }, { upsert: true });
+            sock.sendMessage(from, { text: `✅ Word "${args[0]}" added to Global Blocklist.` }); 
+        }
+
+        if (cmd === '.resetgroup') { 
+            // MongoDB එකෙන් ගෲප් එක ඩිලීට් කරනවා (Reset)
+            await GroupDB.findByIdAndDelete(from);
+            sock.sendMessage(from, { text: "⚠️ Group Configurations Reset to Default." }); 
+        }
     }
 
-    if (saveNeeded) updateGroupDB(from, db);
+    if (saveNeeded) await updateGroupData(from, db);
 }
 
 module.exports = { handleGroupLogic, handleGroupEvent };
