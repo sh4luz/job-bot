@@ -308,15 +308,38 @@ async function handleOneTimeMedia(sock, msg) {
 async function startBot() {
 
     // ==========================================
-    // 4. KOYEB LOCK & LOAD (Start එකේ මුලටම)
+    // 1. DATABASE CONNECTION (මෙන්න මේක මුලින්ම තියෙන්න ඕනේ!)
+    // ==========================================
+    const MONGO_URI = CONFIG.MONGO_URL; 
+
+    // Database එකට මුලින්ම Connect වෙනවා
+    if (mongoose.connection.readyState !== 1) {
+        if (MONGO_URI) {
+            try {
+                await mongoose.connect(MONGO_URI);
+                console.log("🛢️ MongoDB Database Connected Successfully!");
+            } catch (err) {
+                console.error("❌ MongoDB Connection Error:", err);
+                return; // Connection නැත්නම් බොට් වැඩ කරන්නේ නෑ
+            }
+        } else {
+            console.log("⚠️ No MONGO_URL found in config.js!");
+        }
+    }
+
+    // ==========================================
+    // 2. KOYEB LOCK & LOAD (Database එකට පස්සේ මේක!)
     // ==========================================
     const lockId = "main_bot_lock";
+    
     // A. Check Lock
+    // දැන් DB connect වෙලා නිසා මේක එරර් නැතුව වැඩ කරනවා
     let lock = await InstanceLock.findById(lockId);
     if (lock && lock.active) {
         console.log("⚠️ Another instance active. Waiting 100s...");
-        await new Promise(r => setTimeout(r, 150000));
+        await new Promise(r => setTimeout(r, 100000)); // 100s Wait
     }
+    
     // B. Set Lock
     await InstanceLock.findByIdAndUpdate(lockId, { active: true }, { upsert: true });
 
@@ -329,27 +352,10 @@ async function startBot() {
         VIDEO_USAGE = dbData.videoUsage || {};
         console.log("✅ Database Loaded Successfully!");
     }
-    // 1. Database Connection
-    
-    // 1. Database Connection
-    const MONGO_URI = CONFIG.MONGO_URL; 
 
-    if (mongoose.connection.readyState !== 1) {
-        if (MONGO_URI) {
-            await mongoose.connect(MONGO_URI)
-            .then(() => console.log("🛢️ MongoDB Database Connected Successfully!"))
-            .catch(err => console.error("❌ MongoDB Connection Error:", err));
-        } else {
-            console.log("⚠️ No MONGO_URL found in config.js!");
-        }
-    }
-    
-    // ... ඉතිරි කේතය (session load, etc.)
-    // ... ඉතිරි කේතය
-
-    // 2. Session Load (MongoDB හරහා)
-    // පරණ නම වෙනුවට අලුත් නමක් (V2, V3 වගේ) දෙන්න
-const sessionName = process.env.SESSION_ID || 'job_bot_session_vision127';
+    // ... (ඉතිරි කෝඩ් එක Session Load etc. එහෙම්මම තියෙන්න දෙන්න) ...
+    const sessionName = process.env.SESSION_ID || 'job_bot_session_vision127';
+    // ...
     const { state, saveCreds } = await useMongoDBAuthState(sessionName);
     
     console.log("🔄 Initializing WhatsApp Connection...");
@@ -1358,4 +1364,5 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
