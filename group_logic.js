@@ -186,7 +186,7 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     // 2. Participants විස්තර ගන්නවා (Admin කවුද බලන්න)
     let participants = [];
     try { participants = (await sock.groupMetadata(from)).participants; } catch(e) {}
-    
+    const mentions = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
     const senderNum = sender.split('@')[0];
     const isSenderAdmin = isOwner || participants.some(p => p.id.includes(senderNum) && (p.admin === 'admin' || p.admin === 'superadmin'));
     const botNum = sock.user.id.split(':')[0];
