@@ -193,10 +193,10 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     const isBotAdmin = participants.some(p => p.id.includes(botNum) && (p.admin === 'admin' || p.admin === 'superadmin'));
     
    // ============================================================
-    // 🔒 3. ADMIN GATEKEEPER (LOCK / UNLOCK SYSTEM)
+    // 🔒 3. ADMIN GATEKEEPER (DEBUG VERSION)
     // ============================================================
     
-    // බොට්ගේ JID එක සහ මෙන්ෂන් කරලද කියලා බලනවා
+    // බොට්ගේ JID එක හරියට හදාගන්නවා
     const botJid = sock.user.id.split(':')[0] + "@s.whatsapp.net";
     const isBotMentioned = mentions.includes(botJid);
 
@@ -204,19 +204,33 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     const isUnlockCmd = cmdText.includes('.activate') || cmdText.includes('.unlock');
     const isLockCmd = cmdText.includes('.lock') || cmdText.includes('.deactivate');
 
+    // DEBUG LOGS (මේවා Koyeb Logs වල වැටෙයි)
+    if (isUnlockCmd || isLockCmd) {
+        console.log(`🔍 DEBUG CHECK:`);
+        console.log(`   - Command Found: ${cmdText}`);
+        console.log(`   - Sender Admin?: ${isSenderAdmin}`);
+        console.log(`   - Bot Mentioned?: ${isBotMentioned}`);
+        console.log(`   - Current Lock Status: ${db.isBotLocked}`);
+    }
+
     // A. බොට් LOCK වෙලා නම් (UNLOCK කරන විදිහ)
     if (db.isBotLocked) {
-        // Unlock කරන්න නම්: Command + Admin + TAG (@BotName) අනිවාර්යයි!
-        if (isUnlockCmd && isSenderAdmin && isBotMentioned) {
-            db.isBotLocked = false;
-            await updateGroupData(from, { isBotLocked: false });
-            await sock.sendMessage(from, { text: "🔓 *Bot Activated!* System is now Online." });
+        // Unlock කරන්න: Admin + TAG (@BotName)
+        if (isUnlockCmd) {
+            if (isSenderAdmin && isBotMentioned) {
+                db.isBotLocked = false;
+                await updateGroupData(from, { isBotLocked: false });
+                await sock.sendMessage(from, { text: "🔓 *Bot Activated!* System is now Online." });
+                console.log("✅ Bot Unlocked Successfully!");
+            } else {
+                console.log("❌ Unlock Failed: Not Admin OR Bot Not Tagged");
+            }
         }
-        return; // Locked නම් මෙතනින් එහාට යන්නේ නෑ (Silent Mode)
+        return; // Locked නම් මෙතනින් නවතිනවා
     }
 
     // B. බොට් වැඩ නම් (LOCK කරන විදිහ)
-    // Lock කරන්නත්: Command + Admin + TAG (@BotName) ඕනේ
+    // Lock කරන්න: Admin + TAG (@BotName)
     if (isLockCmd && isSenderAdmin && isBotMentioned) {
         db.isBotLocked = true;
         await updateGroupData(from, { isBotLocked: true });
