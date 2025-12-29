@@ -4,7 +4,7 @@ const CONFIG = require('./config');
 const Media = require('./media_logic'); 
 const yts = require('yt-search'); 
 const axios = require('axios');
-
+const mongoose = require('mongoose');
 // ============================================================
 // 📂 SYSTEM CONFIGURATION & ASSETS
 // ============================================================
@@ -39,7 +39,7 @@ const FACTS = [
 // ============================================================
 // 💾 MONGODB CONNECTION & SCHEMA
 // ============================================================
-const mongoose = require('mongoose');
+
 
 const groupSchema = new mongoose.Schema({
     _id: String,       // Group ID
