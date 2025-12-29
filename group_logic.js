@@ -193,48 +193,47 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     const isBotAdmin = participants.some(p => p.id.includes(botNum) && (p.admin === 'admin' || p.admin === 'superadmin'));
     
    // ============================================================
-    // 🔒 3. ADMIN GATEKEEPER (DEBUG VERSION)
+    // 🔒 3. ADMIN GATEKEEPER (OPTIMIZED)
     // ============================================================
     
-    // බොට්ගේ JID එක හරියට හදාගන්නවා
-    const botJid = sock.user.id.split(':')[0] + "@s.whatsapp.net";
-    const isBotMentioned = mentions.includes(botJid);
+    // බොට්ගේ තමන්ගේම JID එක හොයාගන්න වඩාත් සාර්ථක ක්‍රමය
+    const botIdRaw = sock.user.id;
+    const botJid = botIdRaw.includes(':') 
+                   ? botIdRaw.split(':')[0] + "@s.whatsapp.net" 
+                   : botIdRaw.split('@')[0] + "@s.whatsapp.net";
 
-    const cmdText = text.toLowerCase();
-    const isUnlockCmd = cmdText.includes('.activate') || cmdText.includes('.unlock');
-    const isLockCmd = cmdText.includes('.lock') || cmdText.includes('.deactivate');
+    const cmdText = text.toLowerCase().trim();
+    
+    // බොට්ව ටැග් කරලාද කියලා බලන වඩාත් පුළුල් ක්‍රමය
+    const isBotMentioned = mentions.some(m => m.includes(botJid.split('@')[0])) || 
+                           msg.message?.extendedTextMessage?.contextInfo?.participant?.includes(botJid.split('@')[0]);
 
-    // DEBUG LOGS (මේවා Koyeb Logs වල වැටෙයි)
-    if (isUnlockCmd || isLockCmd) {
-        console.log(`🔍 DEBUG CHECK:`);
-        console.log(`   - Command Found: ${cmdText}`);
-        console.log(`   - Sender Admin?: ${isSenderAdmin}`);
-        console.log(`   - Bot Mentioned?: ${isBotMentioned}`);
-        console.log(`   - Current Lock Status: ${db.isBotLocked}`);
-    }
+    const isUnlockCmd = cmdText.startsWith('.activate') || cmdText.startsWith('.unlock');
+    const isLockCmd = cmdText.startsWith('.lock') || cmdText.startsWith('.deactivate');
 
-    // A. බොට් LOCK වෙලා නම් (UNLOCK කරන විදිහ)
+    // 1. බොට් LOCK වෙලා නම් (UNLOCK LOGIC)
     if (db.isBotLocked) {
-        // Unlock කරන්න: Admin + TAG (@BotName)
         if (isUnlockCmd) {
             if (isSenderAdmin && isBotMentioned) {
                 db.isBotLocked = false;
                 await updateGroupData(from, { isBotLocked: false });
-                await sock.sendMessage(from, { text: "🔓 *Bot Activated!* System is now Online." });
+                await sock.sendMessage(from, { text: "🔓 *Bot Activated!*\nSystem is now Online for this group." });
                 console.log("✅ Bot Unlocked Successfully!");
-            } else {
-                console.log("❌ Unlock Failed: Not Admin OR Bot Not Tagged");
+                return; 
+            } else if (isUnlockCmd && !isBotMentioned) {
+                // බොට්ව ටැග් කරලා නැත්නම් විතරක් පොඩි මතක් කිරීමක්
+                await sock.sendMessage(from, { text: "⚠️ Please *mention/tag* the bot to unlock.\nExample: `.unlock @bot`" });
+                return;
             }
         }
-        return; // Locked නම් මෙතනින් නවතිනවා
+        return; // වෙනත් කිසිම command එකක් වැඩ කරන්නේ නැත
     }
 
-    // B. බොට් වැඩ නම් (LOCK කරන විදිහ)
-    // Lock කරන්න: Admin + TAG (@BotName)
+    // 2. බොට් වැඩ නම් (LOCK LOGIC)
     if (isLockCmd && isSenderAdmin && isBotMentioned) {
         db.isBotLocked = true;
         await updateGroupData(from, { isBotLocked: true });
-        await sock.sendMessage(from, { text: "🔒 *Bot Locked!* System going Offline." });
+        await sock.sendMessage(from, { text: "🔒 *Bot Locked!*\nSystem going Offline." });
         return;
     }
     // ============================================================
