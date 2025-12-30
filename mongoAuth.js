@@ -1,74 +1,74 @@
 const mongoose = require('mongoose');
-const { proto, initAuthCreds, BufferJSON } = require('@whiskeysockets/baileys');
+const { BufferJSON, initAuthCreds, proto } = require('@whiskeysockets/baileys');
 
-const authSchema = new mongoose.Schema({ _id: String, creds: Object });
-const Auth = mongoose.model('Auth', authSchema);
-// Instance එකක් දැනට වැඩද බලන්න පාවිච්චි කරන මොඩල් එක
-const lockSchema = new mongoose.Schema({ 
-    _id: String, 
-    active: Boolean, 
-    lastHeartbeat: Date 
+// ============================================================
+// 🛡️ HYBRID SESSION SCHEMA
+// ============================================================
+const sessionSchema = new mongoose.Schema({
+    _id: String,
+    creds: Object,
+    keys: Object
 });
-const InstanceLock = mongoose.model('InstanceLock', lockSchema);
+
+const SessionModel = mongoose.models.Session || mongoose.model('Session', sessionSchema);
 
 const useMongoDBAuthState = async (collectionName) => {
     
-    // Data ලියන විදිහ (Buffer -> JSON)
-    const writeData = (data, id) => {
-        return { _id: id, creds: JSON.parse(JSON.stringify(data, BufferJSON.replacer)) };
-    };
+    // 1. පටන් ගද්දී විතරක් DB එකෙන් ගන්නවා
+    let dbData = await SessionModel.findById(collectionName);
+    
+    let creds = dbData?.creds ? JSON.parse(JSON.stringify(dbData.creds), BufferJSON.reviver) : initAuthCreds();
+    let keys = dbData?.keys ? JSON.parse(JSON.stringify(dbData.keys), BufferJSON.reviver) : {};
 
-    // Data කියවන විදිහ (JSON -> Buffer)
-    const readData = async (id) => {
+    // 2. සේව් කරන Function එක (මේක කෝල් කරොත් විතරයි DB එකට යන්නේ)
+    const saveToDB = async () => {
         try {
-            const data = await Auth.findById(id);
-            if (!data) return null;
-            return JSON.parse(JSON.stringify(data.creds), BufferJSON.reviver);
-        } catch (error) { 
-            return null; 
+            await SessionModel.findByIdAndUpdate(
+                collectionName, 
+                { 
+                    _id: collectionName, 
+                    creds: JSON.parse(JSON.stringify(creds, BufferJSON.replacer)), 
+                    keys: JSON.parse(JSON.stringify(keys, BufferJSON.replacer)) 
+                }, 
+                { upsert: true }
+            );
+        } catch (error) {
+            console.error('⚠️ Session Backup Failed:', error);
         }
     };
-
-    const removeData = async (id) => {
-        try { await Auth.findByIdAndDelete(id); } catch (error) {}
-    };
-
-    const creds = await readData(collectionName) || initAuthCreds();
 
     return {
         state: {
             creds,
             keys: {
-                get: async (type, ids) => {
+                get: (type, ids) => {
                     const data = {};
-                    await Promise.all(ids.map(async (id) => {
-                        let value = await readData(`${collectionName}-${type}-${id}`);
+                    ids.forEach(id => {
+                        let value = keys[`${type}-${id}`];
                         if (type === 'app-state-sync-key' && value) {
                             value = proto.Message.AppStateSyncKeyData.fromObject(value);
                         }
                         data[id] = value;
-                    }));
+                    });
                     return data;
                 },
-                set: async (data) => {
-                    const tasks = [];
+                set: (data) => {
                     for (const category in data) {
                         for (const id in data[category]) {
                             const value = data[category][id];
-                            const key = `${collectionName}-${category}-${id}`;
+                            const key = `${category}-${id}`;
                             if (value) {
-                                tasks.push(Auth.findByIdAndUpdate(key, writeData(value, key), { upsert: true, new: true }));
+                                keys[key] = value;
                             } else {
-                                tasks.push(removeData(key));
+                                delete keys[key];
                             }
                         }
                     }
-                    await Promise.all(tasks);
                 }
             }
         },
         saveCreds: async () => {
-            await Auth.findByIdAndUpdate(collectionName, writeData(creds, collectionName), { upsert: true, new: true });
+            await saveToDB();
         }
     };
 };
