@@ -64,6 +64,7 @@ const useMongoDBAuthState = async (collectionName) => {
                             }
                         }
                     }
+                    // මෙතනින් DB එකට සේව් වෙන්නේ නෑ. RAM එකට විතරයි. [cite: 139]
                 }
             }
         },
