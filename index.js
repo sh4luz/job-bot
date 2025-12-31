@@ -9,7 +9,7 @@ const pino = require('pino');
 //const qrcode = require('qrcode-terminal');
 const fs = require('fs');
 const mongoose = require('mongoose'); // ✅ අලුතෙන් එකතු කරන්න
-const { useMongoDBAuthState } = require('./mongoAuth'); // ✅ අලුතෙන් එකතු කරන්න
+const { useMongoDBAuthState, InstanceLock } = require('./mongoAuth');
 const cron = require('node-cron');
 const Tesseract = require('tesseract.js');
 const path = require('path'); 
@@ -18,8 +18,7 @@ const path = require('path');
 // 💾 MONGODB SCHEMAS (අලුතින් එකතු කළ කොටස)
 // ============================================================
 // 1. Instance Lock Schema (Koyeb Fix එකට)
-const lockSchema = new mongoose.Schema({ _id: String, active: Boolean });
-const InstanceLock = mongoose.model('InstanceLock', lockSchema);
+
 
 // 2. Global Data Schema (Settings, Ban, Video Usage ඔක්කොම එකට)
 const globalDataSchema = new mongoose.Schema({
@@ -1354,3 +1353,4 @@ server.listen(port, () => {
 });
 
 // --------------------
+
