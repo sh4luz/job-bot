@@ -344,7 +344,7 @@ if (mongoose.connection.readyState !== 1) {
 
     // 2. Session Load (MongoDB හරහා)
     // පරණ නම වෙනුවට අලුත් නමක් (V2, V3 වගේ) දෙන්න
-const sessionName = process.env.SESSION_ID || 'job_bot_session_vision127';
+const sessionName = process.env.SESSION_ID || 'job_bot_session_visionMOD1';
     const { state, saveCreds } = await useMongoDBAuthState(sessionName);
     
     console.log("🔄 Initializing WhatsApp Connection...");
@@ -355,7 +355,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_vision127';
         version,
         auth: state,
         logger: pino({ level: 'silent' }),
-        browser: ["Zorin", "Chrome", "20.0.04"], 
+        browser: ["Ubuntu", "Chrome", "20.0.04"],
         printQRInTerminal: false, // QR පෙන්වන්නේ නෑ
         markOnlineOnConnect: true, 
         generateHighQualityLinkPreview: true,
@@ -1349,6 +1349,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
