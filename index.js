@@ -498,44 +498,51 @@ async function startBot() {
 
     sock.ev.on('creds.update', saveCreds);
 
-    // Connection Updates
-    sock.ev.on('connection.update', async (update) => {
-
-        
-        const { connection, lastDisconnect } = update;
-        //if(qr) qrcode.generate(qr, { small: true });
-        if(connection === 'close') {
-            // Loop එක නවත්තනවා (Memory Leak නොවෙන්න)
+  // Connection Updates
+    sock.ev.on('connection.update', async (update) => {
+        const { connection, lastDisconnect } = update;
+        
+        if(connection === 'close') {
+            // Loop එක නවත්තනවා
             clearInterval(saveInterval);
             await InstanceLock.findByIdAndUpdate("main_bot_lock", { active: false });
 
             const reason = lastDisconnect?.error?.output?.statusCode;
             console.log("❌ Connection Closed. Reason:", reason);
             
-            // 🔥 වෙනස 3: 401, 403, 440 ආවොත් Session එක මකලා දානවා (Clean Up)
-            if (reason === DisconnectReason.loggedOut || reason === 401 || reason === 403 || reason === 440) {
-                console.log("⚠️ Session Corrupted or Logged Out! Cleaning up DB...");
-                await clearSession(); // Database එකෙන් මකනවා
-                console.log("🛑 Bot Stopped. Please Redeploy to Pair Again.");
-                process.exit(0); // නවතිනවා
+            // 🔥 විශේෂ වෙනස: බොට් තාම Register වෙලා නැත්නම් (Pairing කාලේ), Session මකන්න එපා!
+            // එහෙම වුනොත් තමයි අර Pairing Code එක ගහන්න කලින් නවතින්නේ.
+            const isRegistered = sock?.authState?.creds?.registered;
+
+            if (isRegistered && (reason === DisconnectReason.loggedOut || reason === 401 || reason === 403)) {
+                console.log("⚠️ Account Logged Out! Cleaning up DB...");
+                await clearSession(); 
+                console.log("🛑 Bot Stopped. Please Redeploy.");
+                process.exit(0);
             } 
+            else if (reason === 440) {
+                 // 440 ආවොත් අනිවාර්යයෙන්ම මකන්න ඕනේ
+                 console.log("⚠️ Session Conflict (440). Cleaning up...");
+                 await clearSession();
+                 process.exit(0);
+            }
             else {
-                // වෙන ප්‍රශ්නයක් නම් විතරක් Reconnect වෙනවා
-                console.log("⚠️ Reconnecting in 5 seconds...");
+                // 515 හෝ වෙනත් Error වලදී නිකන්ම Reconnect වෙන්න (Delete කරන්න එපා)
+                console.log("⚠️ Minor Issue. Reconnecting in 5s...");
                 setTimeout(startBot, 5000);
             }
         
-        } else if (connection === 'open') {
-    console.log('✅ Bot Connected Successfully!');
-    Logger.log('✅ Bot Connected!');
+        } else if (connection === 'open') {
+            console.log('✅ Bot Connected Successfully!');
+            Logger.log('✅ Bot Connected!');
 
-    
+            // පටන් ගත්ත ගමන් පාරක් Save කරමු
+            await saveSessionToDB();
 
-    sendAdminCode();
-    healthCheck.checkServers(sock);
-}
-
-    });
+            sendAdminCode();
+            healthCheck.checkServers(sock);
+        }
+    });
 
     // ============================================================
     // 👋 GROUP PARTICIPANTS UPDATE (Welcome/Bye)
@@ -1417,3 +1424,4 @@ const server = http.createServer((req, res) => {
     res.end('Agent Z Bot is Running! 🚀\n');
 });
 server.listen(port, () => console.log(`Server running on port ${port}`));                       
+
