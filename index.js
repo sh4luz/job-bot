@@ -328,33 +328,27 @@ async function startBot() {
     }
 
     // ==========================================
-    // 2. KOYEB LOCK & LOAD (Database එකට පස්සේ මේක!)
-    // ==========================================
-    const lockId = "main_bot_lock";
-    
-    // A. Check Lock
-    // දැන් DB connect වෙලා නිසා මේක එරර් නැතුව වැඩ කරනවා
-    let lock = await InstanceLock.findById(lockId);
-    if (lock && lock.active) {
-        console.log("⚠️ Another instance active. Waiting 100s...");
-        await new Promise(r => setTimeout(r, 100000)); // 100s Wait
-    }
-    
-    // B. Set Lock
-    await InstanceLock.findByIdAndUpdate(lockId, { active: true }, { upsert: true });
+    // 2. KOYEB LOCK & LOAD (Fast Start Fix)
+    // ==========================================
+    const lockId = "main_bot_lock";
+    
+    // 🔥 FIX: තත්පර 100ක් බලන් ඉන්න එක අයින් කළා. 
+    // කෙලින්ම Force Unlock කරලා බොට්ව පටන් ගන්නවා.
+    await InstanceLock.findByIdAndUpdate(lockId, { active: true }, { upsert: true });
 
-    // C. Load Data
-    const dbData = await GlobalData.findById("bot_master_data");
-    if (dbData) {
-        BANNED_USERS = dbData.bannedUsers || {};
-        BAD_WORDS = dbData.badWords || [];
-        SETTINGS = { ...SETTINGS, ...dbData.settings }; 
-        VIDEO_USAGE = dbData.videoUsage || {};
-        console.log("✅ Database Loaded Successfully!");
-    }
+    // C. Load Data (මෙතනින් පල්ලෙහා ටික එහෙම්මම තියන්න)
+    const dbData = await GlobalData.findById("bot_master_data");
+    if (dbData) {
+        BANNED_USERS = dbData.bannedUsers || {};
+        BAD_WORDS = dbData.badWords || [];
+        SETTINGS = { ...SETTINGS, ...dbData.settings }; 
+        VIDEO_USAGE = dbData.videoUsage || {};
+        console.log("✅ Database Loaded Successfully!");
+    }
+
 
     // ... (ඉතිරි කෝඩ් එක Session Load etc. එහෙම්මම තියෙන්න දෙන්න) ...
-    const sessionName = process.env.SESSION_ID || 'job_bot_session_v47';
+    const sessionName = process.env.SESSION_ID || 'job_bot_session_SUPER_V1';
     // ...
     // 🔥 වෙනස 1: අලුත් Auth Functions ටික මෙතනින් ගන්න
     const { state, saveCreds, saveSessionToDB, clearSession } = await useMongoDBAuthState(sessionName);
@@ -372,7 +366,7 @@ async function startBot() {
         version,
         auth: state,
         logger: pino({ level: 'silent' }),
-        browser: ["Windows", "Chrome", "20.0.04"], 
+        browser: ["Ubuntu", "Chrome", "20.0.04"], 
         printQRInTerminal: false, // QR පෙන්වන්නේ නෑ
         markOnlineOnConnect: true, 
         generateHighQualityLinkPreview: true,
@@ -1370,59 +1364,24 @@ startBot();
 
 
 
-// ============================================================
-// 🛑 GRACEFUL SHUTDOWN (The Safe Lock Method)
-// ============================================================
-// Koyeb එකෙන් නවත්වද්දී Session එක කැඩෙන්න නොදී බේරාගැනීම
+// ... (Graceful Shutdown කෝඩ් එකට පස්සේ) ...
 
-let isShuttingDown = false;
-
-const saveAndExit = async () => {
-    if (isShuttingDown) return;
-    isShuttingDown = true;
-
-    console.log("🛑 STOPPING BOT: Cutting Connection & Saving State...");
-    
-    try {
-        // 1. Connection එක කපනවා (අලුත් යතුරු එන එක නවත්වන්න)
-        if (sock && sock.end) {
-            sock.end(undefined);
-        }
-
-        // 2. තත්පරයක් ඉන්නවා (Race Condition Fix)
-        await new Promise(r => setTimeout(r, 1000));
-
-        // 3. දැන් RAM එකේ තියෙන දේ Database එකට දානවා
-        if (sock && sock.authState && sock.authState.saveCreds) {
-            // *සටහන: mongoAuth.js එකේ saveCreds හරහා මේක වෙන්නේ නෑ, 
-            // ඒ නිසා අපි මැනුවලි saveSessionToDB කෝල් කරන්න ඕනේ, 
-            // නමුත් මෙතන sock object එක ඇතුලේ ඒක නෑ.
-            // ඒ නිසා අපි කෙලින්ම DB close කරනවා (Interval එකෙන් Save වෙලා තියෙන්නේ)
-            console.log("💾 Closing Database Connection...");
-        }
-
-        if (mongoose.connection.readyState === 1) {
-            await mongoose.disconnect();
-        }
-
-    } catch (err) {
-        console.error("❌ Shutdown Error:", err);
-    }
-
-    console.log("👋 System Exiting.");
-    process.exit(0);
-};
-
-process.on('SIGINT', saveAndExit);
-process.on('SIGTERM', saveAndExit);
+// 🔥 මේක එක පාරයි තියෙන්න ඕනේ!
+startBot();
 
 // --- KOYEB SERVER (Keep Alive) ---
 const http = require('http');
 const port = process.env.PORT || 8000;
+
+// සර්වර් එක එක පාරක් විතරක් හදන්න
 const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     res.end('Agent Z Bot is Running! 🚀\n');
 });
-server.listen(port, () => console.log(`Server running on port ${port}`));                       
+
+// listen එකත් එක පාරයි!
+server.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+});
 
 
