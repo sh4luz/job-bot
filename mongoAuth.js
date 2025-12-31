@@ -1,98 +1,82 @@
 const mongoose = require('mongoose');
-const { BufferJSON, initAuthCreds, proto } = require('@whiskeysockets/baileys');
+const { proto, initAuthCreds, BufferJSON } = require('@whiskeysockets/baileys');
 
-// ============================================================
-// 🛡️ HYBRID SESSION SCHEMA
-// ============================================================
-const sessionSchema = new mongoose.Schema({
-    _id: String,
-    creds: Object,
-    keys: Object
+const authSchema = new mongoose.Schema({ _id: String, creds: Object });
+const Auth = mongoose.model('Auth', authSchema);
+// Instance එකක් දැනට වැඩද බලන්න පාවිච්චි කරන මොඩල් එක
+const lockSchema = new mongoose.Schema({ 
+    _id: String, 
+    active: Boolean, 
+    lastHeartbeat: Date 
 });
+const InstanceLock = mongoose.model('InstanceLock', lockSchema);
 
-const SessionModel = mongoose.models.Session || mongoose.model('Session', sessionSchema);
 
 const useMongoDBAuthState = async (collectionName) => {
-    
-    // 1. පටන් ගද්දී DB එකෙන් ගන්නවා
-    let dbData = await SessionModel.findById(collectionName);
-    
-    let creds = dbData?.creds ? JSON.parse(JSON.stringify(dbData.creds), BufferJSON.reviver) : initAuthCreds();
-    let keys = dbData?.keys ? JSON.parse(JSON.stringify(dbData.keys), BufferJSON.reviver) : {};
 
-    // 🔥 FIX: එකපාර Save දෙකක් නොවෙන්න "Lock" එකක් දානවා (Error #2 & #7 Solved)
-    let isSaving = false;
+    // Data ලියන විදිහ (Buffer -> JSON)
+    const writeData = (data, id) => {
+        return { _id: id, creds: JSON.parse(JSON.stringify(data, BufferJSON.replacer)) };
+    };
 
-    const saveToDB = async () => {
-        // දැනටමත් Save වෙනවා නම්, ආයේ අත දාන්න එපා (Return)
-        if (isSaving) return;
-        isSaving = true;
 
+    // Data කියවන විදිහ (JSON -> Buffer)
+    const readData = async (id) => {
         try {
-            await SessionModel.findByIdAndUpdate(
-                collectionName, 
-                { 
-                    _id: collectionName, 
-                    creds: JSON.parse(JSON.stringify(creds, BufferJSON.replacer)), 
-                    keys: JSON.parse(JSON.stringify(keys, BufferJSON.replacer)) 
-                }, 
-                { upsert: true }
-            );
-        } catch (error) {
-            console.error('⚠️ Session Save Failed:', error);
-        } finally {
-            // වැඩේ ඉවර වුනාම Lock එක අරිනවා
-            isSaving = false;
+            const data = await Auth.findById(id);
+            if (!data) return null;
+            return JSON.parse(JSON.stringify(data.creds), BufferJSON.reviver);
+        } catch (error) { 
+            return null; 
+
+
+
+
+
+
         }
     };
 
-    // 3. Session මකන Function එක
-    const clearSession = async () => {
-        try {
-            await SessionModel.findByIdAndDelete(collectionName);
-            console.log('🗑️ Corrupted Session Deleted from DB.');
-        } catch (error) {
-            console.error('⚠️ Failed to clear session:', error);
-        }
+    const removeData = async (id) => {
+        try { await Auth.findByIdAndDelete(id); } catch (error) {}
     };
+
+    const creds = await readData(collectionName) || initAuthCreds();
 
     return {
         state: {
             creds,
             keys: {
-                get: (type, ids) => {
+                get: async (type, ids) => {
                     const data = {};
-                    ids.forEach(id => {
-                        let value = keys[`${type}-${id}`];
+                    await Promise.all(ids.map(async (id) => {
+                        let value = await readData(`${collectionName}-${type}-${id}`);
                         if (type === 'app-state-sync-key' && value) {
                             value = proto.Message.AppStateSyncKeyData.fromObject(value);
                         }
                         data[id] = value;
-                    });
+                    }));
                     return data;
                 },
-                set: (data) => {
+                set: async (data) => {
+                    const tasks = [];
                     for (const category in data) {
                         for (const id in data[category]) {
                             const value = data[category][id];
-                            const key = `${category}-${id}`;
+                            const key = `${collectionName}-${category}-${id}`;
                             if (value) {
-                                keys[key] = value;
+                                tasks.push(Auth.findByIdAndUpdate(key, writeData(value, key), { upsert: true, new: true }));
                             } else {
-                                delete keys[key];
+                                tasks.push(removeData(key));
                             }
                         }
                     }
-                    // මෙතන තිබ්බ saveToDB() අයින් කළා. දැන් Auto Save එකෙන් විතරයි යන්නේ.
+                    await Promise.all(tasks);
                 }
             }
         },
         saveCreds: async () => {
-            await saveToDB();
-        },
-        saveSessionToDB: saveToDB,
-        clearSession: clearSession
+            await Auth.findByIdAndUpdate(collectionName, writeData(creds, collectionName), { upsert: true, new: true });
+        }
     };
 };
-
-module.exports = { useMongoDBAuthState };
