@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const { BufferJSON, initAuthCreds, proto } = require('@whiskeysockets/baileys');
 
 // ============================================================
-// 🛡️ HYBRID SESSION SCHEMA
+// 🛡️ HYBRID SESSION SCHEMA (Fixed for Pairing)
 // ============================================================
 const sessionSchema = new mongoose.Schema({
     _id: String,
@@ -14,7 +14,7 @@ const SessionModel = mongoose.models.Session || mongoose.model('Session', sessio
 
 const useMongoDBAuthState = async (collectionName) => {
     
-    // 1. පටන් ගද්දී විතරක් DB එකෙන් ගන්නවා
+    // 1. පටන් ගද්දී DB එකෙන් ගන්නවා
     let dbData = await SessionModel.findById(collectionName);
     
     let creds = dbData?.creds ? JSON.parse(JSON.stringify(dbData.creds), BufferJSON.reviver) : initAuthCreds();
@@ -32,13 +32,11 @@ const useMongoDBAuthState = async (collectionName) => {
                 }, 
                 { upsert: true }
             );
-            console.log('💾 Session Saved to DB Successfully!');
         } catch (error) {
             console.error('⚠️ Session Backup Failed:', error);
         }
     };
 
-    // 3. Session එක මකන Function එක (මේක තමයි ඔයාගේ Error එකට බෙහෙත)
     const clearSession = async () => {
         try {
             await SessionModel.findByIdAndDelete(collectionName);
@@ -78,10 +76,11 @@ const useMongoDBAuthState = async (collectionName) => {
                 }
             }
         },
-        saveCreds: () => {
-            return true; 
+        // 🔥 වෙනස: මෙන්න මේක අපි ආයේ Active කරනවා. 
+        // නැත්නම් Pairing Code එක ගැහුවට පස්සේ Restart වුනොත් ඔක්කොම වතුරේ.
+        saveCreds: async () => {
+            await saveToDB();
         },
-        // 🔥 මේ ටික තමයි අලුතෙන් එලියට දෙන්නේ
         saveSessionToDB: saveToDB,
         clearSession: clearSession
     };
