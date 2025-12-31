@@ -510,25 +510,26 @@ async function startBot() {
             const reason = lastDisconnect?.error?.output?.statusCode;
             console.log("❌ Connection Closed. Reason:", reason);
             
-            // 🔥 විශේෂ වෙනස: බොට් තාම Register වෙලා නැත්නම් (Pairing කාලේ), Session මකන්න එපා!
-            // එහෙම වුනොත් තමයි අර Pairing Code එක ගහන්න කලින් නවතින්නේ.
+            // 🔥 විශේෂ වෙනස: බොට් තාම Register වෙලා නැත්නම් (Pairing කාලේ), 
+            // 401 ආවත් Session මකන්න එපා! කෙලින්ම Reconnect වෙන්න.
             const isRegistered = sock?.authState?.creds?.registered;
 
-            if (isRegistered && (reason === DisconnectReason.loggedOut || reason === 401 || reason === 403)) {
+            if (!isRegistered && (reason === 401 || reason === DisconnectReason.loggedOut)) {
+                console.log("⚠️ Pairing Glitch (401). Retrying without deleting session...");
+                setTimeout(startBot, 3000); // 3 Seconds වලින් ආයේ ට්‍රයි කරනවා
+                return;
+            }
+
+            // සාමාන්‍ය විදිහට Log out වුනොත් හෝ Session කැඩුනොත් විතරක් මකනවා
+            if (reason === DisconnectReason.loggedOut || reason === 401 || reason === 403 || reason === 440) {
                 console.log("⚠️ Account Logged Out! Cleaning up DB...");
                 await clearSession(); 
                 console.log("🛑 Bot Stopped. Please Redeploy.");
                 process.exit(0);
             } 
-            else if (reason === 440) {
-                 // 440 ආවොත් අනිවාර්යයෙන්ම මකන්න ඕනේ
-                 console.log("⚠️ Session Conflict (440). Cleaning up...");
-                 await clearSession();
-                 process.exit(0);
-            }
             else {
-                // 515 හෝ වෙනත් Error වලදී නිකන්ම Reconnect වෙන්න (Delete කරන්න එපා)
-                console.log("⚠️ Minor Issue. Reconnecting in 5s...");
+                // වෙනත් Network Errors වලදී (515 වගේ)
+                console.log("⚠️ Connection Drop. Reconnecting...");
                 setTimeout(startBot, 5000);
             }
         
@@ -543,7 +544,6 @@ async function startBot() {
             healthCheck.checkServers(sock);
         }
     });
-
     // ============================================================
     // 👋 GROUP PARTICIPANTS UPDATE (Welcome/Bye)
     // ============================================================
@@ -1424,4 +1424,5 @@ const server = http.createServer((req, res) => {
     res.end('Agent Z Bot is Running! 🚀\n');
 });
 server.listen(port, () => console.log(`Server running on port ${port}`));                       
+
 
