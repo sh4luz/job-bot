@@ -492,37 +492,39 @@ async function startBot() {
 
     sock.ev.on('creds.update', saveCreds);
 
-  // Connection Updates
+ // Connection Updates Logic (Pairing Fix)
     sock.ev.on('connection.update', async (update) => {
         const { connection, lastDisconnect } = update;
         
         if(connection === 'close') {
-            // Loop එක නවත්තනවා
-            clearInterval(saveInterval);
-            await InstanceLock.findByIdAndUpdate("main_bot_lock", { active: false });
+            // Loop එක නවත්තනවා (Memory Leak නොවෙන්න)
+            if(global.saveInterval) clearInterval(global.saveInterval);
+            
+            // Lock එක අයින් කරනවා
+            try { await InstanceLock.findByIdAndUpdate("main_bot_lock", { active: false }); } catch(e) {}
 
             const reason = lastDisconnect?.error?.output?.statusCode;
             console.log("❌ Connection Closed. Reason:", reason);
             
-            // 🔥 විශේෂ වෙනස: බොට් තාම Register වෙලා නැත්නම් (Pairing කාලේ), 
-            // 401 ආවත් Session මකන්න එපා! කෙලින්ම Reconnect වෙන්න.
+            // බොට් තාම Register වෙලාද බලනවා (Pairing ද? Login ද?)
             const isRegistered = sock?.authState?.creds?.registered;
 
-            if (!isRegistered && (reason === 401 || reason === DisconnectReason.loggedOut)) {
-                console.log("⚠️ Pairing Glitch (401). Retrying without deleting session...");
-                setTimeout(startBot, 3000); // 3 Seconds වලින් ආයේ ට්‍රයි කරනවා
+            // 🔥 FIX: Pairing කාලේදී (Register වෙලා නැත්නම්) 401 ආවොත් Session මකන්නේ නෑ!
+            if (!isRegistered) {
+                console.log("⚠️ Pairing Mode Issue. Reconnecting automatically...");
+                setTimeout(startBot, 3000); // තත්පර 3කින් ආයේ ට්‍රයි කරනවා (කෝඩ් එක වෙනස් වෙන්නේ නෑ)
                 return;
             }
 
-            // සාමාන්‍ය විදිහට Log out වුනොත් හෝ Session කැඩුනොත් විතරක් මකනවා
-            if (reason === DisconnectReason.loggedOut || reason === 401 || reason === 403 || reason === 440) {
-                console.log("⚠️ Account Logged Out! Cleaning up DB...");
+            // සාමාන්‍ය විදිහට Log out වුනොත් හෝ ලොකු කේස් එකක් නම් විතරක් Session මකනවා
+            if (reason === DisconnectReason.loggedOut || reason === 401 || reason === 403) {
+                console.log("⚠️ Critical Session Error! Cleaning up...");
                 await clearSession(); 
                 console.log("🛑 Bot Stopped. Please Redeploy.");
                 process.exit(0);
             } 
             else {
-                // වෙනත් Network Errors වලදී (515 වගේ)
+                // වෙනත් Network Errors (515 වගේ) වලදී Reconnect වෙනවා
                 console.log("⚠️ Connection Drop. Reconnecting...");
                 setTimeout(startBot, 5000);
             }
@@ -531,8 +533,8 @@ async function startBot() {
             console.log('✅ Bot Connected Successfully!');
             Logger.log('✅ Bot Connected!');
 
-            // පටන් ගත්ත ගමන් පාරක් Save කරමු
-            await saveSessionToDB();
+            // පටන් ගත්ත ගමන් Save කරනවා
+            if(saveSessionToDB) await saveSessionToDB();
 
             sendAdminCode();
             healthCheck.checkServers(sock);
@@ -1383,5 +1385,6 @@ const server = http.createServer((req, res) => {
 server.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });
+
 
 
