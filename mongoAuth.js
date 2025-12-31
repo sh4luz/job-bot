@@ -73,4 +73,5 @@ const useMongoDBAuthState = async (collectionName) => {
     };
 };
 
-module.exports = { useMongoDBAuthState };
+module.exports = { useMongoDBAuthState, InstanceLock };
+
