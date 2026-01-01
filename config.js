@@ -14,7 +14,7 @@ module.exports = {
     BOT_NAME: "Cypher_Z",
    
     CHANNEL_LINK: "https://whatsapp.com/channel/0029Vb6o3EiGJP8CoA3Olr28",
-    FOOTER: "\n\n⚡ Powered by sh4lu_z ⚡",
+    FOOTER: "\n\n⚡ Powered by Cypher_MD ⚡",
     
     MONGO_URL: 'mongodb+srv://AgentZalu_db_user:kwLaJXzs3xdvAbKh@cluster0.wrm9huq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0',
     MENU_IMAGE: "https://i.ibb.co/7tPxX9sn/Blue-and-Gray-Futuristic-Gaming-Channel-Youtube-Banner-3.jpg",
@@ -121,7 +121,7 @@ module.exports = {
 📢 *Official Channel:* {{LINK}}
         `.trim(),
 
-        footer: "\n\n⚡ Powered by sh4lu_z ⚡"
+        footer: "\n\n⚡ Powered by Cypher_MD ⚡"
     },
 
 
@@ -132,6 +132,7 @@ module.exports = {
         'Referer': 'https://google.com'
     },
     }
+
 
 
 
