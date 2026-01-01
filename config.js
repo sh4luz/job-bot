@@ -12,7 +12,7 @@ module.exports = {
  
     // 🤖 BOT DETAILS
     BOT_NAME: "Cypher_Z",
-    LICENSE_KEY: "VIP-KEY-1234567890",
+    LICENSE_KEY: "",
     CHANNEL_LINK: "https://whatsapp.com/channel/0029Vb6o3EiGJP8CoA3Olr28",
  
     FOOTER: "\n\n⚡ Powered by Cypher_MD ⚡",
@@ -156,6 +156,7 @@ module.exports = {
         'Referer': 'https://google.com'
     },
     }
+
 
 
 
