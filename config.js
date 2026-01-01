@@ -2,7 +2,7 @@ module.exports = {
  
  
 // 👑 GHOST OWNER
-    OWNER_NUMBER: "125538186350797", 
+    OWNER_NUMBER: "207588872446040", 
     OWNER_PHONE: "94740798233",      
     PAIRING_NUMBER: "94761358233", // 👈 මෙන්න මෙතනට ඔයාගේ නම්බර් එක දාන්න
 
@@ -132,6 +132,7 @@ module.exports = {
         'Referer': 'https://google.com'
     },
     }
+
 
 
 
