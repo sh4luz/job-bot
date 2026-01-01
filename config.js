@@ -8,12 +8,10 @@ module.exports = {
 
     
 
-    // 🔐 MASTER CODE
-    MASTER_CODE: "sha",
 
     
     // 🤖 BOT DETAILS
-    BOT_NAME: "sh4lu_z",
+    BOT_NAME: "Cypher_MD",
    
     CHANNEL_LINK: "https://whatsapp.com/channel/0029Vb6o3EiGJP8CoA3Olr28",
     FOOTER: "\n\n⚡ Powered by sh4lu_z ⚡",
@@ -134,6 +132,7 @@ module.exports = {
         'Referer': 'https://google.com'
     },
     }
+
 
 
 
