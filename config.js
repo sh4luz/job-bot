@@ -1,24 +1,38 @@
 module.exports = {             
- 
+
+ // ============================================================
+// 🟢 USER SETTINGS (ඔබට වෙනස් කළ හැකි කොටස)
+// 🟢 EDITABLE SECTION: You can change these settings.
+// ============================================================
  
 // 👑 GHOST OWNER
     OWNER_NUMBER: "207588872446040", 
     OWNER_PHONE: "94740798233",      
-    PAIRING_NUMBER: "94761358233", // 👈 මෙන්න මෙතනට ඔයාගේ නම්බර් එක දාන්න
-
-    
-
-
-    
+    PAIRING_NUMBER: "94761358233", 
+ 
     // 🤖 BOT DETAILS
     BOT_NAME: "Cypher_Z",
    
     CHANNEL_LINK: "https://whatsapp.com/channel/0029Vb6o3EiGJP8CoA3Olr28",
+ 
     FOOTER: "\n\n⚡ Powered by Cypher_MD ⚡",
     
     MONGO_URL: 'mongodb+srv://AgentZalu_db_user:kwLaJXzs3xdvAbKh@cluster0.wrm9huq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0',
+ 
     MENU_IMAGE: "https://i.ibb.co/7tPxX9sn/Blue-and-Gray-Futuristic-Gaming-Channel-Youtube-Banner-3.jpg",
 
+
+ 
+// 👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇
+// 🛑 WARNING: DO NOT EDIT ANYTHING BELOW THIS LINE!
+// 🛑 අවවාදයයි: මෙතැනින් පහළ කිසිම දෙයක් වෙනස් කරන්න එපා!
+// 🛑 If you change the code below, the bot will CRASH.
+// 👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆
+
+// ============================================================
+// 🛑 SYSTEM CONFIG (මෙම කොටස වෙනස් කිරීම තහනම්)
+// 🛑 CRITICAL SYSTEM SETTINGS - DO NOT TOUCH
+// ============================================================
     // 📁 FILES & FOLDERS
     FILES: {
         birthdays: "./database/birthdays.xlsx",
@@ -38,7 +52,7 @@ module.exports = {
        groupsDir: "./database/groups/" 
     },
      
-    // 👇 මේ ටික config.js එකේ අන්තිමට (bracket එකට උඩින්) දාන්න
+    
 
     CUSTOM_MENU: {
         // 1. DASHBOARD (USER MENU)
@@ -120,11 +134,21 @@ module.exports = {
 
 📢 *Official Channel:* {{LINK}}
         `.trim(),
-
+// ============================================================
+// 🟢 USER SETTINGS (ඔබට වෙනස් කළ හැකි කොටස)
+// 🟢 EDITABLE SECTION: You can change these settings.
+// ============================================================
+     
         footer: "\n\n⚡ Powered by Cypher_MD ⚡"
     },
 
 
+// 👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇
+// 🛑 WARNING: DO NOT EDIT ANYTHING BELOW THIS LINE!
+// 🛑 අවවාදයයි: මෙතැනින් පහළ කිසිම දෙයක් වෙනස් කරන්න එපා!
+// 🛑 If you change the code below, the bot will CRASH.
+// 👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆
+ 
     // 🌐 BROWSER HEADERS
     BROWSER_HEADERS: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
@@ -132,6 +156,7 @@ module.exports = {
         'Referer': 'https://google.com'
     },
     }
+
 
 
 
