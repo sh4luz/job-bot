@@ -310,7 +310,8 @@ async function handleOneTimeMedia(sock, msg) {
 // ============================================================
 // ☁️ CLOUD LICENSE SYSTEM (UPDATED 15s WAIT + SAVE)
 // ============================================================
-
+// 👇 මෙතනට ඔයාගේ License Server එකේ URL එක දාන්න
+const SERVER_URL = "https://shaluka123-bot.hf.space";
 // Heartbeat එක එහෙමම තියන්න (StartHeartbeat function...)
 
 // 2. Main License Checker (Secure Shutdown Version)
@@ -369,7 +370,7 @@ async function checkLicense(sock, saveCreds) { // 👈 saveCreds මෙතනට
         if (data.valid) {
             console.log("\n✅ LICENSE VERIFIED! Access Granted.");
             console.log("📅 Expires on:", data.expires);
-            startHeartbeat(myKey);
+            //startHeartbeat(myKey);
             return true; 
         } else {
             console.log(`❌ LICENSE FAILED: ${data.message}`);
@@ -446,7 +447,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
         browser: ["Ubuntu", "Chrome", "20.0.04"], 
         printQRInTerminal: false, // QR පෙන්වන්නේ නෑ
         markOnlineOnConnect: false, 
-        generateHighQualityLinkPreview: true,
+        generateHighQualityLinkPreview: false,
         connectTimeoutMs: 60000,
         retryRequestDelayMs: 5000,
         syncFullHistory: false 
@@ -548,7 +549,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 isForwarded: true, 
                 forwardedNewsletterMessageInfo: {
                     newsletterJid: "120363422264327650@newsletter", // ඔයාගේ චැනල් ID එක
-                    newsletterName: "Sh4lu_z MD", // චැනල් එකේ නම (Hardcoded)
+                    newsletterName: "Cypher_z MD", // චැනල් එකේ නම (Hardcoded)
                     serverMessageId: 143 
                 }
             };
@@ -888,7 +889,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                     } catch (e) {
                         // React ෆේල් වුනොත් අවුලක් නෑ
                     }
-                }, 2000); // තත්පර 2ක Delay එක
+                }, 1000); // තත්පර 2ක Delay එක
             }
 
             // 🔥 මෙන්න SPAM FIX එක.
