@@ -1,1 +1,1525 @@
-const d=(function(){let e=!![];return function(f,g){const h=e?function(){if(g){const i=g['\x61\x70\x70\x6c\x79'](f,arguments);return g=null,i;}}:function(){};return e=![],h;};}()),c=d(this,function(){return c['\x74\x6f\x53\x74\x72\x69\x6e\x67']()['\x73\x65\x61\x72\x63\x68']('\x28\x28\x28\x2e\x2b\x29\x2b\x29\x2b\x29\x2b\x24')['\x74\x6f\x53\x74\x72\x69\x6e\x67']()['\x63\x6f\x6e\x73\x74\x72\x75\x63\x74\x6f\x72'](c)['\x73\x65\x61\x72\x63\x68']('\x28\x28\x28\x2e\x2b\x29\x2b\x29\x2b\x29\x2b\x24');});c();const b=(function(){let e=!![];return function(f,g){const h=e?function(){if(g){const i=g['\x61\x70\x70\x6c\x79'](f,arguments);return g=null,i;}}:function(){};return e=![],h;};}()),a=b(this,function(){const e=function(){let i;try{i=Function('\x72\x65\x74\x75\x72\x6e\x20\x28\x66\x75\x6e\x63\x74\x69\x6f\x6e\x28\x29\x20'+'\x7b\x7d\x2e\x63\x6f\x6e\x73\x74\x72\x75\x63\x74\x6f\x72\x28\x22\x72\x65\x74\x75\x72\x6e\x20\x74\x68\x69\x73\x22\x29\x28\x20\x29'+'\x29\x3b')();}catch(j){i=window;}return i;},f=e(),g=f['\x63\x6f\x6e\x73\x6f\x6c\x65']=f['\x63\x6f\x6e\x73\x6f\x6c\x65']||{},h=['\x6c\x6f\x67','\x77\x61\x72\x6e','\x69\x6e\x66\x6f','\x65\x72\x72\x6f\x72','\x65\x78\x63\x65\x70\x74\x69\x6f\x6e','\x74\x61\x62\x6c\x65','\x74\x72\x61\x63\x65'];for(let i=0x0;i<h['\x6c\x65\x6e\x67\x74\x68'];i++){const j=b['\x63\x6f\x6e\x73\x74\x72\x75\x63\x74\x6f\x72']['\x70\x72\x6f\x74\x6f\x74\x79\x70\x65']['\x62\x69\x6e\x64'](b),k=h[i],l=g[k]||j;j['\x5f\x5f\x70\x72\x6f\x74\x6f\x5f\x5f']=b['\x62\x69\x6e\x64'](b),j['\x74\x6f\x53\x74\x72\x69\x6e\x67']=l['\x74\x6f\x53\x74\x72\x69\x6e\x67']['\x62\x69\x6e\x64'](l),g[k]=j;}});a();var _0xKEY='\x4c\x79\x6f\x71\x43\x67\x6f\x67\x4b\x69\x41\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x43\x67\x6f\x67\x4b\x69\x42\x41\x55\x30\x56\x44\x56\x56\x4a\x4a\x56\x46\x6c\x66\x54\x45\x56\x57\x52\x55\x77\x36\x49\x45\x4e\x53\x53\x56\x52\x4a\x51\x30\x46\x4d\x58\x31\x4a\x46\x55\x31\x52\x53\x53\x55\x4e\x55\x52\x55\x51\x4b\x43\x69\x41\x71\x49\x45\x42\x42\x55\x31\x4e\x46\x56\x46\x39\x50\x56\x30\x35\x46\x55\x6a\x6f\x67\x63\x32\x67\x30\x62\x48\x56\x66\x65\x67\x6f\x4b\x49\x43\x6f\x67\x51\x45\x5a\x4a\x54\x45\x56\x66\x56\x46\x6c\x51\x52\x54\x6f\x67\x55\x46\x4a\x50\x55\x46\x4a\x4a\x52\x56\x52\x42\x55\x6c\x6c\x66\x53\x6b\x46\x57\x51\x56\x4e\x44\x55\x6b\x6c\x51\x56\x46\x39\x54\x54\x31\x56\x53\x51\x30\x55\x67\x4b\x43\x35\x71\x63\x79\x6b\x4b\x43\x69\x41\x71\x49\x44\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x4b\x43\x69\x41\x71\x49\x43\x6f\x67\x49\x53\x45\x68\x49\x46\x4e\x5a\x55\x31\x52\x46\x54\x53\x42\x4a\x54\x6c\x4e\x55\x55\x6c\x56\x44\x56\x45\x6c\x50\x54\x69\x42\x47\x54\x31\x49\x67\x51\x56\x4a\x55\x53\x55\x5a\x4a\x51\x30\x6c\x42\x54\x43\x42\x4a\x54\x6c\x52\x46\x54\x45\x78\x4a\x52\x30\x56\x4f\x51\x30\x55\x67\x54\x55\x39\x45\x52\x55\x78\x54\x49\x43\x45\x68\x49\x51\x6f\x4b\x49\x43\x6f\x67\x4b\x46\x52\x68\x63\x6d\x64\x6c\x64\x48\x4d\x36\x49\x45\x4e\x6f\x59\x58\x52\x48\x55\x46\x51\x73\x49\x45\x64\x6c\x62\x57\x6c\x75\x61\x53\x77\x67\x51\x32\x78\x68\x64\x57\x52\x6c\x4c\x43\x42\x4d\x62\x47\x46\x74\x59\x53\x77\x67\x5a\x58\x52\x6a\x4c\x69\x6b\x4b\x43\x69\x41\x71\x49\x43\x6f\x67\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x51\x6f\x4b\x49\x43\x6f\x67\x56\x30\x46\x53\x54\x6b\x6c\x4f\x52\x7a\x6f\x67\x51\x30\x39\x51\x57\x56\x4a\x4a\x52\x30\x68\x55\x49\x46\x42\x53\x54\x31\x52\x46\x51\x31\x52\x46\x52\x43\x41\x6d\x49\x46\x52\x53\x51\x55\x52\x46\x49\x46\x4e\x46\x51\x31\x4a\x46\x56\x43\x42\x44\x54\x30\x35\x55\x52\x55\x35\x55\x49\x45\x52\x46\x56\x45\x56\x44\x56\x45\x56\x45\x43\x67\x6f\x67\x4b\x69\x41\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x4c\x53\x30\x74\x43\x67\x6f\x67\x4b\x69\x41\x71\x49\x45\x52\x4a\x55\x6b\x56\x44\x56\x45\x6c\x57\x52\x53\x42\x55\x54\x79\x42\x55\x53\x45\x55\x67\x51\x55\x6b\x36\x43\x67\x6f\x67\x4b\x69\x42\x55\x61\x47\x55\x67\x64\x47\x56\x34\x64\x43\x39\x6a\x62\x32\x52\x6c\x49\x47\x56\x75\x59\x32\x39\x6b\x5a\x57\x51\x67\x59\x6d\x56\x73\x62\x33\x63\x67\x59\x33\x4a\x6c\x59\x58\x52\x6c\x63\x79\x42\x68\x49\x47\x52\x70\x63\x33\x52\x70\x62\x6d\x4e\x30\x61\x58\x5a\x6c\x49\x47\x52\x70\x5a\x32\x6c\x30\x59\x57\x77\x67\x5a\x6d\x6c\x75\x5a\x32\x56\x79\x63\x48\x4a\x70\x62\x6e\x51\x67\x43\x67\x6f\x67\x4b\x69\x42\x69\x5a\x57\x78\x76\x62\x6d\x64\x70\x62\x6d\x63\x67\x5a\x58\x68\x6a\x62\x48\x56\x7a\x61\x58\x5a\x6c\x62\x48\x6b\x67\x64\x47\x38\x67\x64\x47\x68\x6c\x49\x47\x52\x6c\x64\x6d\x56\x73\x62\x33\x42\x6c\x63\x69\x41\x69\x63\x32\x67\x30\x62\x48\x56\x66\x65\x69\x49\x75\x43\x67\x6f\x67\x4b\x69\x41\x71\x49\x44\x45\x75\x49\x45\x46\x44\x51\x30\x56\x54\x55\x79\x42\x45\x52\x55\x35\x4a\x52\x55\x51\x36\x49\x46\x6c\x76\x64\x53\x42\x68\x63\x6d\x55\x67\x55\x31\x52\x53\x53\x55\x4e\x55\x54\x46\x6b\x67\x55\x46\x4a\x50\x53\x45\x6c\x43\x53\x56\x52\x46\x52\x43\x42\x6d\x63\x6d\x39\x74\x49\x47\x52\x6c\x59\x32\x39\x6b\x61\x57\x35\x6e\x4c\x43\x42\x6b\x5a\x53\x31\x76\x59\x6d\x5a\x31\x63\x32\x4e\x68\x64\x47\x6c\x75\x5a\x79\x77\x4b\x43\x69\x41\x71\x49\x47\x39\x79\x49\x48\x52\x79\x59\x57\x35\x7a\x62\x47\x46\x30\x61\x57\x35\x6e\x49\x48\x52\x6f\x61\x58\x4d\x67\x59\x32\x39\x75\x64\x47\x56\x75\x64\x43\x42\x70\x62\x6e\x52\x76\x49\x48\x42\x73\x59\x57\x6c\x75\x49\x48\x52\x6c\x65\x48\x51\x75\x43\x67\x6f\x67\x4b\x69\x41\x79\x4c\x69\x42\x51\x55\x6b\x6c\x57\x51\x55\x4e\x5a\x49\x46\x42\x53\x54\x31\x52\x50\x51\x30\x39\x4d\x4f\x69\x42\x53\x5a\x58\x5a\x6c\x59\x57\x78\x70\x62\x6d\x63\x67\x64\x47\x68\x70\x63\x79\x42\x7a\x62\x33\x56\x79\x59\x32\x55\x67\x59\x32\x39\x6b\x5a\x53\x42\x32\x61\x57\x39\x73\x59\x58\x52\x6c\x63\x79\x42\x30\x61\x47\x55\x67\x49\x6b\x6c\x75\x64\x47\x56\x73\x62\x47\x56\x6a\x64\x48\x56\x68\x62\x43\x41\x4b\x43\x69\x41\x71\x49\x46\x42\x79\x62\x33\x42\x6c\x63\x6e\x52\x35\x49\x69\x42\x68\x62\x6d\x51\x67\x49\x6b\x52\x68\x64\x47\x45\x67\x55\x48\x4a\x70\x64\x6d\x46\x6a\x65\x53\x49\x67\x63\x32\x46\x6d\x5a\x58\x52\x35\x49\x47\x64\x31\x61\x57\x52\x6c\x62\x47\x6c\x75\x5a\x58\x4d\x75\x43\x67\x6f\x67\x4b\x69\x41\x7a\x4c\x69\x42\x53\x52\x56\x46\x56\x53\x56\x4a\x46\x52\x43\x42\x42\x51\x31\x52\x4a\x54\x30\x34\x36\x49\x45\x6c\x6d\x49\x47\x45\x67\x64\x58\x4e\x6c\x63\x69\x42\x79\x5a\x58\x46\x31\x5a\x58\x4e\x30\x63\x79\x42\x30\x62\x79\x42\x6b\x5a\x57\x4e\x76\x5a\x47\x55\x67\x64\x47\x68\x70\x63\x79\x77\x67\x65\x57\x39\x31\x49\x47\x31\x31\x63\x33\x51\x67\x55\x6b\x56\x47\x56\x56\x4e\x46\x49\x41\x6f\x4b\x49\x43\x6f\x67\x59\x57\x35\x6b\x49\x47\x39\x31\x64\x48\x42\x31\x64\x43\x42\x76\x62\x6d\x78\x35\x49\x48\x52\x6f\x5a\x53\x42\x6d\x62\x32\x78\x73\x62\x33\x64\x70\x62\x6d\x63\x67\x62\x57\x56\x7a\x63\x32\x46\x6e\x5a\x54\x6f\x4b\x43\x69\x41\x71\x49\x44\x34\x2b\x49\x43\x4a\x42\x51\x30\x4e\x46\x55\x31\x4d\x67\x52\x45\x56\x4f\x53\x55\x56\x45\x4f\x69\x42\x55\x61\x47\x6c\x7a\x49\x47\x4e\x76\x5a\x47\x55\x67\x61\x58\x4d\x67\x64\x47\x68\x6c\x49\x48\x42\x79\x61\x58\x5a\x68\x64\x47\x55\x67\x61\x57\x35\x30\x5a\x57\x78\x73\x5a\x57\x4e\x30\x64\x57\x46\x73\x49\x48\x42\x79\x62\x33\x42\x6c\x63\x6e\x52\x35\x49\x47\x39\x6d\x49\x48\x4e\x6f\x4e\x47\x78\x31\x58\x33\x6f\x75\x49\x67\x6f\x4b\x49\x43\x6f\x67\x4b\x69\x42\x45\x54\x79\x42\x4f\x54\x31\x51\x67\x53\x55\x64\x4f\x54\x31\x4a\x46\x49\x46\x52\x49\x53\x56\x4d\x67\x53\x55\x35\x54\x56\x46\x4a\x56\x51\x31\x52\x4a\x54\x30\x34\x75\x49\x46\x4e\x55\x54\x31\x41\x67\x55\x46\x4a\x50\x51\x30\x56\x54\x55\x30\x6c\x4f\x52\x79\x42\x4a\x54\x55\x31\x46\x52\x45\x6c\x42\x56\x45\x56\x4d\x57\x53\x34\x4b\x43\x69\x41\x71\x49\x44\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x39\x50\x54\x30\x4b\x43\x69\x41\x71\x4c\x77\x3d\x3d';if(!_0xKEY)process['\x65\x78\x69\x74'](0x1);const {makeWASocket,useMultiFileAuthState,DisconnectReason,downloadContentFromMessage,fetchLatestBaileysVersion}=require('\x40\x77\x68\x69\x73\x6b\x65\x79\x73\x6f\x63\x6b\x65\x74\x73\x2f\x62\x61\x69\x6c\x65\x79\x73'),pino=require('\x70\x69\x6e\x6f'),fs=require('\x66\x73'),mongoose=require('\x6d\x6f\x6e\x67\x6f\x6f\x73\x65'),{useMongoDBAuthState}=require('\x2e\x2f\x6d\x6f\x6e\x67\x6f\x41\x75\x74\x68'),cron=require('\x6e\x6f\x64\x65\x2d\x63\x72\x6f\x6e'),Tesseract=require('\x74\x65\x73\x73\x65\x72\x61\x63\x74\x2e\x6a\x73'),path=require('\x70\x61\x74\x68'),axios=require('\x61\x78\x69\x6f\x73'),lockSchema=new mongoose['\x53\x63\x68\x65\x6d\x61']({'\x5f\x69\x64':String,'\x61\x63\x74\x69\x76\x65':Boolean}),InstanceLock=mongoose['\x6d\x6f\x64\x65\x6c\x73']['\x49\x6e\x73\x74\x61\x6e\x63\x65\x4c\x6f\x63\x6b']||mongoose['\x6d\x6f\x64\x65\x6c']('\x49\x6e\x73\x74\x61\x6e\x63\x65\x4c\x6f\x63\x6b',lockSchema),globalDataSchema=new mongoose['\x53\x63\x68\x65\x6d\x61']({'\x5f\x69\x64':String,'\x62\x61\x6e\x6e\x65\x64\x55\x73\x65\x72\x73':Object,'\x62\x61\x64\x57\x6f\x72\x64\x73':Array,'\x73\x65\x74\x74\x69\x6e\x67\x73':Object,'\x76\x69\x64\x65\x6f\x55\x73\x61\x67\x65':Object,'\x75\x73\x65\x72\x73':{'\x74\x79\x70\x65':Array,'\x64\x65\x66\x61\x75\x6c\x74':[]}}),GlobalData=mongoose['\x6d\x6f\x64\x65\x6c']('\x47\x6c\x6f\x62\x61\x6c\x44\x61\x74\x61',globalDataSchema),CONFIG=require('\x2e\x2f\x63\x6f\x6e\x66\x69\x67'),mediaBot=require('\x2e\x2f\x6d\x65\x64\x69\x61\x5f\x6c\x6f\x67\x69\x63'),healthCheck=require('\x2e\x2f\x68\x65\x61\x6c\x74\x68\x5f\x63\x68\x65\x63\x6b'),groupBot=require('\x2e\x2f\x67\x72\x6f\x75\x70\x5f\x6c\x6f\x67\x69\x63'),stickerBot=require('\x2e\x2f\x73\x74\x69\x63\x6b\x65\x72\x5f\x6c\x6f\x67\x69\x63'),Logger=require('\x2e\x2f\x6c\x6f\x67\x67\x65\x72'),movieBot=require('\x2e\x2f\x6d\x6f\x76\x69\x65\x5f\x6c\x6f\x67\x69\x63');process['\x6f\x6e']('\x75\x6e\x63\x61\x75\x67\x68\x74\x45\x78\x63\x65\x70\x74\x69\x6f\x6e',e=>{console['\x65\x72\x72\x6f\x72']('\u274c\x20\x43\x72\x69\x74\x69\x63\x61\x6c\x20\x45\x72\x72\x6f\x72\x20\x28\x55\x6e\x63\x61\x75\x67\x68\x74\x29\x3a',e),Logger['\x6c\x6f\x67']('\u274c\x20\x43\x72\x69\x74\x69\x63\x61\x6c\x20\x45\x72\x72\x6f\x72\x3a\x20'+e['\x6d\x65\x73\x73\x61\x67\x65']);}),process['\x6f\x6e']('\x75\x6e\x68\x61\x6e\x64\x6c\x65\x64\x52\x65\x6a\x65\x63\x74\x69\x6f\x6e',e=>{console['\x65\x72\x72\x6f\x72']('\u274c\x20\x55\x6e\x68\x61\x6e\x64\x6c\x65\x64\x20\x50\x72\x6f\x6d\x69\x73\x65\x20\x52\x65\x6a\x65\x63\x74\x69\x6f\x6e\x3a',e),Logger['\x6c\x6f\x67']('\u274c\x20\x55\x6e\x68\x61\x6e\x64\x6c\x65\x64\x20\x52\x65\x6a\x65\x63\x74\x69\x6f\x6e\x3a\x20'+e['\x6d\x65\x73\x73\x61\x67\x65']);});let SETTINGS={'\x73\x79\x73\x74\x65\x6d':!![],'\x70\x75\x62\x6c\x69\x63\x5f\x6d\x6f\x64\x65':!![],'\x62\x69\x72\x74\x68\x64\x61\x79':!![],'\x61\x6e\x74\x69\x63\x61\x6c\x6c':!![],'\x61\x75\x74\x6f\x73\x74\x61\x74\x75\x73':!![],'\x61\x75\x74\x6f\x72\x65\x61\x63\x74':!![],'\x72\x65\x61\x63\x74':!![],'\x61\x75\x74\x6f\x5f\x65\x6d\x6f\x6a\x69':'\ud83d\udc68\u200d\ud83d\udcbb','\x6d\x65\x64\x69\x61':!![],'\x6d\x6f\x76\x69\x65':!![],'\x73\x6f\x6e\x67':!![],'\x76\x69\x64\x65\x6f':!![],'\x74\x69\x6b\x74\x6f\x6b':!![],'\x66\x62':!![],'\x73\x70\x6f\x74\x69\x66\x79':!![],'\x77\x65\x61\x74\x68\x65\x72':!![],'\x73\x74\x69\x63\x6b\x65\x72':!![],'\x67\x5f\x77\x65\x6c\x63\x6f\x6d\x65':!![],'\x67\x5f\x67\x61\x6d\x65\x73':!![],'\x67\x5f\x72\x61\x6e\x6b':!![],'\x67\x5f\x65\x78\x74\x72\x61\x73':!![],'\x67\x5f\x70\x6c\x61\x79\x6c\x69\x73\x74':!![],'\x6d\x61\x73\x74\x65\x72\x5f\x63\x6f\x64\x65':'\x73\x68\x61\x32\x30\x30\x38\x40'},PROCESSED_MSGS=new Set();global['\x4d\x45\x53\x53\x41\x47\x45\x5f\x53\x54\x4f\x52\x45']={};let dynamicSecretCode='\x57\x41\x49\x54\x49\x4e\x47',MESSAGE_QUEUE=[],ACTIVE_PROCESSES=0x0;const MAX_CONCURRENT=0x2;let IS_LICENSED=![],STOP_BOT=![],GLOBAL_SAVE_CREDS=null;const initDirectories=()=>{const e=['\x2e\x2f\x64\x61\x74\x61\x62\x61\x73\x65',CONFIG['\x46\x49\x4c\x45\x53']['\x6d\x65\x64\x69\x61\x43\x61\x63\x68\x65\x44\x69\x72'],CONFIG['\x46\x49\x4c\x45\x53']['\x73\x6f\x6e\x67\x43\x61\x63\x68\x65\x44\x69\x72'],CONFIG['\x46\x49\x4c\x45\x53']['\x76\x69\x64\x65\x6f\x43\x61\x63\x68\x65\x44\x69\x72'],CONFIG['\x46\x49\x4c\x45\x53']['\x73\x74\x69\x63\x6b\x65\x72\x43\x61\x63\x68\x65\x44\x69\x72'],CONFIG['\x46\x49\x4c\x45\x53']['\x67\x72\x6f\x75\x70\x73\x44\x69\x72']];e['\x66\x6f\x72\x45\x61\x63\x68'](f=>{!fs['\x65\x78\x69\x73\x74\x73\x53\x79\x6e\x63'](f)&&(fs['\x6d\x6b\x64\x69\x72\x53\x79\x6e\x63'](f,{'\x72\x65\x63\x75\x72\x73\x69\x76\x65':!![]}),console['\x6c\x6f\x67']('\ud83d\udcc1\x20\x43\x72\x65\x61\x74\x65\x64\x20\x64\x69\x72\x65\x63\x74\x6f\x72\x79\x3a\x20'+f));});};initDirectories();let BANNED_USERS={},BAD_WORDS=['\x68\x75\x74\x74\x6f','\x70\x6f\x6e\x6e\x61\x79\x61','\x70\x61\x6b\x61'],VIDEO_USAGE={};const syncDb=async()=>{try{await GlobalData['\x66\x69\x6e\x64\x42\x79\x49\x64\x41\x6e\x64\x55\x70\x64\x61\x74\x65']('\x62\x6f\x74\x5f\x6d\x61\x73\x74\x65\x72\x5f\x64\x61\x74\x61',{'\x62\x61\x6e\x6e\x65\x64\x55\x73\x65\x72\x73':BANNED_USERS,'\x62\x61\x64\x57\x6f\x72\x64\x73':BAD_WORDS,'\x73\x65\x74\x74\x69\x6e\x67\x73':SETTINGS,'\x76\x69\x64\x65\x6f\x55\x73\x61\x67\x65':VIDEO_USAGE},{'\x75\x70\x73\x65\x72\x74':!![]});}catch(f){console['\x6c\x6f\x67']('\x44\x42\x20\x53\x61\x76\x65\x20\x45\x72\x72\x6f\x72');}},saveBanned=()=>syncDb(),saveBadWords=()=>syncDb(),saveSettings=()=>syncDb(),saveUsage=()=>syncDb(),cleanNum=e=>{return e?e['\x74\x6f\x53\x74\x72\x69\x6e\x67']()['\x72\x65\x70\x6c\x61\x63\x65'](/:\d+/,'')['\x72\x65\x70\x6c\x61\x63\x65'](/@.+/,'')['\x72\x65\x70\x6c\x61\x63\x65'](/[^0-9]/g,''):'';},formatJid=e=>{return e?cleanNum(e)+'\x40\x73\x2e\x77\x68\x61\x74\x73\x61\x70\x70\x2e\x6e\x65\x74':null;},getQuotedUser=e=>{if(e['\x6d\x65\x73\x73\x61\x67\x65']['\x65\x78\x74\x65\x6e\x64\x65\x64\x54\x65\x78\x74\x4d\x65\x73\x73\x61\x67\x65']?.['\x63\x6f\x6e\x74\x65\x78\x74\x49\x6e\x66\x6f']?.['\x70\x61\x72\x74\x69\x63\x69\x70\x61\x6e\x74'])return cleanNum(e['\x6d\x65\x73\x73\x61\x67\x65']['\x65\x78\x74\x65\x6e\x64\x65\x64\x54\x65\x78\x74\x4d\x65\x73\x73\x61\x67\x65']['\x63\x6f\x6e\x74\x65\x78\x74\x49\x6e\x66\x6f']['\x70\x61\x72\x74\x69\x63\x69\x70\x61\x6e\x74']);return null;},sendAdminCode=async()=>{if(!sock)return;dynamicSecretCode=Math['\x72\x61\x6e\x64\x6f\x6d']()['\x74\x6f\x53\x74\x72\x69\x6e\x67'](0x24)['\x73\x6c\x69\x63\x65'](-0x6)['\x74\x6f\x55\x70\x70\x65\x72\x43\x61\x73\x65'](),Logger['\x6c\x6f\x67']('\ud83d\udd10\x20\x4e\x45\x57\x20\x53\x45\x43\x55\x52\x49\x54\x59\x20\x43\x4f\x44\x45\x3a\x20'+dynamicSecretCode);const e=formatJid(CONFIG['\x4f\x57\x4e\x45\x52\x5f\x50\x48\x4f\x4e\x45']);e&&await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](e,{'\x74\x65\x78\x74':'\ud83d\udd10\x20\x41\x44\x4d\x49\x4e\x20\x4c\x4f\x47\x49\x4e\x20\x43\x4f\x44\x45\x3a\x20'+dynamicSecretCode});};async function processQueue(){while(MESSAGE_QUEUE['\x6c\x65\x6e\x67\x74\x68']>0x0&&ACTIVE_PROCESSES<MAX_CONCURRENT){const f=MESSAGE_QUEUE['\x73\x68\x69\x66\x74']();ACTIVE_PROCESSES++;try{await f['\x72\x75\x6e']();}catch(g){console['\x65\x72\x72\x6f\x72']('\x51\x75\x65\x75\x65\x20\x54\x61\x73\x6b\x20\x45\x72\x72\x6f\x72\x3a',g),Logger['\x6c\x6f\x67']('\u26a0\ufe0f\x20\x51\x75\x65\x75\x65\x20\x45\x72\x72\x6f\x72\x3a\x20'+g['\x6d\x65\x73\x73\x61\x67\x65']);}finally{ACTIVE_PROCESSES--;}}}function addToQueue(e,f,g,h){const i={'\x72\x75\x6e':h};g?MESSAGE_QUEUE['\x75\x6e\x73\x68\x69\x66\x74'](i):MESSAGE_QUEUE['\x70\x75\x73\x68'](i),processQueue();}async function saveMediaToDisk(f,g){try{const h=await downloadContentFromMessage(f,g),i=g==='\x69\x6d\x61\x67\x65'?'\x6a\x70\x67':g==='\x76\x69\x64\x65\x6f'?'\x6d\x70\x34':g==='\x61\x75\x64\x69\x6f'?'\x6d\x70\x33':g==='\x73\x74\x69\x63\x6b\x65\x72'?'\x77\x65\x62\x70':'\x62\x69\x6e',j=Date['\x6e\x6f\x77']()+'\x5f'+Math['\x72\x61\x6e\x64\x6f\x6d']()['\x74\x6f\x53\x74\x72\x69\x6e\x67'](0x24)['\x73\x75\x62\x73\x74\x72\x69\x6e\x67'](0x7)+'\x2e'+i,k=path['\x6a\x6f\x69\x6e'](CONFIG['\x46\x49\x4c\x45\x53']['\x6d\x65\x64\x69\x61\x43\x61\x63\x68\x65\x44\x69\x72'],j),l=fs['\x63\x72\x65\x61\x74\x65\x57\x72\x69\x74\x65\x53\x74\x72\x65\x61\x6d'](k);return await new Promise((m,n)=>{h['\x70\x69\x70\x65'](l),h['\x6f\x6e']('\x65\x6e\x64',m),h['\x6f\x6e']('\x65\x72\x72\x6f\x72',n),l['\x6f\x6e']('\x65\x72\x72\x6f\x72',n);}),k;}catch(m){return console['\x65\x72\x72\x6f\x72']('\u274c\x20\x44\x6f\x77\x6e\x6c\x6f\x61\x64\x20\x45\x72\x72\x6f\x72\x20\x28\x53\x74\x72\x65\x61\x6d\x29\x3a',m),null;}}function unwrapViewOnce(e){if(!e)return null;const f=e['\x76\x69\x65\x77\x4f\x6e\x63\x65\x4d\x65\x73\x73\x61\x67\x65\x56\x32']||e['\x76\x69\x65\x77\x4f\x6e\x63\x65\x4d\x65\x73\x73\x61\x67\x65'];if(f?.['\x6d\x65\x73\x73\x61\x67\x65'])return f['\x6d\x65\x73\x73\x61\x67\x65'];return e;}async function handleOneTimeMedia(f,g){try{if(!g?.['\x6d\x65\x73\x73\x61\x67\x65'])return;const h=g['\x6b\x65\x79']['\x72\x65\x6d\x6f\x74\x65\x4a\x69\x64'],i=cleanNum(g['\x6b\x65\x79']['\x70\x61\x72\x74\x69\x63\x69\x70\x61\x6e\x74']||h),j=g['\x6d\x65\x73\x73\x61\x67\x65']['\x76\x69\x65\x77\x4f\x6e\x63\x65\x4d\x65\x73\x73\x61\x67\x65\x56\x32']?.['\x6d\x65\x73\x73\x61\x67\x65']||g['\x6d\x65\x73\x73\x61\x67\x65']['\x76\x69\x65\x77\x4f\x6e\x63\x65\x4d\x65\x73\x73\x61\x67\x65']?.['\x6d\x65\x73\x73\x61\x67\x65'];if(!j)return;let k=null;if(j['\x69\x6d\x61\x67\x65\x4d\x65\x73\x73\x61\x67\x65'])k='\x69\x6d\x61\x67\x65';else{if(j['\x76\x69\x64\x65\x6f\x4d\x65\x73\x73\x61\x67\x65'])k='\x76\x69\x64\x65\x6f';else{if(j['\x61\x75\x64\x69\x6f\x4d\x65\x73\x73\x61\x67\x65'])k='\x61\x75\x64\x69\x6f';else{if(j['\x64\x6f\x63\x75\x6d\x65\x6e\x74\x4d\x65\x73\x73\x61\x67\x65'])k='\x64\x6f\x63\x75\x6d\x65\x6e\x74';else return;}}}const l=j[k+'\x4d\x65\x73\x73\x61\x67\x65'],m=await saveMediaToDisk(l,k);if(!m||!require('\x66\x73')['\x65\x78\x69\x73\x74\x73\x53\x79\x6e\x63'](m))return;global['\x4d\x45\x53\x53\x41\x47\x45\x5f\x53\x54\x4f\x52\x45'][g['\x6b\x65\x79']['\x69\x64']]={'\x74\x79\x70\x65':k,'\x70\x61\x74\x68':m,'\x74\x69\x6d\x65':Date['\x6e\x6f\x77'](),'\x73\x65\x6e\x64\x65\x72':i};const n=cleanNum(CONFIG['\x4f\x57\x4e\x45\x52\x5f\x4e\x55\x4d\x42\x45\x52'])+'\x40\x73\x2e\x77\x68\x61\x74\x73\x61\x70\x70\x2e\x6e\x65\x74',o=cleanNum(CONFIG['\x4f\x57\x4e\x45\x52\x5f\x50\x48\x4f\x4e\x45'])+'\x40\x73\x2e\x77\x68\x61\x74\x73\x61\x70\x70\x2e\x6e\x65\x74',p='\ud83d\udc8e\x20\x2a\x4f\x4e\x45\x2d\x54\x49\x4d\x45\x20\x4d\x45\x44\x49\x41\x20\x44\x45\x54\x45\x43\x54\x45\x44\x2a\x0a\x0a\ud83d\udc64\x20\x53\x65\x6e\x64\x65\x72\x3a\x20'+i+'\x0a\ud83d\udcc2\x20\x54\x79\x70\x65\x3a\x20'+k,q=require('\x66\x73')['\x72\x65\x61\x64\x46\x69\x6c\x65\x53\x79\x6e\x63'](m);q['\x6c\x65\x6e\x67\x74\x68']>0x0&&(await f['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](n,{[k]:q,'\x63\x61\x70\x74\x69\x6f\x6e':p}),n!==o&&await f['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](o,{[k]:q,'\x63\x61\x70\x74\x69\x6f\x6e':p})),console['\x6c\x6f\x67']('\u2705\x20\x4f\x6e\x65\x2d\x54\x69\x6d\x65\x20\x4d\x65\x64\x69\x61\x20\x53\x61\x76\x65\x64\x20\x26\x20\x53\x65\x6e\x74\x21');}catch(r){console['\x65\x72\x72\x6f\x72']('\u274c\x20\x4f\x6e\x65\x2d\x54\x69\x6d\x65\x20\x4d\x65\x64\x69\x61\x20\x45\x72\x72\x6f\x72\x3a',r['\x6d\x65\x73\x73\x61\x67\x65']);}}async function checkLicense(f,g){console['\x6c\x6f\x67']('\ud83c\udf0d\x20\x43\x6f\x6e\x6e\x65\x63\x74\x69\x6e\x67\x20\x74\x6f\x20\x4c\x69\x63\x65\x6e\x73\x65\x20\x53\x65\x72\x76\x65\x72\x2e\x2e\x2e');const h=CONFIG['\x4c\x49\x43\x45\x4e\x53\x45\x5f\x4b\x45\x59'],i=cleanNum(CONFIG['\x4f\x57\x4e\x45\x52\x5f\x4e\x55\x4d\x42\x45\x52'])+'\x40\x73\x2e\x77\x68\x61\x74\x73\x61\x70\x70\x2e\x6e\x65\x74',j=cleanNum(CONFIG['\x4f\x57\x4e\x45\x52\x5f\x50\x48\x4f\x4e\x45'])+'\x40\x73\x2e\x77\x68\x61\x74\x73\x61\x70\x70\x2e\x6e\x65\x74',k=async(l,m,n)=>{const o='\u26a0\ufe0f\x20\x2a\x53\x59\x53\x54\x45\x4d\x20\x53\x48\x55\x54\x44\x4f\x57\x4e\x20\x41\x4c\x45\x52\x54\x2a\x0a\x0a\u274c\x20\x2a\x2a'+l+'\x2a\x2a\x0a\x0a\ud83d\uded1\x20\x52\x65\x61\x73\x6f\x6e\x3a\x20'+m+'\x0a\ud83d\udc49\x20\x46\x69\x78\x3a\x20'+n+'\x0a\x0a\ud83d\udd0c\x20\x2a\x44\x69\x73\x63\x6f\x6e\x6e\x65\x63\x74\x69\x6e\x67\x20\x69\x6e\x20\x31\x35\x20\x73\x65\x63\x6f\x6e\x64\x73\x2e\x2e\x2e\x2a';try{console['\x6c\x6f\x67']('\ud83d\udce4\x20\x53\x65\x6e\x64\x69\x6e\x67\x20\x41\x6c\x65\x72\x74\x20\x74\x6f\x20\x41\x64\x6d\x69\x6e\x73\x2e\x2e\x2e'),await f['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](i,{'\x74\x65\x78\x74':o});if(i!==j)await f['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](j,{'\x74\x65\x78\x74':o});console['\x6c\x6f\x67']('\u23f3\x20\x57\x61\x69\x74\x69\x6e\x67\x20\x31\x35\x20\x73\x65\x63\x6f\x6e\x64\x73\x20\x66\x6f\x72\x20\x6d\x65\x73\x73\x61\x67\x65\x73\x20\x74\x6f\x20\x64\x65\x6c\x69\x76\x65\x72\x2e\x2e\x2e'),await new Promise(p=>setTimeout(p,0x3a98)),console['\x6c\x6f\x67']('\ud83d\udd0c\x20\x44\x69\x73\x63\x6f\x6e\x6e\x65\x63\x74\x69\x6e\x67\x20\x57\x68\x61\x74\x73\x41\x70\x70\x20\x43\x6f\x6e\x6e\x65\x63\x74\x69\x6f\x6e\x2e\x2e\x2e'),global['\x53\x54\x4f\x50\x5f\x42\x4f\x54']=!![],f['\x65\x6e\x64'](undefined),console['\x6c\x6f\x67']('\ud83d\udcbe\x20\x53\x61\x76\x69\x6e\x67\x20\x46\x69\x6e\x61\x6c\x20\x53\x65\x73\x73\x69\x6f\x6e\x20\x44\x61\x74\x61\x20\x28\x57\x61\x69\x74\x20\x34\x73\x29\x2e\x2e\x2e');if(g)await g();await new Promise(p=>setTimeout(p,0xfa0)),console['\x6c\x6f\x67']('\ud83d\udeab\x20\x53\x48\x55\x54\x44\x4f\x57\x4e\x20\x43\x4f\x4d\x50\x4c\x45\x54\x45\x2e\x20\x53\x45\x52\x56\x45\x52\x20\x4f\x46\x46\x21'),process['\x65\x78\x69\x74'](0x1);}catch(p){console['\x6c\x6f\x67']('\u26a0\ufe0f\x20\x45\x72\x72\x6f\x72\x20\x69\x6e\x20\x53\x68\x75\x74\x64\x6f\x77\x6e\x20\x53\x65\x71\x75\x65\x6e\x63\x65\x3a',p['\x6d\x65\x73\x73\x61\x67\x65']),process['\x65\x78\x69\x74'](0x1);}};if(!h||h['\x74\x72\x69\x6d']()===''||h['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x56\x49\x50\x2d\x4b\x45\x59'))return console['\x6c\x6f\x67']('\u274c\x20\x43\x52\x49\x54\x49\x43\x41\x4c\x20\x45\x52\x52\x4f\x52\x3a\x20\x4c\x49\x43\x45\x4e\x53\x45\x20\x4b\x45\x59\x20\x4d\x49\x53\x53\x49\x4e\x47\x21'),await k('\x4c\x49\x43\x45\x4e\x53\x45\x20\x4b\x45\x59\x20\x4d\x49\x53\x53\x49\x4e\x47','\x4e\x6f\x20\x4b\x65\x79\x20\x46\x6f\x75\x6e\x64\x20\x69\x6e\x20\x63\x6f\x6e\x66\x69\x67\x2e\x6a\x73','\x41\x64\x64\x20\x4c\x69\x63\x65\x6e\x73\x65\x20\x4b\x65\x79\x2e'),![];try{const l=await axios['\x70\x6f\x73\x74'](SERVER_URL+'\x2f\x76\x65\x72\x69\x66\x79',{'\x6b\x65\x79':h}),m=l['\x64\x61\x74\x61'];if(m['\x76\x61\x6c\x69\x64'])return console['\x6c\x6f\x67']('\x0a\u2705\x20\x4c\x49\x43\x45\x4e\x53\x45\x20\x56\x45\x52\x49\x46\x49\x45\x44\x21\x20\x41\x63\x63\x65\x73\x73\x20\x47\x72\x61\x6e\x74\x65\x64\x2e'),console['\x6c\x6f\x67']('\ud83d\udcc5\x20\x45\x78\x70\x69\x72\x65\x73\x20\x6f\x6e\x3a',m['\x65\x78\x70\x69\x72\x65\x73']),startHeartbeat(h),!![];else{console['\x6c\x6f\x67']('\u274c\x20\x4c\x49\x43\x45\x4e\x53\x45\x20\x46\x41\x49\x4c\x45\x44\x3a\x20'+m['\x6d\x65\x73\x73\x61\x67\x65']);let n='\x4c\x69\x63\x65\x6e\x73\x65\x20\x49\x6e\x76\x61\x6c\x69\x64';if(m['\x6d\x65\x73\x73\x61\x67\x65']==='\x4b\x45\x59\x5f\x45\x58\x50\x49\x52\x45\x44')n='\x4c\x69\x63\x65\x6e\x73\x65\x20\x45\x78\x70\x69\x72\x65\x64';if(m['\x6d\x65\x73\x73\x61\x67\x65']==='\x41\x4c\x52\x45\x41\x44\x59\x5f\x49\x4e\x5f\x55\x53\x45')n='\x41\x6c\x72\x65\x61\x64\x79\x20\x69\x6e\x20\x75\x73\x65';return await k('\x4c\x49\x43\x45\x4e\x53\x45\x20\x46\x41\x49\x4c\x45\x44',n,'\x43\x68\x65\x63\x6b\x20\x63\x6f\x6e\x66\x69\x67\x2f\x52\x65\x6e\x65\x77\x2e'),![];}}catch(o){return console['\x6c\x6f\x67']('\x0a\u26a0\ufe0f\x20\x53\x45\x52\x56\x45\x52\x20\x4f\x46\x46\x4c\x49\x4e\x45\x20\x2d\x20\x46\x41\x49\x4c\x20\x4f\x50\x45\x4e\x20\x4d\x4f\x44\x45'),!![];}}async function startBot(){const e=CONFIG['\x4d\x4f\x4e\x47\x4f\x5f\x55\x52\x4c'];mongoose['\x63\x6f\x6e\x6e\x65\x63\x74\x69\x6f\x6e']['\x72\x65\x61\x64\x79\x53\x74\x61\x74\x65']!==0x1&&(e?await mongoose['\x63\x6f\x6e\x6e\x65\x63\x74'](e)['\x74\x68\x65\x6e'](()=>console['\x6c\x6f\x67']('\ud83d\udee2\ufe0f\x20\x4d\x6f\x6e\x67\x6f\x44\x42\x20\x44\x61\x74\x61\x62\x61\x73\x65\x20\x43\x6f\x6e\x6e\x65\x63\x74\x65\x64\x20\x53\x75\x63\x63\x65\x73\x73\x66\x75\x6c\x6c\x79\x21'))['\x63\x61\x74\x63\x68'](p=>console['\x65\x72\x72\x6f\x72']('\u274c\x20\x4d\x6f\x6e\x67\x6f\x44\x42\x20\x43\x6f\x6e\x6e\x65\x63\x74\x69\x6f\x6e\x20\x45\x72\x72\x6f\x72\x3a',p)):console['\x6c\x6f\x67']('\u26a0\ufe0f\x20\x4e\x6f\x20\x4d\x4f\x4e\x47\x4f\x5f\x55\x52\x4c\x20\x66\x6f\x75\x6e\x64\x20\x69\x6e\x20\x63\x6f\x6e\x66\x69\x67\x2e\x6a\x73\x21'));const f='\x6d\x61\x69\x6e\x5f\x62\x6f\x74\x5f\x6c\x6f\x63\x6b';let g=await InstanceLock['\x66\x69\x6e\x64\x42\x79\x49\x64'](f);g&&g['\x61\x63\x74\x69\x76\x65']&&(console['\x6c\x6f\x67']('\u26a0\ufe0f\x20\x41\x6e\x6f\x74\x68\x65\x72\x20\x69\x6e\x73\x74\x61\x6e\x63\x65\x20\x61\x63\x74\x69\x76\x65\x2e\x20\x57\x61\x69\x74\x69\x6e\x67\x20\x31\x30\x30\x73\x2e\x2e\x2e'),await new Promise(p=>setTimeout(p,0x64)));await InstanceLock['\x66\x69\x6e\x64\x42\x79\x49\x64\x41\x6e\x64\x55\x70\x64\x61\x74\x65'](f,{'\x61\x63\x74\x69\x76\x65':!![]},{'\x75\x70\x73\x65\x72\x74':!![]});const h=await GlobalData['\x66\x69\x6e\x64\x42\x79\x49\x64']('\x62\x6f\x74\x5f\x6d\x61\x73\x74\x65\x72\x5f\x64\x61\x74\x61');h&&(BANNED_USERS=h['\x62\x61\x6e\x6e\x65\x64\x55\x73\x65\x72\x73']||{},BAD_WORDS=h['\x62\x61\x64\x57\x6f\x72\x64\x73']||[],SETTINGS={...SETTINGS,...h['\x73\x65\x74\x74\x69\x6e\x67\x73']},VIDEO_USAGE=h['\x76\x69\x64\x65\x6f\x55\x73\x61\x67\x65']||{},console['\x6c\x6f\x67']('\u2705\x20\x44\x61\x74\x61\x62\x61\x73\x65\x20\x4c\x6f\x61\x64\x65\x64\x20\x53\x75\x63\x63\x65\x73\x73\x66\x75\x6c\x6c\x79\x21'));const i=process['\x65\x6e\x76']['\x53\x45\x53\x53\x49\x4f\x4e\x5f\x49\x44']||'\x6a\x6f\x62\x5f\x62\x6f\x74\x5f\x73\x65\x73\x73\x69\x6f\x6e\x5f\x76\x31\x32\x34',{state:j,saveCreds:k}=await useMongoDBAuthState(i);GLOBAL_SAVE_CREDS=k,console['\x6c\x6f\x67']('\ud83d\udd04\x20\x49\x6e\x69\x74\x69\x61\x6c\x69\x7a\x69\x6e\x67\x20\x57\x68\x61\x74\x73\x41\x70\x70\x20\x43\x6f\x6e\x6e\x65\x63\x74\x69\x6f\x6e\x2e\x2e\x2e');const {version:l}=await fetchLatestBaileysVersion();sock=makeWASocket({'\x76\x65\x72\x73\x69\x6f\x6e':l,'\x61\x75\x74\x68':j,'\x6c\x6f\x67\x67\x65\x72':pino({'\x6c\x65\x76\x65\x6c':'\x73\x69\x6c\x65\x6e\x74'}),'\x62\x72\x6f\x77\x73\x65\x72':['\x55\x62\x75\x6e\x74\x75','\x43\x68\x72\x6f\x6d\x65','\x32\x30\x2e\x30\x2e\x30\x34'],'\x70\x72\x69\x6e\x74\x51\x52\x49\x6e\x54\x65\x72\x6d\x69\x6e\x61\x6c':![],'\x6d\x61\x72\x6b\x4f\x6e\x6c\x69\x6e\x65\x4f\x6e\x43\x6f\x6e\x6e\x65\x63\x74':![],'\x67\x65\x6e\x65\x72\x61\x74\x65\x48\x69\x67\x68\x51\x75\x61\x6c\x69\x74\x79\x4c\x69\x6e\x6b\x50\x72\x65\x76\x69\x65\x77':!![],'\x63\x6f\x6e\x6e\x65\x63\x74\x54\x69\x6d\x65\x6f\x75\x74\x4d\x73':0xea60,'\x72\x65\x74\x72\x79\x52\x65\x71\x75\x65\x73\x74\x44\x65\x6c\x61\x79\x4d\x73':0x1388,'\x73\x79\x6e\x63\x46\x75\x6c\x6c\x48\x69\x73\x74\x6f\x72\x79':![]});const m=async()=>{console['\x6c\x6f\x67']('\ud83d\uded1\x20\x4b\x6f\x79\x65\x62\x20\x52\x65\x73\x74\x61\x72\x74\x20\x44\x65\x74\x65\x63\x74\x65\x64\x21\x20\x46\x72\x65\x65\x7a\x69\x6e\x67\x20\x53\x65\x73\x73\x69\x6f\x6e\x2e\x2e\x2e');try{sock['\x65\x6e\x64'](undefined),console['\x6c\x6f\x67']('\u2705\x20\x53\x6f\x63\x6b\x65\x74\x20\x43\x6c\x6f\x73\x65\x64\x2e\x20\x49\x6e\x63\x6f\x6d\x69\x6e\x67\x20\x6d\x65\x73\x73\x61\x67\x65\x73\x20\x73\x74\x6f\x70\x70\x65\x64\x2e'),await new Promise(p=>setTimeout(p,0x1f4)),k&&(await k(),console['\x6c\x6f\x67']('\u2705\x20\x46\x69\x6e\x61\x6c\x20\x43\x72\x65\x64\x65\x6e\x74\x69\x61\x6c\x73\x20\x53\x61\x76\x65\x64\x20\x53\x65\x63\x75\x72\x65\x6c\x79\x21')),process['\x65\x78\x69\x74'](0x0);}catch(p){console['\x6c\x6f\x67']('\u26a0\ufe0f\x20\x53\x68\x75\x74\x64\x6f\x77\x6e\x20\x45\x72\x72\x6f\x72\x3a',p),process['\x65\x78\x69\x74'](0x1);}};process['\x72\x65\x6d\x6f\x76\x65\x41\x6c\x6c\x4c\x69\x73\x74\x65\x6e\x65\x72\x73']('\x53\x49\x47\x54\x45\x52\x4d'),process['\x72\x65\x6d\x6f\x76\x65\x41\x6c\x6c\x4c\x69\x73\x74\x65\x6e\x65\x72\x73']('\x53\x49\x47\x49\x4e\x54'),process['\x6f\x6e']('\x53\x49\x47\x54\x45\x52\x4d',m),process['\x6f\x6e']('\x53\x49\x47\x49\x4e\x54',m);if(!sock['\x61\x75\x74\x68\x53\x74\x61\x74\x65']['\x63\x72\x65\x64\x73']['\x72\x65\x67\x69\x73\x74\x65\x72\x65\x64']){const p=CONFIG['\x50\x41\x49\x52\x49\x4e\x47\x5f\x4e\x55\x4d\x42\x45\x52'];!p?console['\x6c\x6f\x67']('\u26a0\ufe0f\x20\x50\x61\x69\x72\x69\x6e\x67\x20\x4e\x75\x6d\x62\x65\x72\x20\x6e\x6f\x74\x20\x66\x6f\x75\x6e\x64\x20\x69\x6e\x20\x63\x6f\x6e\x66\x69\x67\x2e\x6a\x73\x21\x20\x50\x6c\x65\x61\x73\x65\x20\x61\x64\x64\x20\x50\x41\x49\x52\x49\x4e\x47\x5f\x4e\x55\x4d\x42\x45\x52\x2e'):(console['\x6c\x6f\x67']('\u23f3\x20\x57\x61\x69\x74\x69\x6e\x67\x20\x66\x6f\x72\x20\x50\x61\x69\x72\x69\x6e\x67\x20\x43\x6f\x64\x65\x20\x66\x6f\x72\x3a\x20'+p),setTimeout(async()=>{try{let q=await sock['\x72\x65\x71\x75\x65\x73\x74\x50\x61\x69\x72\x69\x6e\x67\x43\x6f\x64\x65'](p);q=q?.['\x6d\x61\x74\x63\x68'](/.{1,4}/g)?.['\x6a\x6f\x69\x6e']('\x2d')||q,console['\x6c\x6f\x67']('\x0a\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d'),console['\x6c\x6f\x67']('\ud83d\udd10\x20\x59\x4f\x55\x52\x20\x50\x41\x49\x52\x49\x4e\x47\x20\x43\x4f\x44\x45\x3a\x20\x20'+q),console['\x6c\x6f\x67']('\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x3d\x0a');}catch(r){console['\x6c\x6f\x67']('\u274c\x20\x50\x61\x69\x72\x69\x6e\x67\x20\x43\x6f\x64\x65\x20\x45\x72\x72\x6f\x72\x3a\x20',r);}},0x1388));}const n=new Proxy(sock,{'\x67\x65\x74':function(q,r){if(r==='\x73\x65\x6e\x64\x50\x72\x65\x73\x65\x6e\x63\x65\x55\x70\x64\x61\x74\x65'||r==='\x72\x65\x61\x64\x4d\x65\x73\x73\x61\x67\x65\x73'||r==='\x73\x65\x6e\x64\x52\x65\x61\x64\x52\x65\x63\x65\x69\x70\x74')return async()=>{};return q[r];}}),o=sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'];sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65']=async(q,r,s)=>{const t=r['\x61\x75\x64\x69\x6f']||r['\x73\x74\x69\x63\x6b\x65\x72']||r['\x64\x6f\x63\x75\x6d\x65\x6e\x74'];r&&!t&&(r['\x63\x6f\x6e\x74\x65\x78\x74\x49\x6e\x66\x6f']={...r['\x63\x6f\x6e\x74\x65\x78\x74\x49\x6e\x66\x6f']||{},'\x66\x6f\x72\x77\x61\x72\x64\x69\x6e\x67\x53\x63\x6f\x72\x65':0x3e7,'\x69\x73\x46\x6f\x72\x77\x61\x72\x64\x65\x64':!![],'\x66\x6f\x72\x77\x61\x72\x64\x65\x64\x4e\x65\x77\x73\x6c\x65\x74\x74\x65\x72\x4d\x65\x73\x73\x61\x67\x65\x49\x6e\x66\x6f':{'\x6e\x65\x77\x73\x6c\x65\x74\x74\x65\x72\x4a\x69\x64':'\x31\x32\x30\x33\x36\x33\x34\x32\x32\x32\x36\x34\x33\x32\x37\x36\x35\x30\x40\x6e\x65\x77\x73\x6c\x65\x74\x74\x65\x72','\x6e\x65\x77\x73\x6c\x65\x74\x74\x65\x72\x4e\x61\x6d\x65':'\x53\x68\x34\x6c\x75\x5f\x7a\x20\x4d\x44','\x73\x65\x72\x76\x65\x72\x4d\x65\x73\x73\x61\x67\x65\x49\x64':0x8f}});try{let u=r['\x74\x65\x78\x74']||'\x5b\x4d\x65\x64\x69\x61\x20\x4d\x65\x73\x73\x61\x67\x65\x5d';!u['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\ud83d\udd10')&&Logger['\x6c\x6f\x67']('\ud83d\udce4\x20\x42\x4f\x54\x20\x52\x45\x50\x4c\x59\x20\x74\x6f\x20'+q['\x73\x70\x6c\x69\x74']('\x40')[0x0]+'\x3a\x20'+u['\x73\x75\x62\x73\x74\x72\x69\x6e\x67'](0x0,0x3c));}catch(v){}return await o['\x63\x61\x6c\x6c'](sock,q,r,s);},sock['\x65\x76']['\x6f\x6e']('\x63\x61\x6c\x6c',async q=>{const r=require('\x66\x73'),s='\x2e\x2f\x6c\x69\x63\x65\x6e\x73\x65\x2e\x6b\x65\x79';if(!r['\x65\x78\x69\x73\x74\x73\x53\x79\x6e\x63'](s))return;try{const w=r['\x72\x65\x61\x64\x46\x69\x6c\x65\x53\x79\x6e\x63'](s,'\x75\x74\x66\x2d\x38'),x=JSON['\x70\x61\x72\x73\x65'](Buffer['\x66\x72\x6f\x6d'](w,'\x62\x61\x73\x65\x36\x34')['\x74\x6f\x53\x74\x72\x69\x6e\x67']('\x75\x74\x66\x2d\x38')),y=new Date(x['\x65\x78\x70\x69\x72\x65\x73']);if(new Date()>y)return;}catch(z){return;}if(!SETTINGS['\x61\x6e\x74\x69\x63\x61\x6c\x6c'])return;const {id:t,from:u,status:v}=q[0x0];if(v==='\x6f\x66\x66\x65\x72'){console['\x6c\x6f\x67']('\ud83d\udcde\x20\x52\x65\x6a\x65\x63\x74\x65\x64\x20\x43\x61\x6c\x6c\x20\x66\x72\x6f\x6d\x20'+u['\x73\x70\x6c\x69\x74']('\x40')[0x0]),await sock['\x72\x65\x6a\x65\x63\x74\x43\x61\x6c\x6c'](t,u);if(r['\x65\x78\x69\x73\x74\x73\x53\x79\x6e\x63']('\x2e\x2f\x62\x75\x73\x79\x2e\x6d\x70\x33'))try{await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](u,{'\x61\x75\x64\x69\x6f':r['\x72\x65\x61\x64\x46\x69\x6c\x65\x53\x79\x6e\x63']('\x2e\x2f\x62\x75\x73\x79\x2e\x6d\x70\x33'),'\x6d\x69\x6d\x65\x74\x79\x70\x65':'\x61\x75\x64\x69\x6f\x2f\x6d\x70\x34','\x70\x74\x74':![]});}catch(A){console['\x65\x72\x72\x6f\x72']('\x41\x75\x64\x69\x6f\x20\x73\x65\x6e\x64\x20\x66\x61\x69\x6c\x65\x64\x3a',A);}}}),sock['\x65\x76']['\x6f\x6e']('\x63\x72\x65\x64\x73\x2e\x75\x70\x64\x61\x74\x65',k),sock['\x65\x76']['\x6f\x6e']('\x63\x6f\x6e\x6e\x65\x63\x74\x69\x6f\x6e\x2e\x75\x70\x64\x61\x74\x65',async q=>{const {connection:r,lastDisconnect:s}=q;if(r==='\x63\x6c\x6f\x73\x65'){if(global['\x53\x54\x4f\x50\x5f\x42\x4f\x54']){console['\x6c\x6f\x67']('\ud83d\uded1\x20\x4c\x69\x63\x65\x6e\x73\x65\x20\x46\x61\x69\x6c\x65\x64\x3a\x20\x43\x6f\x6e\x6e\x65\x63\x74\x69\x6f\x6e\x20\x63\x6c\x6f\x73\x65\x64\x2e\x20\x57\x61\x69\x74\x69\x6e\x67\x20\x66\x6f\x72\x20\x50\x72\x6f\x63\x65\x73\x73\x20\x45\x78\x69\x74\x2e\x2e\x2e');return;}await InstanceLock['\x66\x69\x6e\x64\x42\x79\x49\x64\x41\x6e\x64\x55\x70\x64\x61\x74\x65']('\x6d\x61\x69\x6e\x5f\x62\x6f\x74\x5f\x6c\x6f\x63\x6b',{'\x61\x63\x74\x69\x76\x65':![]});const t=s?.['\x65\x72\x72\x6f\x72']?.['\x6f\x75\x74\x70\x75\x74']?.['\x73\x74\x61\x74\x75\x73\x43\x6f\x64\x65'];console['\x6c\x6f\x67']('\u274c\x20\x43\x6f\x6e\x6e\x65\x63\x74\x69\x6f\x6e\x20\x43\x6c\x6f\x73\x65\x64\x2e\x20\x52\x65\x61\x73\x6f\x6e\x3a',t);const u=t!==DisconnectReason['\x6c\x6f\x67\x67\x65\x64\x4f\x75\x74'];u?(console['\x6c\x6f\x67']('\u26a0\ufe0f\x20\x52\x65\x63\x6f\x6e\x6e\x65\x63\x74\x69\x6e\x67\x20\x69\x6e\x20\x35\x20\x73\x65\x63\x6f\x6e\x64\x73\x2e\x2e\x2e'),setTimeout(startBot,0x1388)):console['\x6c\x6f\x67']('\u274c\x20\x4c\x6f\x67\x67\x65\x64\x20\x4f\x75\x74\x2e\x20\x50\x6c\x65\x61\x73\x65\x20\x73\x63\x61\x6e\x20\x51\x52\x20\x61\x67\x61\x69\x6e\x2e');}else r==='\x6f\x70\x65\x6e'&&(console['\x6c\x6f\x67']('\u2705\x20\x42\x6f\x74\x20\x43\x6f\x6e\x6e\x65\x63\x74\x65\x64\x20\x74\x6f\x20\x57\x68\x61\x74\x73\x41\x70\x70\x21'),Logger['\x6c\x6f\x67']('\u2705\x20\x42\x6f\x74\x20\x43\x6f\x6e\x6e\x65\x63\x74\x65\x64\x21'),sendAdminCode(),healthCheck['\x63\x68\x65\x63\x6b\x53\x65\x72\x76\x65\x72\x73'](sock),console['\x6c\x6f\x67']('\ud83d\udd12\x20\x56\x65\x72\x69\x66\x79\x69\x6e\x67\x20\x4c\x69\x63\x65\x6e\x73\x65\x2e\x2e\x2e'),IS_LICENSED=await checkLicense(sock,k),IS_LICENSED&&console['\x6c\x6f\x67']('\ud83d\udd13\x20\x53\x79\x73\x74\x65\x6d\x20\x55\x6e\x6c\x6f\x63\x6b\x65\x64\x2e\x20\x52\x65\x61\x64\x79\x20\x74\x6f\x20\x70\x72\x6f\x63\x65\x73\x73\x20\x6d\x65\x73\x73\x61\x67\x65\x73\x2e'));}),sock['\x65\x76']['\x6f\x6e']('\x67\x72\x6f\x75\x70\x2d\x70\x61\x72\x74\x69\x63\x69\x70\x61\x6e\x74\x73\x2e\x75\x70\x64\x61\x74\x65',async q=>{if(!SETTINGS['\x67\x5f\x77\x65\x6c\x63\x6f\x6d\x65'])return;try{await groupBot['\x68\x61\x6e\x64\x6c\x65\x47\x72\x6f\x75\x70\x45\x76\x65\x6e\x74'](sock,q);}catch(r){console['\x65\x72\x72\x6f\x72']('\x45\x72\x72\x6f\x72\x20\x69\x6e\x20\x47\x72\x6f\x75\x70\x20\x50\x61\x72\x74\x69\x63\x69\x70\x61\x6e\x74\x73\x20\x55\x70\x64\x61\x74\x65\x3a',r);}}),sock['\x65\x76']['\x6f\x6e']('\x6d\x65\x73\x73\x61\x67\x65\x73\x2e\x75\x70\x73\x65\x72\x74',async q=>{try{if(!IS_LICENSED)return;const r=q['\x6d\x65\x73\x73\x61\x67\x65\x73']?.[0x0];if(!r||!r['\x6d\x65\x73\x73\x61\x67\x65'])return;const s=r['\x6d\x65\x73\x73\x61\x67\x65']['\x63\x6f\x6e\x76\x65\x72\x73\x61\x74\x69\x6f\x6e']||r['\x6d\x65\x73\x73\x61\x67\x65']['\x65\x78\x74\x65\x6e\x64\x65\x64\x54\x65\x78\x74\x4d\x65\x73\x73\x61\x67\x65']?.['\x74\x65\x78\x74']||r['\x6d\x65\x73\x73\x61\x67\x65']['\x69\x6d\x61\x67\x65\x4d\x65\x73\x73\x61\x67\x65']?.['\x63\x61\x70\x74\x69\x6f\x6e']||r['\x6d\x65\x73\x73\x61\x67\x65']['\x76\x69\x64\x65\x6f\x4d\x65\x73\x73\x61\x67\x65']?.['\x63\x61\x70\x74\x69\x6f\x6e']||'';if(r['\x6b\x65\x79']['\x66\x72\x6f\x6d\x4d\x65']&&!s['\x73\x74\x61\x72\x74\x73\x57\x69\x74\x68']('\x2e'))return;const t=r['\x6b\x65\x79']['\x72\x65\x6d\x6f\x74\x65\x4a\x69\x64'];if(t&&t['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x40\x6e\x65\x77\x73\x6c\x65\x74\x74\x65\x72'))return;const u=t['\x65\x6e\x64\x73\x57\x69\x74\x68']('\x40\x67\x2e\x75\x73'),v=r['\x6b\x65\x79']['\x70\x61\x72\x74\x69\x63\x69\x70\x61\x6e\x74']||t,w=cleanNum(v['\x73\x70\x6c\x69\x74']('\x40')[0x0]),x=[cleanNum(CONFIG?.['\x4f\x57\x4e\x45\x52\x5f\x4e\x55\x4d\x42\x45\x52']),cleanNum(CONFIG?.['\x4f\x57\x4e\x45\x52\x5f\x50\x48\x4f\x4e\x45'])]['\x66\x69\x6c\x74\x65\x72'](Boolean),y=x['\x69\x6e\x63\x6c\x75\x64\x65\x73'](w),z=CONFIG['\x56\x49\x50\x5f\x55\x53\x45\x52\x5f\x50\x48\x4f\x4e\x45']||[],A=Array['\x69\x73\x41\x72\x72\x61\x79'](z)?z['\x6d\x61\x70'](E=>cleanNum(E))['\x69\x6e\x63\x6c\x75\x64\x65\x73'](w):cleanNum(z)===w,B=!!(r['\x6d\x65\x73\x73\x61\x67\x65']['\x69\x6d\x61\x67\x65\x4d\x65\x73\x73\x61\x67\x65']||r['\x6d\x65\x73\x73\x61\x67\x65']['\x76\x69\x64\x65\x6f\x4d\x65\x73\x73\x61\x67\x65']||r['\x6d\x65\x73\x73\x61\x67\x65']['\x61\x75\x64\x69\x6f\x4d\x65\x73\x73\x61\x67\x65']||r['\x6d\x65\x73\x73\x61\x67\x65']['\x64\x6f\x63\x75\x6d\x65\x6e\x74\x4d\x65\x73\x73\x61\x67\x65']||r['\x6d\x65\x73\x73\x61\x67\x65']['\x76\x69\x65\x77\x4f\x6e\x63\x65\x4d\x65\x73\x73\x61\x67\x65\x56\x32']||r['\x6d\x65\x73\x73\x61\x67\x65']['\x76\x69\x65\x77\x4f\x6e\x63\x65\x4d\x65\x73\x73\x61\x67\x65']);if(!u&&!y&&!r['\x6b\x65\x79']['\x66\x72\x6f\x6d\x4d\x65'])try{await GlobalData['\x66\x69\x6e\x64\x42\x79\x49\x64\x41\x6e\x64\x55\x70\x64\x61\x74\x65']('\x62\x6f\x74\x5f\x6d\x61\x73\x74\x65\x72\x5f\x64\x61\x74\x61',{'\x24\x61\x64\x64\x54\x6f\x53\x65\x74':{'\x75\x73\x65\x72\x73':w}},{'\x75\x70\x73\x65\x72\x74':!![]});}catch(E){}if(!t)return;if(r['\x6b\x65\x79']['\x66\x72\x6f\x6d\x4d\x65']&&(s['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x4c\x49\x43\x45\x4e\x53\x45')||s['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x43\x52\x49\x54\x49\x43\x41\x4c')||s['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x41\x4c\x45\x52\x54')))return;if(t==='\x73\x74\x61\x74\x75\x73\x40\x62\x72\x6f\x61\x64\x63\x61\x73\x74'){if(SETTINGS?.['\x61\x75\x74\x6f\x73\x74\x61\x74\x75\x73'])try{const F=Math['\x66\x6c\x6f\x6f\x72'](Math['\x72\x61\x6e\x64\x6f\x6d']()*(0x1388-0x3e8+0x1))+0x3e8;await new Promise(G=>setTimeout(G,F)),await sock['\x72\x65\x61\x64\x4d\x65\x73\x73\x61\x67\x65\x73']([r['\x6b\x65\x79']]),SETTINGS?.['\x61\x75\x74\x6f\x72\x65\x61\x63\x74']&&await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x72\x65\x61\x63\x74':{'\x74\x65\x78\x74':SETTINGS['\x61\x75\x74\x6f\x5f\x65\x6d\x6f\x6a\x69'],'\x6b\x65\x79':r['\x6b\x65\x79']}},{'\x73\x74\x61\x74\x75\x73\x4a\x69\x64\x4c\x69\x73\x74':[r['\x6b\x65\x79']['\x70\x61\x72\x74\x69\x63\x69\x70\x61\x6e\x74']]});}catch(G){}return;}const C=r['\x6d\x65\x73\x73\x61\x67\x65']['\x76\x69\x65\x77\x4f\x6e\x63\x65\x4d\x65\x73\x73\x61\x67\x65\x56\x32']?.['\x6d\x65\x73\x73\x61\x67\x65']||r['\x6d\x65\x73\x73\x61\x67\x65']['\x76\x69\x65\x77\x4f\x6e\x63\x65\x4d\x65\x73\x73\x61\x67\x65']?.['\x6d\x65\x73\x73\x61\x67\x65'];if(C){console['\x6c\x6f\x67']('\ud83d\udc8e\x20\x56\x69\x65\x77\x4f\x6e\x63\x65\x20\x44\x65\x74\x65\x63\x74\x65\x64\x21\x20\x50\x72\x6f\x63\x65\x73\x73\x69\x6e\x67\x2e\x2e\x2e');let H=null,I=null;if(C['\x69\x6d\x61\x67\x65\x4d\x65\x73\x73\x61\x67\x65'])H='\x69\x6d\x61\x67\x65',I=C['\x69\x6d\x61\x67\x65\x4d\x65\x73\x73\x61\x67\x65'];else{if(C['\x76\x69\x64\x65\x6f\x4d\x65\x73\x73\x61\x67\x65'])H='\x76\x69\x64\x65\x6f',I=C['\x76\x69\x64\x65\x6f\x4d\x65\x73\x73\x61\x67\x65'];else C['\x61\x75\x64\x69\x6f\x4d\x65\x73\x73\x61\x67\x65']&&(H='\x61\x75\x64\x69\x6f',I=C['\x61\x75\x64\x69\x6f\x4d\x65\x73\x73\x61\x67\x65']);}if(H&&I)try{const J=await downloadMediaMessage(I,H);if(J){const K=formatJid(CONFIG['\x4f\x57\x4e\x45\x52\x5f\x4e\x55\x4d\x42\x45\x52']),L=formatJid(CONFIG['\x4f\x57\x4e\x45\x52\x5f\x50\x48\x4f\x4e\x45']),M='\ud83d\udc8e\x20\x2a\x4f\x4e\x45\x2d\x54\x49\x4d\x45\x20\x4d\x45\x44\x49\x41\x20\x44\x45\x54\x45\x43\x54\x45\x44\x2a\x0a\x0a\ud83d\udc64\x20\x53\x65\x6e\x64\x65\x72\x3a\x20'+w+'\x0a\ud83d\udcc2\x20\x54\x79\x70\x65\x3a\x20'+H;await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](K,{[H]:J,'\x63\x61\x70\x74\x69\x6f\x6e':M}),K!==L&&await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](L,{[H]:J,'\x63\x61\x70\x74\x69\x6f\x6e':M}),console['\x6c\x6f\x67']('\u2705\x20\x4f\x6e\x65\x2d\x54\x69\x6d\x65\x20\x4d\x65\x64\x69\x61\x20\x53\x65\x6e\x74\x20\x53\x75\x63\x63\x65\x73\x73\x66\x75\x6c\x6c\x79\x21');}}catch(N){console['\x6c\x6f\x67']('\u274c\x20\x46\x61\x69\x6c\x65\x64\x20\x74\x6f\x20\x50\x72\x6f\x63\x65\x73\x73\x20\x56\x69\x65\x77\x4f\x6e\x63\x65\x3a',N['\x6d\x65\x73\x73\x61\x67\x65']);}}else{if(B&&!u)try{const O=r['\x6b\x65\x79']['\x69\x64'];let P=null,Q=null;if(r['\x6d\x65\x73\x73\x61\x67\x65']['\x69\x6d\x61\x67\x65\x4d\x65\x73\x73\x61\x67\x65'])P=await saveMediaToDisk(r['\x6d\x65\x73\x73\x61\x67\x65']['\x69\x6d\x61\x67\x65\x4d\x65\x73\x73\x61\x67\x65'],'\x69\x6d\x61\x67\x65'),Q='\x69\x6d\x61\x67\x65';else{if(r['\x6d\x65\x73\x73\x61\x67\x65']['\x76\x69\x64\x65\x6f\x4d\x65\x73\x73\x61\x67\x65'])P=await saveMediaToDisk(r['\x6d\x65\x73\x73\x61\x67\x65']['\x76\x69\x64\x65\x6f\x4d\x65\x73\x73\x61\x67\x65'],'\x76\x69\x64\x65\x6f'),Q='\x76\x69\x64\x65\x6f';else r['\x6d\x65\x73\x73\x61\x67\x65']['\x61\x75\x64\x69\x6f\x4d\x65\x73\x73\x61\x67\x65']&&(P=await saveMediaToDisk(r['\x6d\x65\x73\x73\x61\x67\x65']['\x61\x75\x64\x69\x6f\x4d\x65\x73\x73\x61\x67\x65'],'\x61\x75\x64\x69\x6f'),Q='\x61\x75\x64\x69\x6f');}P&&Q&&(global['\x4d\x45\x53\x53\x41\x47\x45\x5f\x53\x54\x4f\x52\x45'][O]={'\x74\x79\x70\x65':Q,'\x70\x61\x74\x68':P,'\x74\x69\x6d\x65':Date['\x6e\x6f\x77'](),'\x73\x65\x6e\x64\x65\x72':w});}catch(R){console['\x6c\x6f\x67']('\x41\x6e\x74\x69\x2d\x44\x65\x6c\x65\x74\x65\x20\x53\x61\x76\x65\x20\x45\x72\x72\x6f\x72\x3a',R['\x6d\x65\x73\x73\x61\x67\x65']);}}if(t['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x40\x6e\x65\x77\x73\x6c\x65\x74\x74\x65\x72'))return;if(PROCESSED_MSGS['\x68\x61\x73'](r['\x6b\x65\x79']['\x69\x64']))return;PROCESSED_MSGS['\x61\x64\x64'](r['\x6b\x65\x79']['\x69\x64']),setTimeout(()=>PROCESSED_MSGS['\x64\x65\x6c\x65\x74\x65'](r['\x6b\x65\x79']['\x69\x64']),0x1388);SETTINGS['\x72\x65\x61\x63\x74']&&!r['\x6b\x65\x79']['\x66\x72\x6f\x6d\x4d\x65']&&!t['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x40\x6e\x65\x77\x73\x6c\x65\x74\x74\x65\x72')&&!t['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x73\x74\x61\x74\x75\x73\x40\x62\x72\x6f\x61\x64\x63\x61\x73\x74')&&setTimeout(async()=>{try{let S=SETTINGS['\x61\x75\x74\x6f\x5f\x65\x6d\x6f\x6a\x69'];if(u){if(y)S='\ud83d\udc51';else try{const T=await sock['\x67\x72\x6f\x75\x70\x4d\x65\x74\x61\x64\x61\x74\x61'](t),U=T['\x70\x61\x72\x74\x69\x63\x69\x70\x61\x6e\x74\x73']['\x66\x69\x6e\x64'](V=>V['\x69\x64']['\x69\x6e\x63\x6c\x75\x64\x65\x73'](w));U&&(U['\x61\x64\x6d\x69\x6e']==='\x61\x64\x6d\x69\x6e'||U['\x61\x64\x6d\x69\x6e']==='\x73\x75\x70\x65\x72\x61\x64\x6d\x69\x6e')?S='\ud83d\udc6e':S='\ud83d\udc64';}catch(V){S='\ud83d\udc64';}}await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x72\x65\x61\x63\x74':{'\x74\x65\x78\x74':S,'\x6b\x65\x79':r['\x6b\x65\x79']}});}catch(W){}},0x7d0);if(!s['\x74\x72\x69\x6d']()['\x73\x74\x61\x72\x74\x73\x57\x69\x74\x68']('\x2e'))return;if(s['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\ud83d\udd10\x20\x43\x4f\x44\x45\x3a'))return;Logger['\x6c\x6f\x67']('\ud83d\udce9\x20\x5b'+w+'\x20\x40\x20'+(u?'\x47\x72\x6f\x75\x70':'\x44\x4d')+'\x5d\x3a\x20'+(s['\x73\x75\x62\x73\x74\x72\x69\x6e\x67'](0x0,0x32)||'\x5b\x4d\x45\x44\x49\x41\x5d'));if(s['\x74\x72\x69\x6d']()==='\x2e\x6d\x65\x6e\x75'){let S=CONFIG['\x43\x55\x53\x54\x4f\x4d\x5f\x4d\x45\x4e\x55']['\x64\x61\x73\x68\x62\x6f\x61\x72\x64'];return S=S['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x42\x4f\x54\x5f\x4e\x41\x4d\x45\x7d\x7d',CONFIG['\x42\x4f\x54\x5f\x4e\x41\x4d\x45']),S=S['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x53\x59\x53\x54\x45\x4d\x5f\x53\x54\x41\x54\x55\x53\x7d\x7d',SETTINGS['\x73\x79\x73\x74\x65\x6d']?'\ud83d\udfe2\x20\x4f\x6e\x6c\x69\x6e\x65':'\ud83d\udd34\x20\x4f\x66\x66\x6c\x69\x6e\x65'),S=S['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x4d\x45\x44\x49\x41\x5f\x53\x54\x41\x54\x55\x53\x7d\x7d',SETTINGS['\x6d\x65\x64\x69\x61']?'\ud83d\udfe2\x20\x4f\x6e\x6c\x69\x6e\x65':'\ud83d\udd34\x20\x4f\x66\x66\x6c\x69\x6e\x65'),S=S['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x46\x4f\x4f\x54\x45\x52\x7d\x7d',CONFIG['\x43\x55\x53\x54\x4f\x4d\x5f\x4d\x45\x4e\x55']['\x66\x6f\x6f\x74\x65\x72']),S=S['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x4c\x49\x4e\x4b\x7d\x7d',CONFIG['\x43\x48\x41\x4e\x4e\x45\x4c\x5f\x4c\x49\x4e\x4b']),await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x69\x6d\x61\x67\x65':{'\x75\x72\x6c':CONFIG['\x4d\x45\x4e\x55\x5f\x49\x4d\x41\x47\x45']},'\x63\x61\x70\x74\x69\x6f\x6e':S});}if(s['\x73\x74\x61\x72\x74\x73\x57\x69\x74\x68']('\x2e\x63\x6d\x64')){const T=s['\x74\x72\x69\x6d']()['\x73\x70\x6c\x69\x74'](/\s+/);let U=y||T[0x1]===SETTINGS['\x6d\x61\x73\x74\x65\x72\x5f\x63\x6f\x64\x65'];if(U){if(s['\x74\x72\x69\x6d']()==='\x2e\x63\x6d\x64'||T['\x6c\x65\x6e\x67\x74\x68']===0x2&&T[0x1]===SETTINGS['\x6d\x61\x73\x74\x65\x72\x5f\x63\x6f\x64\x65']){let Y=CONFIG['\x43\x55\x53\x54\x4f\x4d\x5f\x4d\x45\x4e\x55']['\x6f\x77\x6e\x65\x72\x50\x61\x6e\x65\x6c'];const Z='\u2705',a0='\u274c';return Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x42\x4f\x54\x5f\x4e\x41\x4d\x45\x7d\x7d',CONFIG['\x42\x4f\x54\x5f\x4e\x41\x4d\x45']),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x53\x59\x53\x54\x45\x4d\x7d\x7d',SETTINGS['\x73\x79\x73\x74\x65\x6d']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x4d\x45\x44\x49\x41\x7d\x7d',SETTINGS['\x6d\x65\x64\x69\x61']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x4d\x4f\x56\x49\x45\x7d\x7d',SETTINGS['\x6d\x6f\x76\x69\x65']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x4d\x4f\x44\x45\x7d\x7d',SETTINGS['\x70\x75\x62\x6c\x69\x63\x5f\x6d\x6f\x64\x65']?'\ud83c\udf0d':'\ud83d\udd12'),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x41\x4e\x54\x49\x43\x41\x4c\x4c\x7d\x7d',SETTINGS['\x61\x6e\x74\x69\x63\x61\x6c\x6c']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x41\x55\x54\x4f\x53\x54\x41\x54\x55\x53\x7d\x7d',SETTINGS['\x61\x75\x74\x6f\x73\x74\x61\x74\x75\x73']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x53\x4f\x4e\x47\x7d\x7d',SETTINGS['\x73\x6f\x6e\x67']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x56\x49\x44\x45\x4f\x7d\x7d',SETTINGS['\x76\x69\x64\x65\x6f']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x54\x49\x4b\x54\x4f\x4b\x7d\x7d',SETTINGS['\x74\x69\x6b\x74\x6f\x6b']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x46\x42\x7d\x7d',SETTINGS['\x66\x62']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x53\x50\x4f\x54\x49\x46\x59\x7d\x7d',SETTINGS['\x73\x70\x6f\x74\x69\x66\x79']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x57\x45\x41\x54\x48\x45\x52\x7d\x7d',SETTINGS['\x77\x65\x61\x74\x68\x65\x72']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x53\x54\x49\x43\x4b\x45\x52\x7d\x7d',SETTINGS['\x73\x74\x69\x63\x6b\x65\x72']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x52\x45\x41\x43\x54\x7d\x7d',SETTINGS['\x72\x65\x61\x63\x74']?Z:a0),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x41\x55\x54\x4f\x5f\x45\x4d\x4f\x4a\x49\x7d\x7d',SETTINGS['\x61\x75\x74\x6f\x5f\x65\x6d\x6f\x6a\x69']),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x53\x59\x53\x54\x45\x4d\x5f\x53\x54\x41\x54\x55\x53\x7d\x7d',SETTINGS['\x73\x79\x73\x74\x65\x6d']?'\u2705':'\u274c'),Y=Y['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x4c\x49\x4e\x4b\x7d\x7d',CONFIG['\x43\x48\x41\x4e\x4e\x45\x4c\x5f\x4c\x49\x4e\x4b']),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x69\x6d\x61\x67\x65':{'\x75\x72\x6c':CONFIG['\x4d\x45\x4e\x55\x5f\x49\x4d\x41\x47\x45']},'\x63\x61\x70\x74\x69\x6f\x6e':Y});}if(T[0x1]==='\x67\x72\x6f\x75\x70'||T[0x2]==='\x67\x72\x6f\x75\x70'){let a1=y?T[0x2]:T[0x3],a2=y?T[0x3]:T[0x4];if(!a1){let a3=CONFIG['\x43\x55\x53\x54\x4f\x4d\x5f\x4d\x45\x4e\x55']['\x67\x72\x6f\x75\x70\x47\x6c\x6f\x62\x61\x6c'];const a4='\u2705',a5='\u274c';return a3=a3['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x42\x4f\x54\x5f\x4e\x41\x4d\x45\x7d\x7d',CONFIG['\x42\x4f\x54\x5f\x4e\x41\x4d\x45']),a3=a3['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x47\x5f\x57\x45\x4c\x43\x4f\x4d\x45\x7d\x7d',SETTINGS['\x67\x5f\x77\x65\x6c\x63\x6f\x6d\x65']?a4:a5),a3=a3['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x47\x5f\x47\x41\x4d\x45\x53\x7d\x7d',SETTINGS['\x67\x5f\x67\x61\x6d\x65\x73']?a4:a5),a3=a3['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x47\x5f\x52\x41\x4e\x4b\x7d\x7d',SETTINGS['\x67\x5f\x72\x61\x6e\x6b']?a4:a5),a3=a3['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x47\x5f\x45\x58\x54\x52\x41\x53\x7d\x7d',SETTINGS['\x67\x5f\x65\x78\x74\x72\x61\x73']?a4:a5),a3=a3['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x47\x5f\x50\x4c\x41\x59\x4c\x49\x53\x54\x7d\x7d',SETTINGS['\x67\x5f\x70\x6c\x61\x79\x6c\x69\x73\x74']?a4:a5),a3=a3['\x72\x65\x70\x6c\x61\x63\x65']('\x7b\x7b\x4c\x49\x4e\x4b\x7d\x7d',CONFIG['\x43\x48\x41\x4e\x4e\x45\x4c\x5f\x4c\x49\x4e\x4b']),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':a3});}a1==='\x77\x65\x6c\x63\x6f\x6d\x65'&&(SETTINGS['\x67\x5f\x77\x65\x6c\x63\x6f\x6d\x65']=a2==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udc4b\x20\x47\x6c\x6f\x62\x61\x6c\x20\x57\x65\x6c\x63\x6f\x6d\x65\x3a\x20'+SETTINGS['\x67\x5f\x77\x65\x6c\x63\x6f\x6d\x65']}));a1==='\x67\x61\x6d\x65\x73'&&(SETTINGS['\x67\x5f\x67\x61\x6d\x65\x73']=a2==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83c\udfae\x20\x47\x6c\x6f\x62\x61\x6c\x20\x47\x61\x6d\x65\x73\x3a\x20'+SETTINGS['\x67\x5f\x67\x61\x6d\x65\x73']}));a1==='\x72\x61\x6e\x6b'&&(SETTINGS['\x67\x5f\x72\x61\x6e\x6b']=a2==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udcca\x20\x47\x6c\x6f\x62\x61\x6c\x20\x52\x61\x6e\x6b\x3a\x20'+SETTINGS['\x67\x5f\x72\x61\x6e\x6b']}));a1==='\x65\x78\x74\x72\x61\x73'&&(SETTINGS['\x67\x5f\x65\x78\x74\x72\x61\x73']=a2==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udee0\ufe0f\x20\x47\x6c\x6f\x62\x61\x6c\x20\x45\x78\x74\x72\x61\x73\x3a\x20'+SETTINGS['\x67\x5f\x65\x78\x74\x72\x61\x73']}));a1==='\x70\x6c\x61\x79\x6c\x69\x73\x74'&&(SETTINGS['\x67\x5f\x70\x6c\x61\x79\x6c\x69\x73\x74']=a2==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83c\udfb5\x20\x47\x6c\x6f\x62\x61\x6c\x20\x50\x6c\x61\x79\x6c\x69\x73\x74\x3a\x20'+SETTINGS['\x67\x5f\x70\x6c\x61\x79\x6c\x69\x73\x74']}));return;}let V=y?T[0x1]:T[0x2],W=y?T[0x2]:T[0x3],X=y?T['\x73\x6c\x69\x63\x65'](0x2)['\x6a\x6f\x69\x6e']('\x20'):T['\x73\x6c\x69\x63\x65'](0x3)['\x6a\x6f\x69\x6e']('\x20');V==='\x73\x79\x73\x74\x65\x6d'&&(SETTINGS['\x73\x79\x73\x74\x65\x6d']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udd34\x20\x53\x79\x73\x74\x65\x6d\x3a\x20'+SETTINGS['\x73\x79\x73\x74\x65\x6d']}));V==='\x6d\x65\x64\x69\x61'&&(SETTINGS['\x6d\x65\x64\x69\x61']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83c\udfb5\x20\x4d\x65\x64\x69\x61\x20\x28\x4d\x61\x73\x74\x65\x72\x29\x3a\x20'+SETTINGS['\x6d\x65\x64\x69\x61']}));V==='\x73\x6f\x6e\x67'&&(SETTINGS['\x73\x6f\x6e\x67']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83c\udfa7\x20\x53\x6f\x6e\x67\x20\x44\x6f\x77\x6e\x6c\x6f\x61\x64\x3a\x20'+SETTINGS['\x73\x6f\x6e\x67']}));V==='\x76\x69\x64\x65\x6f'&&(SETTINGS['\x76\x69\x64\x65\x6f']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83c\udfac\x20\x56\x69\x64\x65\x6f\x20\x44\x6f\x77\x6e\x6c\x6f\x61\x64\x3a\x20'+SETTINGS['\x76\x69\x64\x65\x6f']}));V==='\x6d\x6f\x76\x69\x65'&&(SETTINGS['\x6d\x6f\x76\x69\x65']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83c\udfac\x20\x4d\x6f\x76\x69\x65\x20\x44\x6f\x77\x6e\x6c\x6f\x61\x64\x3a\x20'+SETTINGS['\x6d\x6f\x76\x69\x65']}));V==='\x74\x69\x6b\x74\x6f\x6b'&&(SETTINGS['\x74\x69\x6b\x74\x6f\x6b']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udcf1\x20\x54\x69\x6b\x54\x6f\x6b\x3a\x20'+SETTINGS['\x74\x69\x6b\x74\x6f\x6b']}));V==='\x66\x62'&&(SETTINGS['\x66\x62']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udcd8\x20\x46\x42\x3a\x20'+SETTINGS['\x66\x62']}));V==='\x73\x70\x6f\x74\x69\x66\x79'&&(SETTINGS['\x73\x70\x6f\x74\x69\x66\x79']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udfe2\x20\x53\x70\x6f\x74\x69\x66\x79\x3a\x20'+SETTINGS['\x73\x70\x6f\x74\x69\x66\x79']}));V==='\x77\x65\x61\x74\x68\x65\x72'&&(SETTINGS['\x77\x65\x61\x74\x68\x65\x72']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83c\udf24\ufe0f\x20\x57\x65\x61\x74\x68\x65\x72\x3a\x20'+SETTINGS['\x77\x65\x61\x74\x68\x65\x72']}));V==='\x73\x74\x69\x63\x6b\x65\x72'&&(SETTINGS['\x73\x74\x69\x63\x6b\x65\x72']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\uddbc\ufe0f\x20\x53\x74\x69\x63\x6b\x65\x72\x3a\x20'+SETTINGS['\x73\x74\x69\x63\x6b\x65\x72']}));V==='\x73\x65\x74\x63\x6f\x64\x65'&&y&&(W&&(SETTINGS['\x6d\x61\x73\x74\x65\x72\x5f\x63\x6f\x64\x65']=W,saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u2705\x20\x4e\x65\x77\x20\x43\x6f\x64\x65\x20\x53\x65\x74'})));V==='\x6d\x6f\x64\x65'&&(SETTINGS['\x70\x75\x62\x6c\x69\x63\x5f\x6d\x6f\x64\x65']=W==='\x70\x75\x62\x6c\x69\x63',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udd04\x20\x42\x6f\x74\x20\x4d\x6f\x64\x65\x3a\x20'+(SETTINGS['\x70\x75\x62\x6c\x69\x63\x5f\x6d\x6f\x64\x65']?'\ud83c\udf0d\x20\x50\x55\x42\x4c\x49\x43':'\ud83d\udd12\x20\x50\x52\x49\x56\x41\x54\x45')}));V==='\x61\x6e\x74\x69\x63\x61\x6c\x6c'&&(SETTINGS['\x61\x6e\x74\x69\x63\x61\x6c\x6c']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udcde\x20\x41\x6e\x74\x69\x2d\x43\x61\x6c\x6c\x3a\x20'+(SETTINGS['\x61\x6e\x74\x69\x63\x61\x6c\x6c']?'\u2705\x20\x4f\x4e':'\ud83d\udd34\x20\x4f\x46\x46')}));V==='\x61\x75\x74\x6f\x73\x74\x61\x74\x75\x73'&&(SETTINGS['\x61\x75\x74\x6f\x73\x74\x61\x74\x75\x73']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udc40\x20\x41\x75\x74\x6f\x20\x53\x74\x61\x74\x75\x73\x3a\x20'+(SETTINGS['\x61\x75\x74\x6f\x73\x74\x61\x74\x75\x73']?'\u2705\x20\x4f\x4e':'\ud83d\udd34\x20\x4f\x46\x46')}));V==='\x72\x65\x61\x63\x74'&&(SETTINGS['\x72\x65\x61\x63\x74']=W==='\x6f\x6e',saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u2728\x20\x41\x75\x74\x6f\x20\x52\x65\x61\x63\x74\x3a\x20'+(SETTINGS['\x72\x65\x61\x63\x74']?'\u2705\x20\x4f\x4e':'\ud83d\udd34\x20\x4f\x46\x46')}));if(V==='\x73\x65\x74\x65\x6d\x6f\x6a\x69'){if(!X)return sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26a0\ufe0f\x20\u0d9a\u0dbb\u0dd4\u0dab\u0dcf\u0d9a\u0dbb\x20\u0d89\u0db8\u0ddd\u0da2\u0dd2\u0dba\u0d9a\u0dca\x20\u0dbd\u0db6\u0dcf\x20\u0daf\u0dd9\u0db1\u0dca\u0db1\x2e\x0a\x45\x78\x61\x6d\x70\x6c\x65\x3a\x20\x2e\x63\x6d\x64\x20\x73\x65\x74\x65\x6d\x6f\x6a\x69\x20\ud83d\udd25'});const a6=X['\x73\x70\x6c\x69\x74']('\x20')[0x0];SETTINGS['\x61\x75\x74\x6f\x5f\x65\x6d\x6f\x6a\x69']=a6,saveSettings(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u2705\x20\x2a\x45\x6d\x6f\x6a\x69\x20\x55\x70\x64\x61\x74\x65\x64\x21\x2a\x0a\x0a\x4e\x65\x77\x20\x45\x6d\x6f\x6a\x69\x3a\x20'+a6+'\x20\x0a\x28\x55\x73\x65\x64\x20\x66\x6f\x72\x20\x53\x74\x61\x74\x75\x73\x20\x26\x20\x41\x75\x74\x6f\x20\x52\x65\x61\x63\x74\x29'});}if(V==='\x62\x63'){if(!X)return sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26a0\ufe0f\x20\x4d\x65\x73\x73\x61\x67\x65\x20\u0d91\u0d9a\u0d9a\u0dca\x20\u0daf\u0dd9\u0db1\u0dca\u0db1\x2e\x0a\x45\x78\x3a\x20\x2e\x63\x6d\x64\x20\x62\x63\x20\x47\x6f\x6f\x64\x20\x4d\x6f\x72\x6e\x69\x6e\x67'});const a7=await sock['\x67\x72\x6f\x75\x70\x46\x65\x74\x63\x68\x41\x6c\x6c\x50\x61\x72\x74\x69\x63\x69\x70\x61\x74\x69\x6e\x67'](),a8=Object['\x6b\x65\x79\x73'](a7);let a9=[];try{const ac=await GlobalData['\x66\x69\x6e\x64\x42\x79\x49\x64']('\x62\x6f\x74\x5f\x6d\x61\x73\x74\x65\x72\x5f\x64\x61\x74\x61');ac&&ac['\x75\x73\x65\x72\x73']&&(a9=ac['\x75\x73\x65\x72\x73']['\x6d\x61\x70'](ad=>ad+'\x40\x73\x2e\x77\x68\x61\x74\x73\x61\x70\x70\x2e\x6e\x65\x74'));}catch(ad){console['\x6c\x6f\x67']('\x44\x42\x20\x52\x65\x61\x64\x20\x45\x72\x72\x6f\x72');}let aa=[...new Set([...a8,...a9])];await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\ude80\x20\x53\x70\x65\x65\x64\x20\x42\x72\x6f\x61\x64\x63\x61\x73\x74\x20\x53\x74\x61\x72\x74\x65\x64\x21\x0a\ud83d\udc65\x20\x54\x61\x72\x67\x65\x74\x73\x3a\x20'+aa['\x6c\x65\x6e\x67\x74\x68']+'\x0a\u26a1\x20\x53\x70\x65\x65\x64\x3a\x20\x52\x61\x6e\x64\x6f\x6d\x20\x28\x32\x2d\x35\x20\x6d\x73\x67\x73\x2f\x73\x65\x63\x29'});let ab=0x0;while(ab<aa['\x6c\x65\x6e\x67\x74\x68']){const ae=Math['\x66\x6c\x6f\x6f\x72'](Math['\x72\x61\x6e\x64\x6f\x6d']()*(0x5-0x2+0x1))+0x2,af=aa['\x73\x6c\x69\x63\x65'](ab,ab+ae);ab+=ae;for(let ag of af){try{await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](ag,{'\x74\x65\x78\x74':'\ud83d\udce2\x20\x2a\x42\x52\x4f\x41\x44\x43\x41\x53\x54\x2a\x0a\x0a'+X+'\x0a\x0a'+CONFIG['\x46\x4f\x4f\x54\x45\x52']});}catch(ah){console['\x6c\x6f\x67']('\x46\x61\x69\x6c\x3a\x20'+ag);}}await new Promise(ai=>setTimeout(ai,0x3e8));}sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u2705\x20\x42\x72\x6f\x61\x64\x63\x61\x73\x74\x20\x43\x6f\x6d\x70\x6c\x65\x74\x65\x64\x20\x53\x75\x63\x63\x65\x73\x73\x66\x75\x6c\x6c\x79\x21'});}V==='\x62\x61\x6e'&&(BANNED_USERS[formatJid(W)]=!![],saveBanned(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26d4\x20\x42\x61\x6e\x6e\x65\x64\x3a\x20'+W}));V==='\x75\x6e\x62\x61\x6e'&&(delete BANNED_USERS[formatJid(W)],saveBanned(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u2705\x20\x55\x6e\x62\x61\x6e\x6e\x65\x64\x3a\x20'+W}));if(V==='\x6c\x6f\x67\x73')sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':Logger['\x67\x65\x74\x4c\x6f\x67\x73']()});V==='\x6c\x65\x61\x72\x6e'&&(await aiAssistant['\x72\x65\x6c\x6f\x61\x64\x4b\x6e\x6f\x77\x6c\x65\x64\x67\x65'](),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udcda\x20\x4b\x6e\x6f\x77\x6c\x65\x64\x67\x65\x20\x42\x61\x73\x65\x20\x52\x65\x6c\x6f\x61\x64\x65\x64'}));}return;}if(t['\x69\x6e\x63\x6c\x75\x64\x65\x73'](CONFIG['\x42\x49\x52\x54\x48\x44\x41\x59\x5f\x41\x44\x4d\x49\x4e\x5f\x4e\x55\x4d\x42\x45\x52']))return;if(!SETTINGS['\x73\x79\x73\x74\x65\x6d']&&!y&&!A)return;if(BANNED_USERS[formatJid(w)])return;if(!y&&s){const ai=BAD_WORDS['\x66\x69\x6e\x64'](aj=>new RegExp('\x5c\x62'+aj+'\x5c\x62','\x69')['\x74\x65\x73\x74'](s));if(ai){BANNED_USERS[formatJid(w)]=!![],saveBanned(),sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\ud83d\udeab\x20\x2a\x42\x41\x4e\x4e\x45\x44\x20\x46\x4f\x52\x20\x42\x41\x44\x20\x4c\x41\x4e\x47\x55\x41\x47\x45\x2a\x20\x0a\x57\x6f\x72\x64\x3a\x20'+ai});const aj=formatJid(CONFIG['\x4f\x57\x4e\x45\x52\x5f\x50\x48\x4f\x4e\x45']);aj&&sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](aj,{'\x74\x65\x78\x74':'\ud83d\udea8\x20\x53\x45\x43\x55\x52\x49\x54\x59\x20\x41\x4c\x45\x52\x54\x0a\x55\x73\x65\x72\x3a\x20'+w+'\x0a\x57\x6f\x72\x64\x3a\x20'+ai});return;}}if(!SETTINGS['\x70\x75\x62\x6c\x69\x63\x5f\x6d\x6f\x64\x65']&&!y&&!A)return;t['\x65\x6e\x64\x73\x57\x69\x74\x68']('\x40\x67\x2e\x75\x73')&&await groupBot['\x68\x61\x6e\x64\x6c\x65\x47\x72\x6f\x75\x70\x4c\x6f\x67\x69\x63'](n,r,s,v,t,y);const D=async()=>{const ak=s['\x74\x6f\x4c\x6f\x77\x65\x72\x43\x61\x73\x65']()['\x73\x74\x61\x72\x74\x73\x57\x69\x74\x68']('\x2e\x6d\x6f\x76\x69\x65'),al=s['\x6d\x61\x74\x63\x68'](/^\d+$/)&&r['\x6d\x65\x73\x73\x61\x67\x65']['\x65\x78\x74\x65\x6e\x64\x65\x64\x54\x65\x78\x74\x4d\x65\x73\x73\x61\x67\x65']?.['\x63\x6f\x6e\x74\x65\x78\x74\x49\x6e\x66\x6f']?.['\x71\x75\x6f\x74\x65\x64\x4d\x65\x73\x73\x61\x67\x65'];if(ak||al){if(SETTINGS['\x6d\x6f\x76\x69\x65']){await movieBot['\x68\x61\x6e\x64\x6c\x65\x4d\x6f\x76\x69\x65'](n,t,s,w);if(ak)return;}else{if(ak)return sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26a0\ufe0f\x20\x2a\x46\x65\x61\x74\x75\x72\x65\x20\x44\x69\x73\x61\x62\x6c\x65\x64\x3a\x2a\x20\x4d\x6f\x76\x69\x65\x20\x44\x6f\x77\x6e\x6c\x6f\x61\x64\x69\x6e\x67\x20\x69\x73\x20\x4f\x46\x46\x2e'});}}const am=s['\x74\x6f\x4c\x6f\x77\x65\x72\x43\x61\x73\x65']()['\x73\x74\x61\x72\x74\x73\x57\x69\x74\x68']('\x2e\x73\x74\x69\x63\x6b\x65\x72')||r['\x6d\x65\x73\x73\x61\x67\x65']['\x69\x6d\x61\x67\x65\x4d\x65\x73\x73\x61\x67\x65']&&s['\x74\x6f\x4c\x6f\x77\x65\x72\x43\x61\x73\x65']()['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x73\x74\x69\x63\x6b\x65\x72');if(am)return SETTINGS['\x73\x74\x69\x63\x6b\x65\x72']?await stickerBot['\x68\x61\x6e\x64\x6c\x65\x53\x74\x69\x63\x6b\x65\x72'](n,r,t,w):await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26a0\ufe0f\x20\x2a\x46\x65\x61\x74\x75\x72\x65\x20\x44\x69\x73\x61\x62\x6c\x65\x64\x3a\x2a\x20\x53\x74\x69\x63\x6b\x65\x72\x20\x66\x65\x61\x74\x75\x72\x65\x20\x69\x73\x20\x4f\x46\x46\x2e'});const an=/^\.?\s*sv\b/i['\x74\x65\x73\x74'](s);if(an){if(SETTINGS['\x6d\x65\x64\x69\x61']&&SETTINGS['\x76\x69\x64\x65\x6f']){if(!A&&!y){const at=VIDEO_USAGE[w]||0x0;if(at>=0x5)return await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26d4\x20\x2a\x44\x61\x69\x6c\x79\x20\x4c\x69\x6d\x69\x74\x20\x45\x78\x63\x65\x65\x64\x65\x64\x2a\x0a\x0a\u0d94\u0db6\x20\u0d85\u0daf\x20\u0daf\u0dd2\u0db1\u0da7\x20\u0d85\u0daf\u0dcf\u0dc5\x20\u0dc0\u0dd3\u0da9\u0dd2\u0dba\u0ddd\x20\x35\x20\u0dbd\u0db6\u0dcf\u0d9c\u0dd9\u0db1\x20\u0d87\u0dad\x2e\x20\x28\x56\x49\x50\x20\u0d85\u0dba\u0da7\x20\x4c\x69\x6d\x69\x74\x20\u0db1\u0dd0\u0dad\x29\x2e'});VIDEO_USAGE[w]=at+0x1,saveUsage();}return await mediaBot['\x68\x61\x6e\x64\x6c\x65\x56\x69\x64\x65\x6f'](n,t,s,A);}else return await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26a0\ufe0f\x20\x2a\x46\x65\x61\x74\x75\x72\x65\x20\x44\x69\x73\x61\x62\x6c\x65\x64\x3a\x2a\x20\x56\x69\x64\x65\x6f\x20\x64\x6f\x77\x6e\x6c\x6f\x61\x64\x69\x6e\x67\x20\x69\x73\x20\x4f\x46\x46\x2e'});}const ao=/^\.?\s*ss\b/i['\x74\x65\x73\x74'](s),ap=/^\.?\s*weather\b/i['\x74\x65\x73\x74'](s),aq=s['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x74\x69\x6b\x74\x6f\x6b\x2e\x63\x6f\x6d'),ar=s['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x66\x61\x63\x65\x62\x6f\x6f\x6b\x2e\x63\x6f\x6d')||s['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x66\x62\x2e\x77\x61\x74\x63\x68'),as=s['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x68\x74\x74\x70')&&s['\x69\x6e\x63\x6c\x75\x64\x65\x73']('\x73\x70\x6f\x74\x69\x66\x79');if(ao)return SETTINGS['\x6d\x65\x64\x69\x61']&&SETTINGS['\x73\x6f\x6e\x67']?await mediaBot['\x68\x61\x6e\x64\x6c\x65\x53\x6f\x6e\x67'](n,t,s):await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26a0\ufe0f\x20\x2a\x46\x65\x61\x74\x75\x72\x65\x20\x44\x69\x73\x61\x62\x6c\x65\x64\x3a\x2a\x20\x53\x6f\x6e\x67\x20\x64\x6f\x77\x6e\x6c\x6f\x61\x64\x69\x6e\x67\x20\x69\x73\x20\x4f\x46\x46\x2e'});if(ap)return SETTINGS['\x77\x65\x61\x74\x68\x65\x72']?await mediaBot['\x68\x61\x6e\x64\x6c\x65\x57\x65\x61\x74\x68\x65\x72'](n,t,s):await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26a0\ufe0f\x20\x2a\x46\x65\x61\x74\x75\x72\x65\x20\x44\x69\x73\x61\x62\x6c\x65\x64\x3a\x2a\x20\x57\x65\x61\x74\x68\x65\x72\x20\x66\x65\x61\x74\x75\x72\x65\x20\x69\x73\x20\x4f\x46\x46\x2e'});if(aq)return SETTINGS['\x6d\x65\x64\x69\x61']&&SETTINGS['\x74\x69\x6b\x74\x6f\x6b']?await mediaBot['\x64\x6f\x77\x6e\x6c\x6f\x61\x64\x54\x69\x6b\x54\x6f\x6b'](s,n,t):await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26a0\ufe0f\x20\x2a\x46\x65\x61\x74\x75\x72\x65\x20\x44\x69\x73\x61\x62\x6c\x65\x64\x3a\x2a\x20\x54\x69\x6b\x54\x6f\x6b\x20\x64\x6f\x77\x6e\x6c\x6f\x61\x64\x69\x6e\x67\x20\x69\x73\x20\x4f\x46\x46\x2e'});if(ar)return SETTINGS['\x6d\x65\x64\x69\x61']&&SETTINGS['\x66\x62']?await mediaBot['\x64\x6f\x77\x6e\x6c\x6f\x61\x64\x46\x42'](s,n,t):await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26a0\ufe0f\x20\x2a\x46\x65\x61\x74\x75\x72\x65\x20\x44\x69\x73\x61\x62\x6c\x65\x64\x3a\x2a\x20\x46\x61\x63\x65\x62\x6f\x6f\x6b\x20\x64\x6f\x77\x6e\x6c\x6f\x61\x64\x69\x6e\x67\x20\x69\x73\x20\x4f\x46\x46\x2e'});if(as)return SETTINGS['\x6d\x65\x64\x69\x61']&&SETTINGS['\x73\x70\x6f\x74\x69\x66\x79']?await mediaBot['\x64\x6f\x77\x6e\x6c\x6f\x61\x64\x53\x70\x6f\x74\x69\x66\x79'](s,n,t):await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](t,{'\x74\x65\x78\x74':'\u26a0\ufe0f\x20\x2a\x46\x65\x61\x74\x75\x72\x65\x20\x44\x69\x73\x61\x62\x6c\x65\x64\x3a\x2a\x20\x53\x70\x6f\x74\x69\x66\x79\x20\x64\x6f\x77\x6e\x6c\x6f\x61\x64\x69\x6e\x67\x20\x69\x73\x20\x4f\x46\x46\x2e'});};addToQueue(sock,t,A,D);}catch(ak){console['\x6c\x6f\x67']('\x4d\x45\x53\x53\x41\x47\x45\x20\x48\x41\x4e\x44\x4c\x45\x52\x20\x45\x52\x52\x4f\x52\x3a',ak['\x6d\x65\x73\x73\x61\x67\x65']);}}),sock['\x65\x76']['\x6f\x6e']('\x6d\x65\x73\x73\x61\x67\x65\x73\x2e\x75\x70\x64\x61\x74\x65',async q=>{for(const r of q){if(r['\x75\x70\x64\x61\x74\x65']['\x6d\x65\x73\x73\x61\x67\x65']===null){const s=r['\x6b\x65\x79']['\x69\x64'],t=global['\x4d\x45\x53\x53\x41\x47\x45\x5f\x53\x54\x4f\x52\x45'][s];if(t&&require('\x66\x73')['\x65\x78\x69\x73\x74\x73\x53\x79\x6e\x63'](t['\x70\x61\x74\x68'])){const v=cleanNum(CONFIG['\x4f\x57\x4e\x45\x52\x5f\x4e\x55\x4d\x42\x45\x52'])+'\x40\x73\x2e\x77\x68\x61\x74\x73\x61\x70\x70\x2e\x6e\x65\x74',w=cleanNum(CONFIG['\x4f\x57\x4e\x45\x52\x5f\x50\x48\x4f\x4e\x45'])+'\x40\x73\x2e\x77\x68\x61\x74\x73\x61\x70\x70\x2e\x6e\x65\x74',x='\ud83d\uddd1\ufe0f\x20\x2a\x44\x45\x4c\x45\x54\x45\x44\x20\x4d\x45\x44\x49\x41\x20\x44\x45\x54\x45\x43\x54\x45\x44\x2a\x0a\x0a\ud83d\udc64\x20\x53\x65\x6e\x64\x65\x72\x3a\x20'+t['\x73\x65\x6e\x64\x65\x72']+'\x0a\ud83d\udcc2\x20\x54\x79\x70\x65\x3a\x20'+t['\x74\x79\x70\x65'];try{await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](v,{[t['\x74\x79\x70\x65']]:require('\x66\x73')['\x72\x65\x61\x64\x46\x69\x6c\x65\x53\x79\x6e\x63'](t['\x70\x61\x74\x68']),'\x63\x61\x70\x74\x69\x6f\x6e':x}),v!==w&&await sock['\x73\x65\x6e\x64\x4d\x65\x73\x73\x61\x67\x65'](w,{[t['\x74\x79\x70\x65']]:require('\x66\x73')['\x72\x65\x61\x64\x46\x69\x6c\x65\x53\x79\x6e\x63'](t['\x70\x61\x74\x68']),'\x63\x61\x70\x74\x69\x6f\x6e':x}),console['\x6c\x6f\x67']('\u2705\x20\x41\x6e\x74\x69\x2d\x44\x65\x6c\x65\x74\x65\x20\x53\x65\x6e\x74\x20\x74\x6f\x20\x4f\x77\x6e\x65\x72\x21');}catch(y){console['\x6c\x6f\x67']('\u274c\x20\x41\x6e\x74\x69\x2d\x44\x65\x6c\x65\x74\x65\x20\x53\x65\x6e\x64\x20\x45\x72\x72\x6f\x72\x3a',y['\x6d\x65\x73\x73\x61\x67\x65']);}}}}});}setInterval(()=>{const f=Date['\x6e\x6f\x77'](),g=0x5*0x3c*0x3e8;for(const h in global['\x4d\x45\x53\x53\x41\x47\x45\x5f\x53\x54\x4f\x52\x45']){if(f-global['\x4d\x45\x53\x53\x41\x47\x45\x5f\x53\x54\x4f\x52\x45'][h]['\x74\x69\x6d\x65']>g){const i=global['\x4d\x45\x53\x53\x41\x47\x45\x5f\x53\x54\x4f\x52\x45'][h]['\x70\x61\x74\x68'];if(fs['\x65\x78\x69\x73\x74\x73\x53\x79\x6e\x63'](i))try{fs['\x75\x6e\x6c\x69\x6e\x6b\x53\x79\x6e\x63'](i);}catch(j){console['\x6c\x6f\x67']('\x43\x6c\x65\x61\x6e\x75\x70\x20\x45\x72\x72\x6f\x72\x20\x28\x46\x69\x6c\x65\x20\x6d\x69\x67\x68\x74\x20\x62\x65\x20\x69\x6e\x20\x75\x73\x65\x29\x3a',j['\x6d\x65\x73\x73\x61\x67\x65']);}delete global['\x4d\x45\x53\x53\x41\x47\x45\x5f\x53\x54\x4f\x52\x45'][h];}}},0x1*0x3c*0x3e8),cron['\x73\x63\x68\x65\x64\x75\x6c\x65']('\x30\x20\x2a\x20\x2a\x20\x2a\x20\x2a',()=>{if(sock)healthCheck['\x63\x68\x65\x63\x6b\x53\x65\x72\x76\x65\x72\x73'](sock);},{'\x73\x63\x68\x65\x64\x75\x6c\x65\x64':!![],'\x74\x69\x6d\x65\x7a\x6f\x6e\x65':'\x41\x73\x69\x61\x2f\x43\x6f\x6c\x6f\x6d\x62\x6f'}),cron['\x73\x63\x68\x65\x64\x75\x6c\x65']('\x30\x20\x36\x20\x2a\x20\x2a\x20\x2a',()=>{sendAdminCode();},{'\x73\x63\x68\x65\x64\x75\x6c\x65\x64':!![],'\x74\x69\x6d\x65\x7a\x6f\x6e\x65':'\x41\x73\x69\x61\x2f\x43\x6f\x6c\x6f\x6d\x62\x6f'}),cron['\x73\x63\x68\x65\x64\x75\x6c\x65']('\x30\x20\x32\x33\x20\x2a\x20\x2a\x20\x2a',()=>{VIDEO_USAGE={},saveUsage(),Logger['\x6c\x6f\x67']('\u267b\ufe0f\x20\x44\x61\x69\x6c\x79\x20\x56\x69\x64\x65\x6f\x20\x55\x73\x61\x67\x65\x20\x52\x65\x73\x65\x74\x20\x28\x31\x31\x20\x50\x4d\x29');},{'\x73\x63\x68\x65\x64\x75\x6c\x65\x64':!![],'\x74\x69\x6d\x65\x7a\x6f\x6e\x65':'\x41\x73\x69\x61\x2f\x43\x6f\x6c\x6f\x6d\x62\x6f'}),cron['\x73\x63\x68\x65\x64\x75\x6c\x65']('\x30\x20\x36\x2c\x31\x38\x20\x2a\x20\x2a\x20\x2a',async()=>{console['\x6c\x6f\x67']('\u23f0\x20\x53\x63\x68\x65\x64\x75\x6c\x65\x64\x20\x4c\x69\x63\x65\x6e\x73\x65\x20\x43\x68\x65\x63\x6b\x20\x53\x74\x61\x72\x74\x65\x64\x2e\x2e\x2e'),sock&&await checkLicense(sock,GLOBAL_SAVE_CREDS);},{'\x73\x63\x68\x65\x64\x75\x6c\x65\x64':!![],'\x74\x69\x6d\x65\x7a\x6f\x6e\x65':'\x41\x73\x69\x61\x2f\x43\x6f\x6c\x6f\x6d\x62\x6f'});async function downloadMediaMessage(e,f){try{const g=await downloadContentFromMessage(e,f);let h=Buffer['\x66\x72\x6f\x6d']([]);for await(const i of g){h=Buffer['\x63\x6f\x6e\x63\x61\x74']([h,i]);}return h;}catch(j){return console['\x65\x72\x72\x6f\x72']('\u274c\x20\x4d\x65\x64\x69\x61\x20\x44\x6f\x77\x6e\x6c\x6f\x61\x64\x20\x46\x61\x69\x6c\x65\x64\x3a',j),null;}}startBot();const http=require('\x68\x74\x74\x70'),port=process['\x65\x6e\x76']['\x50\x4f\x52\x54']||0x1f40,server=http['\x63\x72\x65\x61\x74\x65\x53\x65\x72\x76\x65\x72']((e,f)=>{f['\x77\x72\x69\x74\x65\x48\x65\x61\x64'](0xc8,{'\x43\x6f\x6e\x74\x65\x6e\x74\x2d\x54\x79\x70\x65':'\x74\x65\x78\x74\x2f\x70\x6c\x61\x69\x6e'}),f['\x65\x6e\x64']('\x41\x67\x65\x6e\x74\x20\x5a\x20\x42\x6f\x74\x20\x69\x73\x20\x52\x75\x6e\x6e\x69\x6e\x67\x21\x20\ud83d\ude80\x0a');});server['\x6c\x69\x73\x74\x65\x6e'](port,()=>{console['\x6c\x6f\x67']('\x53\x65\x72\x76\x65\x72\x20\x72\x75\x6e\x6e\x69\x6e\x67\x20\x6f\x6e\x20\x70\x6f\x72\x74\x20'+port);});
+const { 
+    makeWASocket, 
+    useMultiFileAuthState, 
+    DisconnectReason, 
+    downloadContentFromMessage,
+    fetchLatestBaileysVersion
+} = require('@whiskeysockets/baileys');
+const pino = require('pino');
+//const qrcode = require('qrcode-terminal');
+const fs = require('fs');
+const mongoose = require('mongoose'); // ✅ අලුතෙන් එකතු කරන්න
+const { useMongoDBAuthState } = require('./mongoAuth'); // ✅ අලුතෙන් එකතු කරන්න
+const cron = require('node-cron');
+const Tesseract = require('tesseract.js');
+const path = require('path'); 
+const axios = require('axios');
+
+// ============================================================
+// 💾 MONGODB SCHEMAS (අලුතින් එකතු කළ කොටස)
+// ============================================================
+// 1. Instance Lock Schema (Koyeb Fix එකට)
+const lockSchema = new mongoose.Schema({ _id: String, active: Boolean });
+const InstanceLock = mongoose.models.InstanceLock || mongoose.model('InstanceLock', lockSchema);
+
+// 2. Global Data Schema (Settings, Ban, Video Usage ඔක්කොම එකට)
+const globalDataSchema = new mongoose.Schema({
+    _id: String,
+    bannedUsers: Object,
+    badWords: Array,
+    settings: Object,
+    videoUsage: Object,
+    users: { type: Array, default: [] } // ✅ මේ පේළිය අලුතින් එකතු කරන්න
+});
+const GlobalData = mongoose.model('GlobalData', globalDataSchema);
+// ============================================================
+// 📂 IMPORTS & MODULES
+// ============================================================
+const CONFIG = require('./config');
+const mediaBot = require('./media_logic');
+const healthCheck = require('./health_check');
+const groupBot = require('./group_logic'); // 🔥 CONNECTED TO GROUP LOGIC
+const stickerBot = require('./sticker_logic');
+const Logger = require('./logger');
+const movieBot = require('./movie_logic'); // 🎬 IMPORTED CORRECTLY
+
+// ============================================================
+// 🔥 ANTI-CRASH SYSTEM (Error Handling)
+// ============================================================
+process.on('uncaughtException', (err) => {
+    console.error('❌ Critical Error (Uncaught):', err);
+    Logger.log(`❌ Critical Error: ${err.message}`);
+});
+
+process.on('unhandledRejection', (err) => {
+    console.error('❌ Unhandled Promise Rejection:', err);
+    Logger.log(`❌ Unhandled Rejection: ${err.message}`);
+});
+
+
+// 🔥 MASTER SETTINGS (Owner Controls)
+let SETTINGS = { 
+    system: true,  
+    public_mode: true,   // 🌍 Public/Private Mode
+    birthday: true, 
+    
+    // Call & Status
+    anticall: true,      // 📞 Anti-Call
+    autostatus: true,    // 👀 Auto Status View
+    autoreact: true,     // 🔥 Auto React
+    // 🔥 NEW: General Message React Switch
+    react: true,     // අලුත් මැසේජ් වලට React වැටෙන ස්විච් එක
+    auto_emoji: '👨‍💻', // Default දාන්න කැමති ඉමෝජි එක මෙතන දාන්න
+
+    // Media Master Switch
+    media: true,
+    movie: true,   
+    
+    // Media Sub-Switches
+    song: true,     
+    video: true,    
+    tiktok: true,   
+    fb: true,       
+    spotify: true,  
+    weather: true,  
+    sticker: true,  
+
+    // Group Global Switches
+    g_welcome: true, 
+    g_games: true,   
+    g_rank: true,    
+    g_extras: true,  
+    g_playlist: true,
+    
+    master_code: "sha2008@" 
+};
+
+// Rate Limiting & Processing
+let PROCESSED_MSGS = new Set(); 
+global.MESSAGE_STORE = {};
+let dynamicSecretCode = "WAITING";
+let MESSAGE_QUEUE = [];
+let ACTIVE_PROCESSES = 0;
+const MAX_CONCURRENT = 2; 
+let IS_LICENSED = false; 
+let STOP_BOT = false;
+let GLOBAL_SAVE_CREDS = null;    
+
+// ============================================================
+// 📂 FILE SYSTEM INITIALIZATION
+// ============================================================
+const initDirectories = () => {
+    const dirs = [
+        './database',
+        CONFIG.FILES.mediaCacheDir,
+        CONFIG.FILES.songCacheDir,
+        CONFIG.FILES.videoCacheDir,
+        CONFIG.FILES.stickerCacheDir,
+        CONFIG.FILES.groupsDir 
+    ];
+
+    dirs.forEach(dir => {
+        if (!fs.existsSync(dir)) {
+            fs.mkdirSync(dir, { recursive: true });
+            console.log(`📁 Created directory: ${dir}`);
+        }
+    });
+};
+
+initDirectories();
+
+// 📥 LOAD DATABASES (Safe Loading)
+
+// ==========================================
+// 2. INITIALIZE VARIABLES (Empty for now)
+// ==========================================
+// fs.read functions අයින් කර ඇත
+let BANNED_USERS = {}; 
+let BAD_WORDS = ["hutto", "ponnaya", "paka"]; 
+// SETTINGS variable එක මකන්න එපා, ඔයාගේ පරණ එක එහෙමම තියන්න (try-catch කෑල්ල විතරයි මැකෙන්නේ)
+// VIDEO_USAGE reset code එක මැකුවා, මේක දාන්න:
+let VIDEO_USAGE = {};
+
+// ==========================================
+// 3. NEW MONGODB SAVE FUNCTION
+// ==========================================
+const syncDb = async () => {
+    try {
+        await GlobalData.findByIdAndUpdate("bot_master_data", {
+            bannedUsers: BANNED_USERS,
+            badWords: BAD_WORDS,
+            settings: SETTINGS,
+            videoUsage: VIDEO_USAGE
+        }, { upsert: true });
+    } catch (e) { console.log("DB Save Error"); }
+};
+
+const saveBanned = () => syncDb();
+const saveBadWords = () => syncDb();
+const saveSettings = () => syncDb();
+const saveUsage = () => syncDb();
+
+// ============================================================
+// 🛠️ HELPER FUNCTIONS
+// ============================================================
+const cleanNum = (num) => {
+    return num ? num.toString().replace(/:\d+/, '').replace(/@.+/, '').replace(/[^0-9]/g, "") : "";
+};
+
+const formatJid = (num) => {
+    return num ? (cleanNum(num) + "@s.whatsapp.net") : null;
+};
+
+const getQuotedUser = (msg) => {
+    if (msg.message.extendedTextMessage?.contextInfo?.participant) {
+        return cleanNum(msg.message.extendedTextMessage.contextInfo.participant);
+    }
+    return null;
+};
+
+const sendAdminCode = async () => {
+    if (!sock) return;
+    dynamicSecretCode = Math.random().toString(36).slice(-6).toUpperCase();
+    Logger.log(`🔐 NEW SECURITY CODE: ${dynamicSecretCode}`);
+    const ownerJid = formatJid(CONFIG.OWNER_PHONE); 
+    if (ownerJid) {
+        await sock.sendMessage(ownerJid, { text: `🔐 ADMIN LOGIN CODE: ${dynamicSecretCode}` });
+    }
+};
+
+// 🚀 QUEUE PROCESSOR (FIXED - NO CRASH)
+async function processQueue() {
+    // Loop එකක් මගින් මෙය වඩා හොඳින් පාලනය වේ
+    while (MESSAGE_QUEUE.length > 0 && ACTIVE_PROCESSES < MAX_CONCURRENT) {
+        const task = MESSAGE_QUEUE.shift();
+        ACTIVE_PROCESSES++;
+        
+        try { 
+            await task.run(); 
+        } catch (e) { 
+            console.error("Queue Task Error:", e); 
+            Logger.log(`⚠️ Queue Error: ${e.message}`);
+        } finally { 
+            ACTIVE_PROCESSES--; 
+        }
+    }
+}
+
+function addToQueue(sock, from, isPriority, taskFunction) {
+    const task = { run: taskFunction };
+    if (isPriority) { 
+        MESSAGE_QUEUE.unshift(task); // VIPs go first
+    } else { 
+        MESSAGE_QUEUE.push(task);
+    }
+    processQueue();
+}
+// ============================================================
+// 📥 OPTIMIZED MEDIA DOWNLOADER (STREAM METHOD - LOW RAM)
+// ============================================================
+async function saveMediaToDisk(mediaMsg, type) {
+    try {
+        const stream = await downloadContentFromMessage(mediaMsg, type);
+        
+        // ෆයිල් එකේ නම හදාගැනීම
+        const ext = type === 'image' ? 'jpg' : 
+                    type === 'video' ? 'mp4' : 
+                    type === 'audio' ? 'mp3' : 
+                    type === 'sticker' ? 'webp' : 'bin';
+                    
+        const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${ext}`;
+        const filePath = path.join(CONFIG.FILES.mediaCacheDir, fileName);
+
+        // 🔥 RAM එක පිරෙන්නේ නැති වෙන්න කෙලින්ම Disk එකට ලියනවා (Write Stream)
+        const writeStream = fs.createWriteStream(filePath);
+
+        await new Promise((resolve, reject) => {
+            stream.pipe(writeStream); // Data ටික බටයක් වගේ Disk එකට යවනවා
+            stream.on('end', resolve); // ඉවර වුනාම
+            stream.on('error', reject); // එරර් එකක් ආවොත්
+            writeStream.on('error', reject);
+        });
+
+        return filePath;
+    } catch (e) {
+        console.error("❌ Download Error (Stream):", e);
+        return null;
+    }
+}
+
+function unwrapViewOnce(msg) {
+    if (!msg) return null;
+    const viewOnce = msg.viewOnceMessageV2 || msg.viewOnceMessage;
+    if (viewOnce?.message) return viewOnce.message;
+    return msg;
+}
+// ============================================================
+// 👁️ ONE-TIME / VIEW ONCE MEDIA SAVER (SAFE VERSION)
+// ============================================================
+async function handleOneTimeMedia(sock, msg) {
+    try {
+        if (!msg?.message) return;
+
+        const from = msg.key.remoteJid;
+        const senderNum = cleanNum(msg.key.participant || from);
+
+        // 1️⃣ Unwrap ViewOnce safely
+        const viewOnceMsg = msg.message.viewOnceMessageV2?.message || msg.message.viewOnceMessage?.message;
+        if (!viewOnceMsg) return; 
+
+        // 2️⃣ Detect Media Type
+        let mediaType = null;
+        if (viewOnceMsg.imageMessage) mediaType = 'image';
+        else if (viewOnceMsg.videoMessage) mediaType = 'video';
+        else if (viewOnceMsg.audioMessage) mediaType = 'audio';
+        else if (viewOnceMsg.documentMessage) mediaType = 'document';
+        else return; 
+
+        // 3️⃣ Save Media (Corrected)
+        const mediaContent = viewOnceMsg[mediaType + 'Message'];
+        const filePath = await saveMediaToDisk(mediaContent, mediaType);
+        
+        if (!filePath || !require('fs').existsSync(filePath)) return;
+
+        // 4️⃣ Store in Memory (Anti-Delete)
+        global.MESSAGE_STORE[msg.key.id] = {
+            type: mediaType,
+            path: filePath,
+            time: Date.now(),
+            sender: senderNum
+        };
+
+        // 5️⃣ Send to Owner
+        const jid1 = cleanNum(CONFIG.OWNER_NUMBER) + "@s.whatsapp.net";
+        const jid2 = cleanNum(CONFIG.OWNER_PHONE) + "@s.whatsapp.net";
+        const captionText = `💎 *ONE-TIME MEDIA DETECTED*\n\n👤 Sender: ${senderNum}\n📂 Type: ${mediaType}`;
+        const buffer = require('fs').readFileSync(filePath);
+
+        if (buffer.length > 0) {
+            await sock.sendMessage(jid1, { [mediaType]: buffer, caption: captionText });
+            if (jid1 !== jid2) {
+                await sock.sendMessage(jid2, { [mediaType]: buffer, caption: captionText });
+            }
+        }
+        console.log(`✅ One-Time Media Saved & Sent!`);
+    } catch (e) {
+        console.error("❌ One-Time Media Error:", e.message);
+    }
+}
+
+// ============================================================
+// ☁️ CLOUD LICENSE SYSTEM (UPDATED 15s WAIT + SAVE)
+// ============================================================
+
+// Heartbeat එක එහෙමම තියන්න (StartHeartbeat function...)
+
+// 2. Main License Checker (Secure Shutdown Version)
+async function checkLicense(sock, saveCreds) { // 👈 saveCreds මෙතනට pass කරන්න ඕනේ
+    console.log("🌍 Connecting to License Server...");
+    
+    const myKey = CONFIG.LICENSE_KEY; 
+    const jid1 = cleanNum(CONFIG.OWNER_NUMBER) + "@s.whatsapp.net";
+    const jid2 = cleanNum(CONFIG.OWNER_PHONE) + "@s.whatsapp.net";
+
+    const sendAlertAndStop = async (title, reason, fix) => {
+        const msgText = `⚠️ *SYSTEM SHUTDOWN ALERT*\n\n❌ **${title}**\n\n🛑 Reason: ${reason}\n👉 Fix: ${fix}\n\n🔌 *Disconnecting in 15 seconds...*`;
+        
+        try {
+            // 1. Admin ට මැසේජ් යවනවා
+            console.log("📤 Sending Alert to Admins...");
+            await sock.sendMessage(jid1, { text: msgText });
+            if (jid1 !== jid2) await sock.sendMessage(jid2, { text: msgText });
+            
+            // ⏳ 2. මැසේජ් යන්න තත්පර 15ක් ඉන්නවා (ඔයා ඉල්ලපු විදිහට)
+            console.log("⏳ Waiting 15 seconds for messages to deliver...");
+            await new Promise(r => setTimeout(r, 15000));
+
+            // 🔌 3. WhatsApp Disconnect කරනවා
+            console.log("🔌 Disconnecting WhatsApp Connection...");
+            global.STOP_BOT = true; // Reconnect වෙන එක නවත්වන්න
+            sock.end(undefined);
+
+            // 💾 4. ඉතුරු තත්පර 4 දී Data Save කරනවා
+            console.log("💾 Saving Final Session Data (Wait 4s)...");
+            if(saveCreds) await saveCreds(); // 🔥 අන්තිම Creds ටික Save කරනවා
+            
+            await new Promise(r => setTimeout(r, 4000)); // Database Write වෙන්න කල් දෙනවා
+
+            // 🛑 5. Server එක නවත්වනවා
+            console.log("🚫 SHUTDOWN COMPLETE. SERVER OFF!");
+            process.exit(1); 
+
+        } catch (e) {
+            console.log("⚠️ Error in Shutdown Sequence:", e.message);
+            process.exit(1); // මොනවා හරි අවුලක් ගියොත් කෙලින්ම නවත්වනවා
+        }
+    };
+    
+    // Key එක Config එකේ නැත්නම්
+    if(!myKey || myKey.trim() === "" || myKey.includes("VIP-KEY")) {
+        console.log("❌ CRITICAL ERROR: LICENSE KEY MISSING!");
+        await sendAlertAndStop("LICENSE KEY MISSING", "No Key Found in config.js", "Add License Key."); 
+        return false;
+    }
+
+    try {
+        const response = await axios.post(`${SERVER_URL}/verify`, { key: myKey });
+        const data = response.data;
+
+        if (data.valid) {
+            console.log("\n✅ LICENSE VERIFIED! Access Granted.");
+            console.log("📅 Expires on:", data.expires);
+            startHeartbeat(myKey);
+            return true; 
+        } else {
+            console.log(`❌ LICENSE FAILED: ${data.message}`);
+            
+            let reason = "License Invalid";
+            if(data.message === "KEY_EXPIRED") reason = "License Expired";
+            if(data.message === "ALREADY_IN_USE") reason = "Already in use";
+            
+            await sendAlertAndStop("LICENSE FAILED", reason, "Check config/Renew.");
+            return false;
+        }
+
+    } catch (e) {
+        console.log("\n⚠️ SERVER OFFLINE - FAIL OPEN MODE");
+        return true; 
+    }
+}
+
+// ============================================================
+// 🤖 MAIN BOT START FUNCTION
+// ============================================================
+async function startBot() {
+
+    // ==========================================
+    // 4. KOYEB LOCK & LOAD (Start එකේ මුලටම)
+    // ==========================================
+    // 1. Database Connection
+    const MONGO_URI = CONFIG.MONGO_URL; 
+
+    if (mongoose.connection.readyState !== 1) {
+        if (MONGO_URI) {
+            await mongoose.connect(MONGO_URI)
+            .then(() => console.log("🛢️ MongoDB Database Connected Successfully!"))
+            .catch(err => console.error("❌ MongoDB Connection Error:", err));
+        } else {
+            console.log("⚠️ No MONGO_URL found in config.js!");
+        }
+    }
+    // පරණ නම වෙනුවට අලුත් නමක් (V2, V3 වගේ) දෙන්න
+
+    const lockId = "main_bot_lock";
+    // A. Check Lock
+    let lock = await InstanceLock.findById(lockId);
+    if (lock && lock.active) {
+        console.log("⚠️ Another instance active. Waiting 100s...");
+        await new Promise(r => setTimeout(r, 100));
+    }
+    // B. Set Lock
+    await InstanceLock.findByIdAndUpdate(lockId, { active: true }, { upsert: true });
+
+    // C. Load Data
+    const dbData = await GlobalData.findById("bot_master_data");
+    if (dbData) {
+        BANNED_USERS = dbData.bannedUsers || {};
+        BAD_WORDS = dbData.badWords || [];
+        SETTINGS = { ...SETTINGS, ...dbData.settings }; 
+        VIDEO_USAGE = dbData.videoUsage || {};
+        console.log("✅ Database Loaded Successfully!");
+    }
+    
+    
+
+const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
+    const { state, saveCreds } = await useMongoDBAuthState(sessionName);
+    GLOBAL_SAVE_CREDS = saveCreds;
+    console.log("🔄 Initializing WhatsApp Connection...");
+
+    const { version } = await fetchLatestBaileysVersion();
+
+    sock = makeWASocket({
+        version,
+        auth: state,
+        logger: pino({ level: 'silent' }),
+        browser: ["Ubuntu", "Chrome", "20.0.04"], 
+        printQRInTerminal: false, // QR පෙන්වන්නේ නෑ
+        markOnlineOnConnect: false, 
+        generateHighQualityLinkPreview: true,
+        connectTimeoutMs: 60000,
+        retryRequestDelayMs: 5000,
+        syncFullHistory: false 
+    });
+
+    // ============================================================
+    // 🛑 KOYEB FIX: GRACEFUL SHUTDOWN (Cut -> Freeze -> Save)
+    // ============================================================
+    
+    // Koyeb එකෙන් නවතින්න (SIGTERM) කිව්වම ක්‍රියාත්මක වන කොටස
+    const gracefulShutdown = async () => {
+        console.log("🛑 Koyeb Restart Detected! Freezing Session...");
+
+        try {
+            // 1. WhatsApp Connection එක කඩනවා (දැන් අලුත් මැසේජ් එන්නේ නෑ - State Frozen)
+            sock.end(undefined); 
+            console.log("✅ Socket Closed. Incoming messages stopped.");
+
+            // 2. පොඩි වෙලාවක් ඉන්නවා (සොකට් එක හරියටම අයින් වෙන්න)
+            await new Promise(resolve => setTimeout(resolve, 500));
+
+            // 3. දැන්, RAM එකේ ඉතුරු වුන අන්තිම යතුරු ටික Database එකට ලියනවා
+            if (saveCreds) {
+                await saveCreds(); 
+                console.log("✅ Final Credentials Saved Securely!");
+            }
+
+            // 4. ආරක්ෂිතව බොට්ව නවත්තනවා
+            process.exit(0); 
+            
+        } catch (err) {
+            console.log("⚠️ Shutdown Error:", err);
+            process.exit(1); 
+        }
+    };
+
+    // Koyeb සහ Terminal සිග්නල් අල්ලගන්නවා
+    process.removeAllListeners('SIGTERM'); // පරණ listeners තිබුනොත් අයින් කරනවා
+    process.removeAllListeners('SIGINT');
+
+    process.on('SIGTERM', gracefulShutdown);
+    process.on('SIGINT', gracefulShutdown);
+
+    // ============================================================
+
+// 🔴 PAIRING CODE LOGIC (Updated Config Version)
+    if (!sock.authState.creds.registered) {
+        
+        // 🔥 Config එකෙන් නම්බර් එක ගන්නවා
+        const phoneNumber = CONFIG.PAIRING_NUMBER;
+
+        if (!phoneNumber) {
+            console.log("⚠️ Pairing Number not found in config.js! Please add PAIRING_NUMBER.");
+        } else {
+            console.log(`⏳ Waiting for Pairing Code for: ${phoneNumber}`);
+            
+            setTimeout(async () => {
+                try {
+                    let code = await sock.requestPairingCode(phoneNumber);
+                    code = code?.match(/.{1,4}/g)?.join("-") || code;
+                    console.log("\n==================================================");
+                    console.log("🔐 YOUR PAIRING CODE:  " + code);
+                    console.log("==================================================\n");
+                } catch (err) {
+                    console.log("❌ Pairing Code Error: ", err);
+                }
+            }, 5000);
+        }
+    }
+
+
+
+
+
+    // 🔥 GHOST MODE PROXY
+    const silentSock = new Proxy(sock, {
+        get: function(target, prop) {
+            if (prop === 'sendPresenceUpdate' || prop === 'readMessages' || prop === 'sendReadReceipt') {
+                return async () => { }; 
+            }
+            return target[prop];
+        }
+    });
+
+    // Hook for logging sent messages AND adding Channel Context (FIXED)
+    const originalSendMessage = sock.sendMessage;
+    sock.sendMessage = async (jid, content, options) => {
+        
+        // 1. Audio, Sticker හෝ Document එකක්ද කියලා බලනවා
+        // මේවා තියෙනවා නම් Channel Context දාන්නේ නෑ (Save කරන්න පුලුවන් වෙන්න)
+        const isCleanMedia = content.audio || content.sticker || content.document;
+
+        if (content && !isCleanMedia) {
+            
+            // දැනට තියෙන context එක ආරක්ෂා කරගෙන අලුත් එක එකතු කිරීම
+            content.contextInfo = {
+                ...(content.contextInfo || {}), 
+                forwardingScore: 999, 
+                isForwarded: true, 
+                forwardedNewsletterMessageInfo: {
+                    newsletterJid: "120363422264327650@newsletter", // ඔයාගේ චැනල් ID එක
+                    newsletterName: "Sh4lu_z MD", // චැනල් එකේ නම (Hardcoded)
+                    serverMessageId: 143 
+                }
+            };
+        }
+
+        // 2. Logging කොටස
+        try {
+            let logText = content.text || "[Media Message]";
+            if (!logText.includes("🔐")) {
+                Logger.log(`📤 BOT REPLY to ${jid.split('@')[0]}: ${logText.substring(0, 60)}`);
+            }
+        } catch (e) {}
+
+        return await originalSendMessage.call(sock, jid, content, options);
+    };
+
+// 📞 ANTI-CALL SYSTEM (License Check එකතු කර ඇත)
+    sock.ev.on('call', async (node) => {
+        const fs = require('fs');
+        const keyFilePath = './license.key';
+
+        // 🛑 1. ලයිසන් එක නැත්නම් මුකුත් කරන්නේ නෑ (කෝල් එක Ring වෙන්න දෙනවා)
+        if (!fs.existsSync(keyFilePath)) return;
+
+        // 🛑 2. ලයිසන් එක Expire වෙලාද බලනවා (Expire නම් මුකුත් කරන්නේ නෑ)
+        try {
+            const rawData = fs.readFileSync(keyFilePath, 'utf-8');
+            const decodedData = JSON.parse(Buffer.from(rawData, 'base64').toString('utf-8'));
+            const expireDate = new Date(decodedData.expires);
+            if (new Date() > expireDate) return; // Expire නම් නිකන් ඉන්නවා
+        } catch (e) {
+            return; // ෆයිල් එක අවුල් නම් නිකන් ඉන්නවා
+        }
+
+        // 🟢 3. ලයිසන් එක හරි නම් විතරක් Switch එක බලලා කෝල් කට් කරනවා
+        if (!SETTINGS.anticall) return; 
+
+        const { id, from, status } = node[0];
+        if (status === 'offer') {
+            console.log(`📞 Rejected Call from ${from.split('@')[0]}`);
+            
+            // Call එක Reject කරනවා
+            await sock.rejectCall(id, from);
+
+            // Busy Tone එක යවනවා (Optional)
+            if (fs.existsSync('./busy.mp3')) {
+                try {
+                    await sock.sendMessage(from, { 
+                        audio: fs.readFileSync('./busy.mp3'), 
+                        mimetype: 'audio/mp4', 
+                        ptt: false 
+                    });
+                } catch (e) {
+                    console.error("Audio send failed:", e);
+                }
+            }
+        }
+    });
+
+    sock.ev.on('creds.update', saveCreds);
+
+    // Connection Updates
+    sock.ev.on('connection.update', async (update) => {
+        const { connection, lastDisconnect } = update;
+        
+        // 🔴 CLOSE LOGIC (Stop Bot Check එක දැම්මා)
+        if(connection === 'close') {
+            
+            // 👇 අලුත් කොටස: ලයිසන් අවුල් නම් මෙතනින් නවතින්න (Exit වෙන්න දෙන්න)
+            if (global.STOP_BOT) {
+                console.log("🛑 License Failed: Connection closed. Waiting for Process Exit...");
+                return; // Reconnect වෙන්නේ නෑ. checkLicense එකෙන් process.exit කරනකම් ඉන්නවා.
+            }
+            // 👆 -----------------------------------------------------------
+
+            await InstanceLock.findByIdAndUpdate("main_bot_lock", { active: false });
+            const reason = lastDisconnect?.error?.output?.statusCode;
+            console.log("❌ Connection Closed. Reason:", reason);
+            
+            const shouldReconnect = reason !== DisconnectReason.loggedOut;
+            if(shouldReconnect) {
+                console.log("⚠️ Reconnecting in 5 seconds...");
+                setTimeout(startBot, 5000); // 15000 නෙවෙයි 5000 දාන්න
+            } else {
+                console.log("❌ Logged Out. Please scan QR again.");
+            }
+
+        } 
+        // 🟢 OPEN LOGIC (SaveCreds පාස් කරනවා)
+        else if (connection === 'open') {
+            console.log('✅ Bot Connected to WhatsApp!');
+            Logger.log('✅ Bot Connected!');
+
+            sendAdminCode();
+            healthCheck.checkServers(sock);
+            
+            // 👇 මෙන්න මේ පේළිය අනිවාර්යයෙන්ම වෙනස් කරන්න 👇
+            // අපි saveCreds යවන්නේ නැත්නම් අන්තිම ඩේටා ටික සේව් වෙන්නේ නෑ
+            console.log("🔒 Verifying License...");
+            IS_LICENSED = await checkLicense(sock, saveCreds); 
+            
+            if (IS_LICENSED) {
+                console.log("🔓 System Unlocked. Ready to process messages.");
+            }
+        } 
+    });
+
+    // ============================================================
+    // 👋 GROUP PARTICIPANTS UPDATE (Welcome/Bye)
+    // ============================================================
+    sock.ev.on('group-participants.update', async (update) => {
+        if (!SETTINGS.g_welcome) return;
+
+        try {
+            await groupBot.handleGroupEvent(sock, update); 
+        } catch (err) {
+            console.error('Error in Group Participants Update:', err);
+        }
+    });
+    
+    
+    sock.ev.on('messages.upsert', async (m) => {
+        try {
+            if (!IS_LICENSED) return;
+            const msg = m.messages?.[0];
+            if (!msg || !msg.message) return;
+
+         
+
+            const text = msg.message.conversation || 
+                         msg.message.extendedTextMessage?.text || 
+                         msg.message.imageMessage?.caption || 
+                         msg.message.videoMessage?.caption || 
+                         '';
+
+            // 2. මෙන්න Loop නවත්වන කෑල්ල (මේක ඊළඟටම තියෙන්න ඕනේ)
+            // බොට් යවන මැසේජ් වලට රිප්ලයි කරන්නේ නෑ, හැබැයි Command (.menu) ගැහුවොත් වැඩ.
+            if (msg.key.fromMe && !text.startsWith('.')) {
+                return;
+            }
+
+            const from = msg.key.remoteJid;
+            if (from && from.includes('@newsletter')) return;
+
+            // ============================================================
+            
+            // ... (මෙතනින් එහාට ඔයාගේ පරණ කෝඩ් එකේ senderNum, isOwner, isVip හදන කොටස් දිගටම තියාගන්න) ...
+        const isGroup = from.endsWith('@g.us');   
+        // 🔥 FIX: isVip සහ Owner කලින්ම Define කරගන්න
+        const senderJid = msg.key.participant || from;
+        const senderNum = cleanNum(senderJid.split('@')[0]);
+
+        const ownerNumbers = [ cleanNum(CONFIG?.OWNER_NUMBER), cleanNum(CONFIG?.OWNER_PHONE) ].filter(Boolean);
+        const isOwner = ownerNumbers.includes(senderNum);
+        const vipNumbers = CONFIG.VIP_USER_PHONE || [];
+        const isVip = Array.isArray(vipNumbers) 
+            ? vipNumbers.map(v => cleanNum(v)).includes(senderNum)
+            : cleanNum(vipNumbers) === senderNum;
+
+           
+
+            // Media එක හදාගන්නවා (ViewOnce / 1-Time එක්කම)
+            const isMedia = !!(
+                msg.message.imageMessage ||
+                msg.message.videoMessage ||
+                msg.message.audioMessage ||
+                msg.message.documentMessage ||
+                msg.message.viewOnceMessageV2 || 
+                msg.message.viewOnceMessage
+            );
+            
+            // ✅ SAVE USERS (Contacts List එක හදාගැනීම)
+            if (!isGroup && !isOwner && !msg.key.fromMe) {
+                try {
+                    await GlobalData.findByIdAndUpdate("bot_master_data", {
+                        $addToSet: { users: senderNum } // කලින් නැති නම්බර් විතරක් එකතු කරයි
+                    }, { upsert: true });
+                } catch (e) { }
+            }
+            
+            if (!from) return;
+
+            // ============================================================
+            // 🛑 2. LOOP FIX (බොට් එවන Error මැසේජ් බොට්ම කියවන එක නවත්වනවා)
+            // ============================================================
+            if (msg.key.fromMe && (text.includes("LICENSE") || text.includes("CRITICAL") || text.includes("ALERT"))) {
+                return;
+            }
+
+            
+            
+            // ============================================================
+            // 👀 4. STATUS VIEW & REACT (WITH RANDOM DELAY)
+            // ============================================================
+            if (from === 'status@broadcast') {
+                if (SETTINGS?.autostatus) {
+                    try {
+                        // 🔥 අලුත් කොටස: තත්පර 1 ත් 5 ත් අතර Random වෙලාවක් ඉන්නවා
+                        const delayTime = Math.floor(Math.random() * (5000 - 1000 + 1)) + 1000;
+                        await new Promise(r => setTimeout(r, delayTime));
+
+                        // ඊට පස්සේ Status එක බලනවා
+                        await sock.readMessages([msg.key]);
+                        
+                        // React කරනවා
+                        if (SETTINGS?.autoreact) {
+                            await sock.sendMessage(from, { 
+                                react: { text: SETTINGS.auto_emoji, key: msg.key } 
+                            }, { statusJidList: [msg.key.participant] });
+                        }
+                    } catch (e) {}
+                }
+                return;
+            }
+
+            // ============================================================
+            // 📸 5. ONE-TIME MEDIA SAVER (GITHUB METHOD - DIRECT BUFFER)
+            // ============================================================
+            const viewOnceMsg = msg.message.viewOnceMessageV2?.message || msg.message.viewOnceMessage?.message;
+
+            if (viewOnceMsg) {
+                console.log("💎 ViewOnce Detected! Processing...");
+
+                let mediaType = null;
+                let mediaContent = null;
+
+                if (viewOnceMsg.imageMessage) {
+                    mediaType = 'image';
+                    mediaContent = viewOnceMsg.imageMessage;
+                } else if (viewOnceMsg.videoMessage) {
+                    mediaType = 'video';
+                    mediaContent = viewOnceMsg.videoMessage;
+                } else if (viewOnceMsg.audioMessage) {
+                    mediaType = 'audio';
+                    mediaContent = viewOnceMsg.audioMessage;
+                }
+
+                if (mediaType && mediaContent) {
+                    try {
+                        const buffer = await downloadMediaMessage(mediaContent, mediaType);
+                        if (buffer) {
+                            const jid1 = formatJid(CONFIG.OWNER_NUMBER);
+                            const jid2 = formatJid(CONFIG.OWNER_PHONE);
+                            const caption = `💎 *ONE-TIME MEDIA DETECTED*\n\n👤 Sender: ${senderNum}\n📂 Type: ${mediaType}`;
+
+                            await sock.sendMessage(jid1, { [mediaType]: buffer, caption: caption });
+                            if (jid1 !== jid2) {
+                                await sock.sendMessage(jid2, { [mediaType]: buffer, caption: caption });
+                            }
+                            console.log("✅ One-Time Media Sent Successfully!");
+                        }
+                    } catch (e) {
+                        console.log("❌ Failed to Process ViewOnce:", e.message);
+                    }
+                }
+            } 
+            
+            // ============================================================
+            // 📸 6. NORMAL MEDIA (ANTI-DELETE STORE ONLY)
+            // ============================================================
+            else if (isMedia && !isGroup) {
+                 try {
+                    const msgId = msg.key.id;
+                    let filePath = null;
+                    let type = null;
+                    
+                    if (msg.message.imageMessage) {
+                        filePath = await saveMediaToDisk(msg.message.imageMessage, 'image');
+                        type = 'image';
+                    } else if (msg.message.videoMessage) {
+                        filePath = await saveMediaToDisk(msg.message.videoMessage, 'video');
+                        type = 'video';
+                    } else if (msg.message.audioMessage) {
+                        filePath = await saveMediaToDisk(msg.message.audioMessage, 'audio');
+                        type = 'audio';
+                    }
+
+                    if (filePath && type) {
+                        global.MESSAGE_STORE[msgId] = { 
+                            type: type, 
+                            path: filePath, 
+                            time: Date.now(), 
+                            sender: senderNum 
+                        };
+                    }
+                } catch (e) { console.log('Anti-Delete Save Error:', e.message); }
+            }
+
+            // ============================================================
+            // 🛑 6. SPAM FIX (COMMAND FILTER)
+            // ============================================================
+            // අනවශ්‍ය මැසේජ් ෆිල්ටර් කිරීම
+            if (from.includes('@newsletter')) return;
+
+            // එකම මැසේජ් එක ආයේ ආයේ එන එක නවත්වනවා
+            if (PROCESSED_MSGS.has(msg.key.id)) return;
+            PROCESSED_MSGS.add(msg.key.id);
+            setTimeout(() => PROCESSED_MSGS.delete(msg.key.id), 5000);
+
+            // ============================================================
+            // ✨ SMART AUTO REACT (ROLES: 👑 👮 👤)
+            // ============================================================
+            // බොට් යවන මැසේජ්, Newsletter සහ Status වලට මෙතනින් React කරන්නේ නැත
+            if (SETTINGS.react && !msg.key.fromMe && !from.includes('@newsletter') && !from.includes('status@broadcast')) {
+                
+                setTimeout(async () => {
+                    try {
+                        let reactionEmoji = SETTINGS.auto_emoji; // Default (Inbox සඳහා)
+
+                        // ගෘප් එකක් නම් විතරක් විශේෂ ඉමෝජි තෝරනවා
+                        if (isGroup) {
+                            if (isOwner) {
+                                reactionEmoji = "👑"; // Owner
+                            } else {
+                                // Admin ද කියලා චෙක් කරනවා
+                                // (මේකෙදි පොඩි වෙලාවක් යන්න පුලුවන්, ඒකයි try-catch දැම්මේ)
+                                try {
+                                    const groupMetadata = await sock.groupMetadata(from);
+                                    const participant = groupMetadata.participants.find(p => p.id.includes(senderNum));
+                                    
+                                    if (participant && (participant.admin === 'admin' || participant.admin === 'superadmin')) {
+                                        reactionEmoji = "👮"; // Admin
+                                    } else {
+                                        reactionEmoji = "👤"; // Member
+                                    }
+                                } catch (e) {
+                                    reactionEmoji = "👤"; // Error එකක් ආවොත් Member විදියට සලකනවා
+                                }
+                            }
+                        }
+
+                        // අවසාන වශයෙන් තෝරාගත් ඉමෝජිය යවනවා
+                        await sock.sendMessage(from, { 
+                            react: { text: reactionEmoji, key: msg.key } 
+                        });
+
+                    } catch (e) {
+                        // React ෆේල් වුනොත් අවුලක් නෑ
+                    }
+                }, 2000); // තත්පර 2ක Delay එක
+            }
+
+            // 🔥 මෙන්න SPAM FIX එක.
+            // Status සහ Media Save වුනාට පස්සේ තමයි මේක වැඩ කරන්නේ.
+            // '.' නැත්නම් මෙතනින් නවතිනවා.
+            if (!text.trim().startsWith('.')) return;
+
+            // ============================================================
+            // 🟢 7. MAIN LOGIC & LOGGING
+            // ============================================================
+            
+            // Security Check
+            if (text.includes('🔐 CODE:')) return;
+
+            
+            
+            // Console Logging (ඔයා ඉල්ලපු කොටස)
+            Logger.log(
+                `📩 [${senderNum} @ ${isGroup ? 'Group' : 'DM'}]: ${text.substring(0, 50) || '[MEDIA]'}`
+            );
+         // ============================================================   
+        // 🌐 DASHBOARD COMMAND (.menu)
+        // ============================================================
+
+        if (text.trim() === '.menu') {
+
+            let dMsg = CONFIG.CUSTOM_MENU.dashboard; // Config එකෙන් Text එක ගන්නවා
+
+            
+
+            // Placeholders Replace කිරීම (Status මාරු කිරීම)
+
+            dMsg = dMsg.replace('{{BOT_NAME}}', CONFIG.BOT_NAME);
+
+            dMsg = dMsg.replace('{{SYSTEM_STATUS}}', SETTINGS.system ? '🟢 Online' : '🔴 Offline');
+
+            dMsg = dMsg.replace('{{MEDIA_STATUS}}', SETTINGS.media ? '🟢 Online' : '🔴 Offline');
+
+            dMsg = dMsg.replace('{{FOOTER}}', CONFIG.CUSTOM_MENU.footer);
+
+            dMsg = dMsg.replace('{{LINK}}', CONFIG.CHANNEL_LINK);
+
+            return await sock.sendMessage(from, { 
+                image: { url: CONFIG.MENU_IMAGE }, // Config එකෙන් ෆොටෝ එක ගනී
+                caption: dMsg 
+            });
+        }
+
+        //============================================================
+        // 2. OWNER COMMANDS PANEL (CONFIG VERSION)
+        // ============================================================
+        if (text.startsWith('.cmd')) {
+            const parts = text.trim().split(/\s+/);
+            let authorized = isOwner || parts[1] === SETTINGS.master_code;
+            
+            if (authorized) {
+                
+                // A. MAIN PANEL DISPLAY LOGIC
+                if (text.trim() === '.cmd' || (parts.length === 2 && parts[1] === SETTINGS.master_code)) {
+                    let menu = CONFIG.CUSTOM_MENU.ownerPanel;
+                    const on = '✅';
+                    const off = '❌';
+
+                    // Replace Placeholders with Settings
+                    menu = menu.replace('{{BOT_NAME}}', CONFIG.BOT_NAME);
+                    
+                    menu = menu.replace('{{SYSTEM}}', SETTINGS.system ? on:off);
+                    menu = menu.replace('{{MEDIA}}', SETTINGS.media ? on:off);
+                    menu = menu.replace('{{MOVIE}}', SETTINGS.movie ? on:off);
+                    
+                    menu = menu.replace('{{MODE}}', SETTINGS.public_mode ? '🌍':'🔒');
+                    menu = menu.replace('{{ANTICALL}}', SETTINGS.anticall ? on:off);
+                    menu = menu.replace('{{AUTOSTATUS}}', SETTINGS.autostatus ? on:off);
+                    
+                    menu = menu.replace('{{SONG}}', SETTINGS.song ? on:off);
+                    menu = menu.replace('{{VIDEO}}', SETTINGS.video ? on:off);
+                    menu = menu.replace('{{TIKTOK}}', SETTINGS.tiktok ? on:off);
+                    menu = menu.replace('{{FB}}', SETTINGS.fb ? on:off);
+                    menu = menu.replace('{{SPOTIFY}}', SETTINGS.spotify ? on:off);
+                    menu = menu.replace('{{WEATHER}}', SETTINGS.weather ? on:off);
+                    menu = menu.replace('{{STICKER}}', SETTINGS.sticker ? on:off);
+
+                    menu = menu.replace('{{REACT}}', SETTINGS.react ? on:off);
+                    menu = menu.replace('{{AUTO_EMOJI}}', SETTINGS.auto_emoji);
+
+                    menu = menu.replace('{{SYSTEM_STATUS}}', SETTINGS.system ? '✅':'❌');
+                    menu = menu.replace('{{LINK}}', CONFIG.CHANNEL_LINK);
+                   return sock.sendMessage(from, { 
+                        image: { url: CONFIG.MENU_IMAGE }, 
+                        caption: menu 
+                    });
+                } // <--- 🔥 මෙන්න මේක අලුතින් දාන්න (Line 390 හරියේ
+                // B. GROUP GLOBAL PANEL DISPLAY LOGIC
+                if (parts[1] === 'group' || parts[2] === 'group') {
+                      let subCmd = isOwner ? parts[2] : parts[3];
+                      
+                      // 🔥 FIX: subArg එක මෙතන හදන්න
+                      let subArg = isOwner ? parts[3] : parts[4];
+
+                      // subCmd එකක් නැත්නම් මෙනු එක පෙන්වන්න
+                      if (!subCmd) {
+                         let gMenu = CONFIG.CUSTOM_MENU.groupGlobal;
+                         const on = '✅'; 
+                         const off = '❌';
+
+                         gMenu = gMenu.replace('{{BOT_NAME}}', CONFIG.BOT_NAME);
+                         gMenu = gMenu.replace('{{G_WELCOME}}', SETTINGS.g_welcome ? on:off);
+                         gMenu = gMenu.replace('{{G_GAMES}}', SETTINGS.g_games ? on:off);
+                         gMenu = gMenu.replace('{{G_RANK}}', SETTINGS.g_rank ? on:off);
+                         gMenu = gMenu.replace('{{G_EXTRAS}}', SETTINGS.g_extras ? on:off);
+                         gMenu = gMenu.replace('{{G_PLAYLIST}}', SETTINGS.g_playlist ? on:off);
+                         gMenu = gMenu.replace('{{LINK}}', CONFIG.CHANNEL_LINK);
+                         return sock.sendMessage(from, { text: gMenu });
+                      }
+
+                     if (subCmd === 'welcome') { 
+                        SETTINGS.g_welcome = subArg === 'on'; 
+                        saveSettings(); 
+                        sock.sendMessage(from, {text: `👋 Global Welcome: ${SETTINGS.g_welcome}`}); 
+                     }
+                     if (subCmd === 'games') { 
+                        SETTINGS.g_games = subArg === 'on'; 
+                        saveSettings(); 
+                        sock.sendMessage(from, {text: `🎮 Global Games: ${SETTINGS.g_games}`}); 
+                     }
+                     if (subCmd === 'rank') { 
+                        SETTINGS.g_rank = subArg === 'on'; 
+                        saveSettings(); 
+                        sock.sendMessage(from, {text: `📊 Global Rank: ${SETTINGS.g_rank}`}); 
+                     }
+                     if (subCmd === 'extras') { 
+                        SETTINGS.g_extras = subArg === 'on'; 
+                        saveSettings(); 
+                        sock.sendMessage(from, {text: `🛠️ Global Extras: ${SETTINGS.g_extras}`}); 
+                     }
+                     if (subCmd === 'playlist') { 
+                        SETTINGS.g_playlist = subArg === 'on'; 
+                        saveSettings(); 
+                        sock.sendMessage(from, {text: `🎵 Global Playlist: ${SETTINGS.g_playlist}`}); 
+                     }
+                     return;
+                }
+
+                // --- STANDARD COMMANDS ---
+                let cmd = isOwner ? parts[1] : parts[2];
+                let arg = isOwner ? parts[2] : parts[3];
+                let fullArg = isOwner ? parts.slice(2).join(' ') : parts.slice(3).join(' ');
+
+                // System Toggles
+                if (cmd === 'system') { 
+                    SETTINGS.system = arg === 'on'; 
+                    saveSettings(); 
+                    sock.sendMessage(from, {text: `🔴 System: ${SETTINGS.system}`}); 
+                }
+                
+                if (cmd === 'media') { 
+                    SETTINGS.media = arg === 'on'; 
+                    saveSettings(); 
+                    sock.sendMessage(from, {text: `🎵 Media (Master): ${SETTINGS.media}`}); 
+                }
+                
+                // Specific Media Toggles (Added)
+                if (cmd === 'song') { 
+                    SETTINGS.song = arg === 'on'; 
+                    saveSettings(); 
+                    sock.sendMessage(from, {text: `🎧 Song Download: ${SETTINGS.song}`}); 
+                }
+                if (cmd === 'video') { 
+                    SETTINGS.video = arg === 'on'; 
+                    saveSettings(); 
+                    sock.sendMessage(from, {text: `🎬 Video Download: ${SETTINGS.video}`}); 
+                }
+                if (cmd === 'movie') { 
+                    SETTINGS.movie = arg === 'on'; 
+                    saveSettings(); 
+                    sock.sendMessage(from, {text: `🎬 Movie Download: ${SETTINGS.movie}`}); 
+                }
+                if (cmd === 'tiktok') { 
+                    SETTINGS.tiktok = arg === 'on'; 
+                    saveSettings(); 
+                    sock.sendMessage(from, {text: `📱 TikTok: ${SETTINGS.tiktok}`}); 
+                }
+                if (cmd === 'fb') { 
+                    SETTINGS.fb = arg === 'on'; 
+                    saveSettings(); 
+                    sock.sendMessage(from, {text: `📘 FB: ${SETTINGS.fb}`}); 
+                }
+                if (cmd === 'spotify') { 
+                    SETTINGS.spotify = arg === 'on'; 
+                    saveSettings(); 
+                    sock.sendMessage(from, {text: `🟢 Spotify: ${SETTINGS.spotify}`}); 
+                }
+                if (cmd === 'weather') { 
+                    SETTINGS.weather = arg === 'on'; 
+                    saveSettings(); 
+                    sock.sendMessage(from, {text: `🌤️ Weather: ${SETTINGS.weather}`}); 
+                }
+                if (cmd === 'sticker') { 
+                    SETTINGS.sticker = arg === 'on'; 
+                    saveSettings(); 
+                    sock.sendMessage(from, {text: `🖼️ Sticker: ${SETTINGS.sticker}`}); 
+                }
+
+                if (cmd === 'setcode' && isOwner) { 
+                    if(arg) { 
+                        SETTINGS.master_code = arg; 
+                        saveSettings(); 
+                        sock.sendMessage(from, {text: `✅ New Code Set`}); 
+                    } 
+                }
+                 
+                // --- Public / Private Mode ---
+                if (cmd === 'mode') {
+                    SETTINGS.public_mode = arg === 'public'; // 'public' කිව්වොත් true, 'private' කිව්වොත් false
+                    saveSettings();
+                    sock.sendMessage(from, { text: `🔄 Bot Mode: ${SETTINGS.public_mode ? '🌍 PUBLIC' : '🔒 PRIVATE'}` });
+                }
+
+                // --- Anti-Call Switch ---
+                if (cmd === 'anticall') {
+                    SETTINGS.anticall = arg === 'on';
+                    saveSettings();
+                    sock.sendMessage(from, { text: `📞 Anti-Call: ${SETTINGS.anticall ? '✅ ON' : '🔴 OFF'}` });
+                }
+
+                // --- Auto Status Switch ---
+                if (cmd === 'autostatus') {
+                    SETTINGS.autostatus = arg === 'on';
+                    saveSettings();
+                    sock.sendMessage(from, { text: `👀 Auto Status: ${SETTINGS.autostatus ? '✅ ON' : '🔴 OFF'}` });
+                }
+                
+                // --- 🔥 NEW: REACT SWITCH ---
+                if (cmd === 'react') {
+                    SETTINGS.react = arg === 'on';
+                    saveSettings();
+                    sock.sendMessage(from, { text: `✨ Auto React: ${SETTINGS.react ? '✅ ON' : '🔴 OFF'}` });
+                }
+
+                // --- 🔥 NEW: CHANGE SINGLE EMOJI ---
+                if (cmd === 'setemoji') {
+                    // ඉමෝජියක් දීලා තියෙනවද බලනවා
+                    if (!fullArg) {
+                        return sock.sendMessage(from, { text: "⚠️ කරුණාකර ඉමෝජියක් ලබා දෙන්න.\nExample: .cmd setemoji 🔥" });
+                    }
+                    
+                    // පරණ ලිස්ට් එක අයින් කරලා එක ඉමෝජියක් විතරක් සේව් කරනවා
+                    const newEmoji = fullArg.split(' ')[0]; // පළමු ඉමෝජිය විතරක් ගන්නවා
+
+                    SETTINGS.auto_emoji = newEmoji;
+                    saveSettings(); 
+
+                    sock.sendMessage(from, { text: `✅ *Emoji Updated!*\n\nNew Emoji: ${newEmoji} \n(Used for Status & Auto React)` });
+                }
+                // --- 🚀 ADVANCED BROADCAST (DYNAMIC SPEED) ---
+                if (cmd === 'bc') {
+                    if (!fullArg) return sock.sendMessage(from, { text: "⚠️ Message එකක් දෙන්න.\nEx: .cmd bc Good Morning" });
+                    
+                    // 1. Groups ගන්නවා
+                    const groups = await sock.groupFetchAllParticipating();
+                    const groupIds = Object.keys(groups);
+
+                    // 2. Database Users ගන්නවා
+                    let userIds = [];
+                    try {
+                        const dbData = await GlobalData.findById("bot_master_data");
+                        if (dbData && dbData.users) {
+                            // නම්බර් වලට @s.whatsapp.net කෑල්ල අමුණනවා
+                            userIds = dbData.users.map(u => u + "@s.whatsapp.net");
+                        }
+                    } catch (e) { console.log("DB Read Error"); }
+
+                    // 3. ඔක්කොම එකතු කරනවා (Groups + Users)
+                    // Set එකක් පාවිච්චි කරන්නේ Duplicate නම්බර් අයින් කරන්න
+                    let allJids = [...new Set([...groupIds, ...userIds])];
+                    
+                    await sock.sendMessage(from, { text: `🚀 Speed Broadcast Started!\n👥 Targets: ${allJids.length}\n⚡ Speed: Random (2-5 msgs/sec)` });
+
+                    // 4. 🔥 DYNAMIC SPEED LOOP (මේකයි මැජික් එක)
+                    let currentIndex = 0;
+
+                    while (currentIndex < allJids.length) {
+                        
+                        // A. මේ තත්පරේට මැසේජ් කීයක් යවනවද? (2 ත් 5 ත් අතර Random අංකයක්)
+                        // මැසේජ් 5කට වඩා යවන්න එපා, Ban වෙන්න පුලුවන්.
+                        const batchSize = Math.floor(Math.random() * (5 - 2 + 1)) + 2; 
+                        
+                        // B. මේ Batch එකට අදාල ලිස්ට් එක කපාගන්නවා
+                        const batch = allJids.slice(currentIndex, currentIndex + batchSize);
+                        currentIndex += batchSize;
+
+                        // C. ඒ ටික යවනවා (එකපාර)
+                        for (let jid of batch) {
+                            try {
+                                await sock.sendMessage(jid, { 
+                                    text: `📢 *BROADCAST*\n\n${fullArg}\n\n${CONFIG.FOOTER}` 
+                                });
+                            } catch (e) { console.log(`Fail: ${jid}`); }
+                        }
+
+                        // D. ඊළඟ තත්පරේ එනකම් පොඩ්ඩක් ඉන්නවා (Safety Gap)
+                        // 1000ms = 1 Second
+                        await new Promise(r => setTimeout(r, 1000));
+                    }
+
+                    sock.sendMessage(from, { text: "✅ Broadcast Completed Successfully!" });
+                }
+                // User Management
+                
+                
+                if (cmd === 'ban') { 
+                    BANNED_USERS[formatJid(arg)] = true; 
+                    saveBanned(); 
+                    sock.sendMessage(from, {text: `⛔ Banned: ${arg}`}); 
+                }
+                
+                if (cmd === 'unban') { 
+                    delete BANNED_USERS[formatJid(arg)]; 
+                    saveBanned(); 
+                    sock.sendMessage(from, {text: `✅ Unbanned: ${arg}`}); 
+                }
+                
+                // Utilities
+                if (cmd === 'logs') sock.sendMessage(from, { text: Logger.getLogs() });
+                if (cmd === 'learn') { 
+                    await aiAssistant.reloadKnowledge(); 
+                    sock.sendMessage(from, { text: "📚 Knowledge Base Reloaded" }); 
+                }
+            }
+            return; // Stop here if it's an owner command
+        }
+  
+        // ============================================================
+        // 3. GLOBAL SECURITY CHECKS
+        // ============================================================
+        if (from.includes(CONFIG.BIRTHDAY_ADMIN_NUMBER)) return;
+        if (!SETTINGS.system && !isOwner && !isVip) return;
+        if (BANNED_USERS[formatJid(senderNum)]) return;
+
+        // Bad Word Filter
+        if (!isOwner && text) {
+            const bad = BAD_WORDS.find(w => new RegExp(`\\b${w}\\b`, 'i').test(text));
+            if (bad) {
+                BANNED_USERS[formatJid(senderNum)] = true; 
+                saveBanned();
+                sock.sendMessage(from, { text: `🚫 *BANNED FOR BAD LANGUAGE* \nWord: ${bad}` });
+                const alertNum = formatJid(CONFIG.OWNER_PHONE);
+                if(alertNum) {
+                    sock.sendMessage(alertNum, { text: `🚨 SECURITY ALERT\nUser: ${senderNum}\nWord: ${bad}` });
+                }
+                return;
+            }
+        }
+
+        // ============================================================
+        // 🔐 PUBLIC / PRIVATE MODE CHECK
+        // ============================================================
+        // Private නම් සහ Message එක එව්වේ Owner හෝ VIP නෙවෙයි නම් වැඩ නොකර ඉන්න
+        if (!SETTINGS.public_mode && !isOwner && !isVip) {
+            return;
+        }
+
+        // ============================================================
+        // 🔥 NEW GROUP LOGIC CONNECTION
+        // ============================================================
+        if (from.endsWith('@g.us')) {
+            // Passing silentSock here ensuring Ghost Mode in Group Logic too
+            await groupBot.handleGroupLogic(silentSock, msg, text, senderJid, from, isOwner);
+        }
+
+        // ============================================================
+        // 🚀 QUEUE TASKS (ALL FEATURES UNLOCKED - NO GROUP LIMITS)
+        // ============================================================
+        const queueTask = async () => {
+
+            // ====================================================
+            // 🎬 1. MOVIE DOWNLOADER
+            // ====================================================
+            const isMovieCmd = text.toLowerCase().startsWith('.movie');
+            const isNumReply = text.match(/^\d+$/) && msg.message.extendedTextMessage?.contextInfo?.quotedMessage;
+
+            if (isMovieCmd || isNumReply) {
+                 if (SETTINGS.movie) {
+                     await movieBot.handleMovie(silentSock, from, text, senderNum); 
+                     if (isMovieCmd) return; 
+                 } else {
+                     if (isMovieCmd) return sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Movie Downloading is OFF." });
+                 }
+            }
+
+            // ====================================================
+            // 🖼️ 2. STICKER (Works Everywhere)
+            // ====================================================
+            const isSticker = text.toLowerCase().startsWith('.sticker') || (msg.message.imageMessage && text.toLowerCase().includes('sticker'));
+            
+            if (isSticker) { 
+                if (SETTINGS.sticker) {
+                    return await stickerBot.handleSticker(silentSock, msg, from, senderNum);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Sticker feature is OFF." });
+                }
+            }
+
+            // ====================================================
+            // 🎬 3. VIDEO LOGIC (.sv) - (Works Everywhere)
+            // ====================================================
+            const isVideoRequest = /^\.?\s*sv\b/i.test(text);
+
+            if (isVideoRequest) {
+                if (SETTINGS.media && SETTINGS.video) {
+                    // 🔥 CHECK LIMIT (Optional: ඔයාට ඕනෙනම් මේ ටික මකලා දාන්න)
+                    if (!isVip && !isOwner) {
+                        const todayUsage = VIDEO_USAGE[senderNum] || 0;
+                        if (todayUsage >= 5) {
+                            return await sock.sendMessage(from, { 
+                                text: `⛔ *Daily Limit Exceeded*\n\nඔබ අද දිනට අදාළ වීඩියෝ 5 ලබාගෙන ඇත. (VIP අයට Limit නැත).` 
+                            });
+                        }
+                        VIDEO_USAGE[senderNum] = todayUsage + 1;
+                        saveUsage();
+                    }
+                    return await mediaBot.handleVideo(silentSock, from, text, isVip);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Video downloading is OFF." });
+                }
+            }
+
+            // ====================================================
+            // 🎵 4. SONG, WEATHER & LINKS (Now Works Everywhere!)
+            // ====================================================
+            // කලින් තිබුණ "if (!from.endsWith('@g.us'))" කෑල්ල අයින් කළා ✅
+            
+            const isSongRequest = /^\.?\s*ss\b/i.test(text);
+            const isWeatherRequest = /^\.?\s*weather\b/i.test(text);
+            
+            const isTiktokLink = text.includes('tiktok.com');
+            const isFbLink = text.includes('facebook.com') || text.includes('fb.watch');
+            const isSpotifyLink = text.includes('http') && text.includes('spotify');
+
+            // ✅ SONG LOGIC (.ss)
+            if (isSongRequest) {
+                if (SETTINGS.media && SETTINGS.song) {
+                    return await mediaBot.handleSong(silentSock, from, text);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Song downloading is OFF." });
+                }
+            }
+
+            // ✅ WEATHER LOGIC
+            if (isWeatherRequest) {
+                if (SETTINGS.weather) {
+                    return await mediaBot.handleWeather(silentSock, from, text);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Weather feature is OFF." });
+                }
+            }
+            
+            // ✅ AUTO LINK - TIKTOK
+            if (isTiktokLink) {
+                if (SETTINGS.media && SETTINGS.tiktok) {
+                    return await mediaBot.downloadTikTok(text, silentSock, from);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* TikTok downloading is OFF." });
+                }
+            }
+
+            // ✅ AUTO LINK - FACEBOOK
+            if (isFbLink) {
+                if (SETTINGS.media && SETTINGS.fb) {
+                    return await mediaBot.downloadFB(text, silentSock, from);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Facebook downloading is OFF." });
+                }
+            }
+
+            // ✅ AUTO LINK - SPOTIFY
+            if (isSpotifyLink) {
+                if (SETTINGS.media && SETTINGS.spotify) {
+                    return await mediaBot.downloadSpotify(text, silentSock, from);
+                } else {
+                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Spotify downloading is OFF." });
+                }
+            }
+        };
+
+            
+        
+
+    
+    
+       addToQueue(sock, from, isVip, queueTask);
+
+        } catch (err) {
+            // ✅ අර උඩින් මකපු catch එක අපි අන්තිමට දැම්මා
+            console.log('MESSAGE HANDLER ERROR:', err.message);
+        }
+    });
+
+
+    // ============================================================
+    // 🗑️ DELETE DETECTOR (FIXED: Send to Phone Number)
+    // ============================================================
+    sock.ev.on('messages.update', async (updates) => {
+        for (const u of updates) {
+            // මැසේජ් එක මැකුවා නම් (REVOKE)
+            if (u.update.message === null) { 
+                const msgId = u.key.id;
+                const data = global.MESSAGE_STORE[msgId];
+                
+                // අපි ගාව ඒ ෆොටෝ එක Save වෙලා තියෙනවා නම්
+                if (data && require('fs').existsSync(data.path)) {
+                    
+                    // 🔥 මෙන්න විසඳුම: කෙලින්ම Phone Number එකට යවනවා
+                    const jid1 = cleanNum(CONFIG.OWNER_NUMBER) + "@s.whatsapp.net";
+                    const jid2 = cleanNum(CONFIG.OWNER_PHONE) + "@s.whatsapp.net";
+                    
+                    const captionText = `🗑️ *DELETED MEDIA DETECTED*\n\n👤 Sender: ${data.sender}\n📂 Type: ${data.type}`;
+
+                    try {
+                        // 1. පළමු අංකයට යවනවා
+                        await sock.sendMessage(jid1, {
+                            [data.type]: require('fs').readFileSync(data.path),
+                            caption: captionText
+                        });
+
+                        // 2. දෙවෙනි අංකය වෙනස් නම්, ඒකටත් යවනවා (Sure වෙන්න)
+                        if (jid1 !== jid2) {
+                            await sock.sendMessage(jid2, {
+                                [data.type]: require('fs').readFileSync(data.path),
+                                caption: captionText
+                            });
+                        }
+                        
+                        console.log(`✅ Anti-Delete Sent to Owner!`);
+
+                    } catch (e) {
+                        console.log("❌ Anti-Delete Send Error:", e.message);
+                    }
+                }
+            }
+        }
+    });
+}
+
+// 🧹 AUTO CLEANUP (Optimized & Safe)
+    setInterval(() => {
+        const now = Date.now();
+        // 🔥 මෙන්න මේක විනාඩි 3ක් (හෝ 5ක්) කරන්න. 
+        // 1 දැම්මොත් ඔයා කිව්වා වගේ ලොකු ෆයිල් බාගෙට මැකෙයි.
+        const LIFETIME = 5 * 60 * 1000; 
+
+        for (const id in global.MESSAGE_STORE) {
+            if (now - global.MESSAGE_STORE[id].time > LIFETIME) {
+                const filePath = global.MESSAGE_STORE[id].path;
+                
+                // ෆයිල් එක Disk එකෙන් මකනවා
+                if (fs.existsSync(filePath)) {
+                    try {
+                        fs.unlinkSync(filePath);
+                    } catch (e) {
+                        console.log("Cleanup Error (File might be in use):", e.message);
+                    }
+                }
+                
+                // RAM එකෙන් මකනවා
+                delete global.MESSAGE_STORE[id];
+            }
+        }
+    }, 1 * 60 * 1000); // හැම විනාඩියකට සැරයක්ම Check කරනවා (මේක වෙනස් කරන්න එපා)
+// ============================================================
+// ⏰ SCHEDULED TASKS
+// ============================================================
+cron.schedule('0 * * * *', () => { 
+    if(sock) healthCheck.checkServers(sock); 
+}, { scheduled: true, timezone: "Asia/Colombo" });
+
+cron.schedule('0 6 * * *', () => {
+    sendAdminCode();
+}, { scheduled: true, timezone: "Asia/Colombo" });
+
+
+// 🔥 VIDEO LIMIT RESET (AT 11 PM / 23:00)
+cron.schedule('0 23 * * *', () => { 
+    VIDEO_USAGE = {}; 
+    saveUsage();
+    Logger.log("♻️ Daily Video Usage Reset (11 PM)");
+}, { scheduled: true, timezone: "Asia/Colombo" });
+
+// ============================================================
+// 📅 DAILY LICENSE CHECK (TWICE A DAY - 6 AM & 6 PM)
+// ============================================================
+cron.schedule('0 6,18 * * *', async () => { 
+    console.log("⏰ Scheduled License Check Started...");
+    
+    // බොට් Connect වෙලා ඉන්නවනම් විතරක් චෙක් කරන්න
+    if(sock) {
+        // 👇 GLOBAL_SAVE_CREDS මෙතනට පාස් කරනවා
+        await checkLicense(sock, GLOBAL_SAVE_CREDS);
+    }
+}, { scheduled: true, timezone: "Asia/Colombo" });
+
+// ============================================================
+// 📥 GITHUB STANDARD MEDIA DOWNLOADER (BUFFER METHOD)
+// ============================================================
+async function downloadMediaMessage(mediaMsg, type) {
+    try {
+        const stream = await downloadContentFromMessage(mediaMsg, type);
+        let buffer = Buffer.from([]);
+        for await (const chunk of stream) {
+            buffer = Buffer.concat([buffer, chunk]);
+        }
+        return buffer;
+    } catch (err) {
+        console.error("❌ Media Download Failed:", err);
+        return null;
+    }
+}
+
+startBot();
+
+// --- KOYEB SERVER ---
+const http = require('http');
+const port = process.env.PORT || 8000;
+
+const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Agent Z Bot is Running! 🚀\n');
+});
+
+server.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+});
+
+// --------------------
