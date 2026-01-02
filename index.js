@@ -308,85 +308,12 @@ async function handleOneTimeMedia(sock, msg) {
 }
 
 // ============================================================
-// ☁️ CLOUD LICENSE SYSTEM (UPDATED 15s WAIT + SAVE)
+// 🔓 LICENSE BYPASS (NO CHECK - ALWAYS WORKING)
 // ============================================================
-// 👇 මෙතනට ඔයාගේ License Server එකේ URL එක දාන්න
-const SERVER_URL = "https://shaluka123-bot.hf.space";
-// Heartbeat එක එහෙමම තියන්න (StartHeartbeat function...)
-
-// 2. Main License Checker (Secure Shutdown Version)
-async function checkLicense(sock, saveCreds) { // 👈 saveCreds මෙතනට pass කරන්න ඕනේ
-    console.log("🌍 Connecting to License Server...");
-    
-    const myKey = CONFIG.LICENSE_KEY; 
-    const jid1 = cleanNum(CONFIG.OWNER_NUMBER) + "@s.whatsapp.net";
-    const jid2 = cleanNum(CONFIG.OWNER_PHONE) + "@s.whatsapp.net";
-
-    const sendAlertAndStop = async (title, reason, fix) => {
-        const msgText = `⚠️ *SYSTEM SHUTDOWN ALERT*\n\n❌ **${title}**\n\n🛑 Reason: ${reason}\n👉 Fix: ${fix}\n\n🔌 *Disconnecting in 15 seconds...*`;
-        
-        try {
-            // 1. Admin ට මැසේජ් යවනවා
-            console.log("📤 Sending Alert to Admins...");
-            await sock.sendMessage(jid1, { text: msgText });
-            if (jid1 !== jid2) await sock.sendMessage(jid2, { text: msgText });
-            
-            // ⏳ 2. මැසේජ් යන්න තත්පර 15ක් ඉන්නවා (ඔයා ඉල්ලපු විදිහට)
-            console.log("⏳ Waiting 15 seconds for messages to deliver...");
-            await new Promise(r => setTimeout(r, 15000));
-
-            // 🔌 3. WhatsApp Disconnect කරනවා
-            console.log("🔌 Disconnecting WhatsApp Connection...");
-            global.STOP_BOT = true; // Reconnect වෙන එක නවත්වන්න
-            sock.end(undefined);
-
-            // 💾 4. ඉතුරු තත්පර 4 දී Data Save කරනවා
-            console.log("💾 Saving Final Session Data (Wait 4s)...");
-            if(saveCreds) await saveCreds(); // 🔥 අන්තිම Creds ටික Save කරනවා
-            
-            await new Promise(r => setTimeout(r, 4000)); // Database Write වෙන්න කල් දෙනවා
-
-            // 🛑 5. Server එක නවත්වනවා
-            console.log("🚫 SHUTDOWN COMPLETE. SERVER OFF!");
-            process.exit(1); 
-
-        } catch (e) {
-            console.log("⚠️ Error in Shutdown Sequence:", e.message);
-            process.exit(1); // මොනවා හරි අවුලක් ගියොත් කෙලින්ම නවත්වනවා
-        }
-    };
-    
-    // Key එක Config එකේ නැත්නම්
-    if(!myKey || myKey.trim() === "" || myKey.includes("VIP-KEY")) {
-        console.log("❌ CRITICAL ERROR: LICENSE KEY MISSING!");
-        await sendAlertAndStop("LICENSE KEY MISSING", "No Key Found in config.js", "Add License Key."); 
-        return false;
-    }
-
-    try {
-        const response = await axios.post(`${SERVER_URL}/verify`, { key: myKey });
-        const data = response.data;
-
-        if (data.valid) {
-            console.log("\n✅ LICENSE VERIFIED! Access Granted.");
-            console.log("📅 Expires on:", data.expires);
-            //startHeartbeat(myKey);
-            return true; 
-        } else {
-            console.log(`❌ LICENSE FAILED: ${data.message}`);
-            
-            let reason = "License Invalid";
-            if(data.message === "KEY_EXPIRED") reason = "License Expired";
-            if(data.message === "ALREADY_IN_USE") reason = "Already in use";
-            
-            await sendAlertAndStop("LICENSE FAILED", reason, "Check config/Renew.");
-            return false;
-        }
-
-    } catch (e) {
-        console.log("\n⚠️ SERVER OFFLINE - FAIL OPEN MODE");
-        return true; 
-    }
+async function checkLicense(sock, saveCreds) {
+    // අපි ලයිසන් බලන්නේ නෑ, කෙලින්ම පාස් කරනවා
+    console.log("✅ LICENSE CHECK BYPASSED! Bot is running in Free Mode.");
+    return true; 
 }
 
 // ============================================================
