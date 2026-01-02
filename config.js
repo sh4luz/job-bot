@@ -1,44 +1,42 @@
-module.exports = {             
+const fs = require('fs');
+if (fs.existsSync('config.env')) require('dotenv').config({ path: './config.env' });
 
- // ============================================================
-// 🟢 USER SETTINGS (ඔබට වෙනස් කළ හැකි කොටස)
-// 🟢 EDITABLE SECTION: You can change these settings.
-// ============================================================
- 
-// 👑 GHOST OWNER
-    OWNER_NUMBER: "207588872446040", 
-    OWNER_PHONE: "94740798233",      
-    PAIRING_NUMBER: "94761358233", 
- 
+module.exports = {
+    // ============================================================
+    // 🟢 USER SETTINGS (Cloud Compatible Version)
+    // ============================================================
+
+    // 👑 GHOST OWNER
+    // මේකෙන් කියන්නේ: Koyeb එකේ දාලා තිබ්බොත් එතනින් ගන්න, නැත්නම් මේ නම්බර් එක ගන්න
+    OWNER_NUMBER: process.env.OWNER_NUMBER || "207588872446040", 
+    OWNER_PHONE: process.env.OWNER_PHONE || "94740798233",      
+    PAIRING_NUMBER: process.env.PAIRING_NUMBER || "94761358233", 
+
     // 🤖 BOT DETAILS
-    BOT_NAME: "Cypher_Z",
-    LICENSE_KEY: "",
-    CHANNEL_LINK: "https://whatsapp.com/channel/0029Vb6o3EiGJP8CoA3Olr28",
- 
-    FOOTER: "\n\n⚡ Powered by Cypher_MD ⚡",
+    BOT_NAME: process.env.BOT_NAME || "Cypher_Z",
     
-    MONGO_URL: 'mongodb+srv://AgentZalu_db_user:kwLaJXzs3xdvAbKh@cluster0.wrm9huq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0',
+    // 👇 License Key එක Koyeb Settings වලින් ගන්න පුලුවන් විදිහට හැදුවා
+    LICENSE_KEY: process.env.LICENSE_KEY || "",
+    
+    CHANNEL_LINK: "https://whatsapp.com/channel/0029Vb6o3EiGJP8CoA3Olr28",
+    FOOTER: "\n\n⚡ Powered by Cypher_MD ⚡",
+
+    // 👇 Database URL එක Koyeb එකෙන් ගන්න පුලුවන් විදිහට හැදුවා
+    MONGO_URL: process.env.MONGO_URL || 'mongodb+srv://AgentZalu_db_user:kwLaJXzs3xdvAbKh@cluster0.wrm9huq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0',
  
-    MENU_IMAGE: "https://i.ibb.co/7tPxX9sn/Blue-and-Gray-Futuristic-Gaming-Channel-Youtube-Banner-3.jpg",
+    MENU_IMAGE: process.env.MENU_IMAGE || "https://i.ibb.co/7tPxX9sn/Blue-and-Gray-Futuristic-Gaming-Channel-Youtube-Banner-3.jpg",
 
+    // 👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇
+    // 🛑 WARNING: DO NOT EDIT ANYTHING BELOW THIS LINE!
+    // 🛑 අවවාදයයි: මෙතැනින් පහළ කිසිම දෙයක් වෙනස් කරන්න එපා!
+    // 👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆
 
- 
-// 👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇
-// 🛑 WARNING: DO NOT EDIT ANYTHING BELOW THIS LINE!
-// 🛑 අවවාදයයි: මෙතැනින් පහළ කිසිම දෙයක් වෙනස් කරන්න එපා!
-// 🛑 If you change the code below, the bot will CRASH.
-// 👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆
-
-// ============================================================
-// 🛑 SYSTEM CONFIG (මෙම කොටස වෙනස් කිරීම තහනම්)
-// 🛑 CRITICAL SYSTEM SETTINGS - DO NOT TOUCH
-// ============================================================
-    // 📁 FILES & FOLDERS
+    // ============================================================
+    // 🛑 SYSTEM CONFIG (මෙම කොටස වෙනස් කිරීම තහනම්)
+    // ============================================================
     FILES: {
         birthdays: "./database/birthdays.xlsx",
-        
         bannedUsers: "./database/banned_users.json",
-        
         badWords: "./database/bad_words.json",
         settings: "./database/bot_settings.json",
         videoUsage: "./database/video_usage.json",
@@ -47,13 +45,9 @@ module.exports = {
         songCacheDir: "./media_cache/songs",
         videoCacheDir: "./media_cache/videos",
         stickerCacheDir: "./media_cache/stickers",
-       
-        
-       groupsDir: "./database/groups/" 
+        groupsDir: "./database/groups/" 
     },
-     
-    
-
+      
     CUSTOM_MENU: {
         // 1. DASHBOARD (USER MENU)
         dashboard: `
@@ -134,43 +128,14 @@ module.exports = {
 
 📢 *Official Channel:* {{LINK}}
         `.trim(),
-// ============================================================
-// 🟢 USER SETTINGS (ඔබට වෙනස් කළ හැකි කොටස)
-// 🟢 EDITABLE SECTION: You can change these settings.
-// ============================================================
-     
+
         footer: "\n\n⚡ Powered by Cypher_MD ⚡"
     },
 
-
-// 👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇
-// 🛑 WARNING: DO NOT EDIT ANYTHING BELOW THIS LINE!
-// 🛑 අවවාදයයි: මෙතැනින් පහළ කිසිම දෙයක් වෙනස් කරන්න එපා!
-// 🛑 If you change the code below, the bot will CRASH.
-// 👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆
- 
     // 🌐 BROWSER HEADERS
     BROWSER_HEADERS: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
         'Accept': 'application/json, text/plain, */*',
         'Referer': 'https://google.com'
-    },
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+};
