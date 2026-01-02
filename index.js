@@ -476,7 +476,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 isForwarded: true, 
                 forwardedNewsletterMessageInfo: {
                     newsletterJid: "120363422264327650@newsletter", // ඔයාගේ චැනල් ID එක
-                    newsletterName: "Cypher_z MD", // චැනල් එකේ නම (Hardcoded)
+                    newsletterName: "Cipher_z MD", // චැනල් එකේ නම (Hardcoded)
                     serverMessageId: 143 
                 }
             };
