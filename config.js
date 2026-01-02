@@ -13,7 +13,7 @@ module.exports = {
     PAIRING_NUMBER: process.env.PAIRING_NUMBER || "94761358233", 
 
     // 🤖 BOT DETAILS
-    BOT_NAME: process.env.BOT_NAME || "Cypher_Z",
+    BOT_NAME: process.env.BOT_NAME || "Cipher_Z",
     
     // 👇 License Key එක Koyeb Settings වලින් ගන්න පුලුවන් විදිහට හැදුවා
     LICENSE_KEY: process.env.LICENSE_KEY || "",
@@ -139,4 +139,5 @@ module.exports = {
         'Referer': 'https://google.com'
     }
 };
+
 
