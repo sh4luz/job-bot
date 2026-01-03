@@ -14,6 +14,8 @@ const cron = require('node-cron');
 const Tesseract = require('tesseract.js');
 const path = require('path'); 
 const axios = require('axios');
+const os = require('os'); // මේක උඩම හරියට දාන්න
+const process = require('process');
 
 // ============================================================
 // 💾 MONGODB SCHEMAS (අලුතින් එකතු කළ කොටස)
@@ -1187,6 +1189,102 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             await groupBot.handleGroupLogic(silentSock, msg, text, senderJid, from, isOwner);
         }
 
+
+        // ====================================================
+            // 💻 SYSTEM STATUS & SPEEDTEST (.system)
+            // ====================================================
+            if (text.toLowerCase() === '.system') {
+                const { performance } = require('perf_hooks'); // වෙලාව මනින්න
+                
+                // 1. මුලින්ම "Checking..." කියලා මැසේජ් එකක් දානවා (මොකද මේකට තත්පර 2-3ක් යනවා)
+                const loadingMsg = await sock.sendMessage(from, { text: "🔄 Measuring Server Speed..." });
+
+                // --- 🚀 SPEED TEST LOGIC ---
+                let dlSpeed = "Testing...";
+                let ulSpeed = "Testing...";
+                let latency = 0;
+
+                try {
+                    // A. DOWNLOAD TEST (1MB File)
+                    const startDl = performance.now();
+                    // Cloudflare එකෙන් 1MB ෆයිල් එකක් බානවා
+                    await axios.get('https://speed.cloudflare.com/__down?bytes=1000000', { 
+                        timeout: 5000,
+                        headers: CONFIG.BROWSER_HEADERS 
+                    }); 
+                    const endDl = performance.now();
+                    const durationDl = (endDl - startDl) / 1000; // තත්පර වලින්
+                    const bitsLoaded = 1000000 * 8;
+                    const bps = bitsLoaded / durationDl;
+                    const mbps = bps / 1000000;
+                    dlSpeed = mbps.toFixed(2) + " Mbps";
+                    latency = (endDl - startDl).toFixed(0); // මේක Ping එක විදියටත් ගන්න පුළුවන්
+
+                    // B. UPLOAD TEST (Simulated - 500KB)
+                    // (Upload Test එකට Data යන නිසා අපි පොඩි ප්‍රමාණයක් යවමු)
+                    const startUl = performance.now();
+                    await axios.post('https://speed.cloudflare.com/__up', Buffer.alloc(500000), {
+                        timeout: 5000,
+                        headers: CONFIG.BROWSER_HEADERS
+                    });
+                    const endUl = performance.now();
+                    const durationUl = (endUl - startUl) / 1000;
+                    const ulBits = 500000 * 8;
+                    const ulBps = ulBits / durationUl;
+                    const ulMbps = ulBps / 1000000;
+                    ulSpeed = ulMbps.toFixed(2) + " Mbps";
+
+                } catch (e) {
+                    dlSpeed = "Error";
+                    ulSpeed = "Error";
+                }
+
+                // --- 📊 SYSTEM INFO GATHERING ---
+                const usedRAM = process.memoryUsage().rss / 1024 / 1024;
+                const totalRAM = os.totalmem() / 1024 / 1024;
+                const freeRAM = os.freemem() / 1024 / 1024;
+                const uptime = process.uptime();
+                
+                const d = Math.floor(uptime / (3600*24));
+                const h = Math.floor(uptime % (3600*24) / 3600);
+                const m = Math.floor(uptime % 3600 / 60);
+                const s = Math.floor(uptime % 60);
+
+                const cpuCores = os.cpus().length;
+                const platform = os.platform();
+
+                const statusMsg = `
+💻 *SYSTEM DASHBOARD*
+
+🚀 *Network Speed:*
+⬇️ Download: ${dlSpeed}
+⬆️ Upload: ${ulSpeed}
+📶 Ping: ${latency} ms
+
+💾 *RAM Usage:*
+➥ Used: ${usedRAM.toFixed(2)} MB
+➥ Free: ${freeRAM.toFixed(2)} MB
+➥ Total: ${totalRAM.toFixed(2)} MB
+
+⚙️ *Server Info:*
+➥ Cores: ${cpuCores} CPU
+➥ OS: ${platform}
+➥ Uptime: ${d}d ${h}h ${m}m ${s}s
+
+🤖 *Bot Status:*
+➥ Mode: ${SETTINGS.public_mode ? '🌍 Public' : '🔒 Private'}
+${CONFIG.FOOTER}
+                `.trim();
+
+                // අර මුලින් දැම්ම "Measuring..." මැසේජ් එක Edit කරලා Result එක දානවා
+                await sock.sendMessage(from, { 
+                    image: { url: CONFIG.MENU_IMAGE }, 
+                    caption: statusMsg,
+                    edit: loadingMsg.key 
+                });
+                return;
+            }
+            
         // ============================================================
         // 🚀 QUEUE TASKS (ALL FEATURES UNLOCKED - NO GROUP LIMITS)
         // ============================================================
