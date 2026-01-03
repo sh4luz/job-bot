@@ -16,6 +16,7 @@ const path = require('path');
 const axios = require('axios');
 const os = require('os'); // මේක උඩම හරියට දාන්න
 const process = require('process');
+const { performance } = require('perf_hooks')
 
 // ============================================================
 // 💾 MONGODB SCHEMAS (අලුතින් එකතු කළ කොටස)
@@ -1191,67 +1192,91 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
 
 
         // ====================================================
-            // 💻 SYSTEM STATUS & SPEEDTEST (.system)
+            // 💻 SYSTEM STATUS & FULL SPEEDTEST (.system)
             // ====================================================
             if (text.toLowerCase() === '.system') {
-                const { performance } = require('perf_hooks'); // වෙලාව මනින්න
+                const { performance } = require('perf_hooks');
                 
-                // 1. මුලින්ම "Checking..." කියලා මැසේජ් එකක් දානවා (මොකද මේකට තත්පර 2-3ක් යනවා)
-                const loadingMsg = await sock.sendMessage(from, { text: "🔄 Measuring Server Speed..." });
+                // 1. "මනින ගමන්..." කියලා මැසේජ් එකක් දානවා
+                let loadingMsg;
+                try {
+                    loadingMsg = await sock.sendMessage(from, { text: "🔄 Running Speed Test (Download & Upload)..." });
+                } catch (e) { return; }
 
                 // --- 🚀 SPEED TEST LOGIC ---
                 let dlSpeed = "Testing...";
                 let ulSpeed = "Testing...";
-                let latency = 0;
+                let latency = "Testing...";
 
                 try {
-                    // A. DOWNLOAD TEST (1MB File)
+                    // A. DOWNLOAD TEST (2MB File) - සයිස් එක වැඩි කළා
+                    const dlSize = 2000000; // 2MB
                     const startDl = performance.now();
-                    // Cloudflare එකෙන් 1MB ෆයිල් එකක් බානවා
-                    await axios.get('https://speed.cloudflare.com/__down?bytes=1000000', { 
-                        timeout: 5000,
+                    await axios.get(`https://speed.cloudflare.com/__down?bytes=${dlSize}`, { 
+                        timeout: 20000, 
                         headers: CONFIG.BROWSER_HEADERS 
                     }); 
                     const endDl = performance.now();
-                    const durationDl = (endDl - startDl) / 1000; // තත්පර වලින්
-                    const bitsLoaded = 1000000 * 8;
+                    
+                    // Latency & Speed Calculation
+                    latency = (endDl - startDl).toFixed(0);
+                    const durationDl = (endDl - startDl) / 1000; // Seconds
+                    const bitsLoaded = dlSize * 8;
                     const bps = bitsLoaded / durationDl;
                     const mbps = bps / 1000000;
                     dlSpeed = mbps.toFixed(2) + " Mbps";
-                    latency = (endDl - startDl).toFixed(0); // මේක Ping එක විදියටත් ගන්න පුළුවන්
 
-                    // B. UPLOAD TEST (Simulated - 500KB)
-                    // (Upload Test එකට Data යන නිසා අපි පොඩි ප්‍රමාණයක් යවමු)
+                    // B. UPLOAD TEST (1MB File) - ඔයා ඉල්ලපු නිසා දැම්මා
+                    const ulSize = 1000000; // 1MB
                     const startUl = performance.now();
-                    await axios.post('https://speed.cloudflare.com/__up', Buffer.alloc(500000), {
-                        timeout: 5000,
+                    await axios.post('https://speed.cloudflare.com/__up', Buffer.alloc(ulSize), {
+                        timeout: 20000,
                         headers: CONFIG.BROWSER_HEADERS
                     });
                     const endUl = performance.now();
                     const durationUl = (endUl - startUl) / 1000;
-                    const ulBits = 500000 * 8;
+                    const ulBits = ulSize * 8;
                     const ulBps = ulBits / durationUl;
                     const ulMbps = ulBps / 1000000;
                     ulSpeed = ulMbps.toFixed(2) + " Mbps";
 
                 } catch (e) {
-                    dlSpeed = "Error";
-                    ulSpeed = "Error";
+                    console.log("Speed Test Error:", e.message);
+                    dlSpeed = "Server Busy";
+                    ulSpeed = "Server Busy";
+                    latency = "N/A";
                 }
 
-                // --- 📊 SYSTEM INFO GATHERING ---
-                const usedRAM = process.memoryUsage().rss / 1024 / 1024;
-                const totalRAM = os.totalmem() / 1024 / 1024;
-                const freeRAM = os.freemem() / 1024 / 1024;
-                const uptime = process.uptime();
-                
-                const d = Math.floor(uptime / (3600*24));
-                const h = Math.floor(uptime % (3600*24) / 3600);
-                const m = Math.floor(uptime % 3600 / 60);
-                const s = Math.floor(uptime % 60);
+                // --- 📊 SYSTEM INFO (RAM / CPU / UPTIME) ---
+                let ramMsg = "N/A";
+                let cpuMsg = "N/A";
+                let uptimeMsg = "N/A";
 
-                const cpuCores = os.cpus().length;
-                const platform = os.platform();
+                try {
+                    // RAM
+                    const usedRAM = process.memoryUsage().rss / 1024 / 1024;
+                    const totalRAM = os.totalmem() / 1024 / 1024;
+                    const freeRAM = os.freemem() / 1024 / 1024;
+                    ramMsg = `Used: ${usedRAM.toFixed(2)} MB\n➥ Free: ${freeRAM.toFixed(2)} MB\n➥ Total: ${totalRAM.toFixed(2)} MB`;
+                    
+                    // CPU
+                    const cpus = os.cpus();
+                    const cores = cpus.length;
+                    const model = cpus[0].model;
+                    const speed = cpus[0].speed;
+                    cpuMsg = `Model: ${model}\n➥ Cores: ${cores}\n➥ Speed: ${speed} MHz`;
+
+                    // UPTIME (කොච්චර වෙලා වැඩද)
+                    const uptime = process.uptime();
+                    const d = Math.floor(uptime / (3600*24));
+                    const h = Math.floor(uptime % (3600*24) / 3600);
+                    const m = Math.floor(uptime % 3600 / 60);
+                    const s = Math.floor(uptime % 60);
+                    uptimeMsg = `${d} Days, ${h} Hrs, ${m} Mins, ${s} Secs`;
+
+                } catch (e) {
+                    console.log("System Info Error:", e.message);
+                }
 
                 const statusMsg = `
 💻 *SYSTEM DASHBOARD*
@@ -1262,26 +1287,25 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
 📶 Ping: ${latency} ms
 
 💾 *RAM Usage:*
-➥ Used: ${usedRAM.toFixed(2)} MB
-➥ Free: ${freeRAM.toFixed(2)} MB
-➥ Total: ${totalRAM.toFixed(2)} MB
+➥ ${ramMsg}
 
 ⚙️ *Server Info:*
-➥ Cores: ${cpuCores} CPU
-➥ OS: ${platform}
-➥ Uptime: ${d}d ${h}h ${m}m ${s}s
+➥ ${cpuMsg}
+
+⏳ *Runtime:*
+➥ Uptime: ${uptimeMsg}
 
 🤖 *Bot Status:*
 ➥ Mode: ${SETTINGS.public_mode ? '🌍 Public' : '🔒 Private'}
 ${CONFIG.FOOTER}
                 `.trim();
 
-                // අර මුලින් දැම්ම "Measuring..." මැසේජ් එක Edit කරලා Result එක දානවා
-                await sock.sendMessage(from, { 
-                    image: { url: CONFIG.MENU_IMAGE }, 
-                    caption: statusMsg,
-                    edit: loadingMsg.key 
-                });
+                // Edit Message with Final Result
+                try {
+                    await sock.sendMessage(from, { text: statusMsg, edit: loadingMsg.key });
+                } catch (e) {
+                    await sock.sendMessage(from, { text: statusMsg });
+                }
                 return;
             }
             
