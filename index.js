@@ -1074,60 +1074,117 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
 
                     sock.sendMessage(from, { text: `✅ *Emoji Updated!*\n\nNew Emoji: ${newEmoji} \n(Used for Status & Auto React)` });
                 }
-                // --- 🚀 ADVANCED BROADCAST (DYNAMIC SPEED) ---
-                if (cmd === 'bc') {
-                    if (!fullArg) return sock.sendMessage(from, { text: "⚠️ Message එකක් දෙන්න.\nEx: .cmd bc Good Morning" });
-                    
-                    // 1. Groups ගන්නවා
-                    const groups = await sock.groupFetchAllParticipating();
-                    const groupIds = Object.keys(groups);
+                // --- 🚀 SUPER SAFE BROADCAST (WITH EMOJIS + GREETINGS) ---
 
-                    // 2. Database Users ගන්නවා
-                    let userIds = [];
-                    try {
-                        const dbData = await GlobalData.findById("bot_master_data");
-                        if (dbData && dbData.users) {
-                            // නම්බර් වලට @s.whatsapp.net කෑල්ල අමුණනවා
-                            userIds = dbData.users.map(u => u + "@s.whatsapp.net");
-                        }
-                    } catch (e) { console.log("DB Read Error"); }
+if (cmd === 'sbc') { // Super Broadcast
+    if (!fullArg) return sock.sendMessage(from, { text: "⚠️ මැසේජ් එකක් දෙන්න.\nEx: .sbc Good Morning" });
 
-                    // 3. ඔක්කොම එකතු කරනවා (Groups + Users)
-                    // Set එකක් පාවිච්චි කරන්නේ Duplicate නම්බර් අයින් කරන්න
-                    let allJids = [...new Set([...groupIds, ...userIds])];
-                    
-                    await sock.sendMessage(from, { text: `🚀 Speed Broadcast Started!\n👥 Targets: ${allJids.length}\n⚡ Speed: Random (2-5 msgs/sec)` });
+    // --- 🎲 1. රහස් ආයුධ ටික (Random Generators) ---
+    
+    // A. මුලට එන වචන (Inbox සඳහා පමණයි)
+    const greetings = ['Hi', 'Hey', 'Ado', 'Machan', 'Bro', 'Hello', 'Greetings', 'Buddy', 'Mcn', ''];
+    
+    // B. අගට එන Emojis (ලස්සනට සහ වෙනසට)
+    const emojis = ['🔥', '✨', '🚀', '👋', '👀', '🐦', '🍭', '🍺', '✅', '📍', '💎', '🦄', '⚡', '🌟'];
 
-                    // 4. 🔥 DYNAMIC SPEED LOOP (මේකයි මැජික් එක)
-                    let currentIndex = 0;
+    // C. නොපෙනෙන ආරක්ෂක අංක (Invisible Characters)
+    const invisibleChars = ['\u200B', '\u200C', '\u200D', '\u2060'];
 
-                    while (currentIndex < allJids.length) {
-                        
-                        // A. මේ තත්පරේට මැසේජ් කීයක් යවනවද? (2 ත් 5 ත් අතර Random අංකයක්)
-                        // මැසේජ් 5කට වඩා යවන්න එපා, Ban වෙන්න පුලුවන්.
-                        const batchSize = Math.floor(Math.random() * (5 - 2 + 1)) + 2; 
-                        
-                        // B. මේ Batch එකට අදාල ලිස්ට් එක කපාගන්නවා
-                        const batch = allJids.slice(currentIndex, currentIndex + batchSize);
-                        currentIndex += batchSize;
+    // --- Helper Function: Sleep (විවේක ගන්න) ---
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-                        // C. ඒ ටික යවනවා (එකපාර)
-                        for (let jid of batch) {
-                            try {
-                                await sock.sendMessage(jid, { 
-                                    text: `📢 *BROADCAST*\n\n${fullArg}\n\n${CONFIG.FOOTER}` 
-                                });
-                            } catch (e) { console.log(`Fail: ${jid}`); }
-                        }
+    // --- Helper Function: මැසේජ් එක හදන මැෂින් එක ---
+    const buildMessage = (text, isInbox) => {
+        // 1. Emoji එකක් තෝරාගමු
+        const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+        
+        // 2. Invisible Code එකක් හදමු (මේක කාටවත් පේන්නෑ)
+        const randomInv = invisibleChars[Math.floor(Math.random() * invisibleChars.length)];
+        const hiddenTag = randomInv.repeat(Math.floor(Math.random() * 5) + 1);
 
-                        // D. ඊළඟ තත්පරේ එනකම් පොඩ්ඩක් ඉන්නවා (Safety Gap)
-                        // 1000ms = 1 Second
-                        await new Promise(r => setTimeout(r, 1000));
-                    }
+        if (isInbox) {
+            // Inbox නම්: Greeting + Text + Emoji + Hidden
+            const randomGreet = greetings[Math.floor(Math.random() * greetings.length)];
+            const prefix = randomGreet ? `${randomGreet} ` : ''; // වචනයක් තිබ්බොත් විතරක් Space එකක් දානවා
+            
+            return `${prefix}${text} ${randomEmoji}${hiddenTag}`;
+        } else {
+            // Group නම්: Text + Emoji + Hidden (Greeting එපා)
+            return `${text} ${randomEmoji}${hiddenTag}`;
+        }
+    };
 
-                    sock.sendMessage(from, { text: "✅ Broadcast Completed Successfully!" });
+    // --- 2. Data එකතු කරගැනීම ---
+    const groups = await sock.groupFetchAllParticipating();
+    const groupIds = Object.keys(groups);
+
+    let userIds = [];
+    try {
+        const dbData = await GlobalData.findById("bot_master_data");
+        // DB එකේ තියෙන නම්බර් ටික ගන්නවා
+        userIds = (dbData && Array.isArray(dbData.users)) ? dbData.users.map(u => u + "@s.whatsapp.net") : [];
+    } catch (e) { console.log("DB Error"); }
+
+    // Duplicates අයින් කරමු
+    const uniqueGroups = [...new Set(groupIds)];
+    const uniqueUsers = [...new Set(userIds)];
+
+    await sock.sendMessage(from, { text: `🚀 Mission Started!\n\n📢 Groups: ${uniqueGroups.length}\n👤 Inboxes: ${uniqueUsers.length}\n\nSystem is putting random greetings & emojis...` });
+
+    // ==========================================
+    // PHASE 1: GROUPS (මධ්‍යම වේගය)
+    // ==========================================
+    if (uniqueGroups.length > 0) {
+        for (let i = 0; i < uniqueGroups.length; i++) {
+            const jid = uniqueGroups[i];
+            try {
+                // Group වලට Greeting ඕන නෑ, Emoji විතරක් ඇති
+                const msg = buildMessage(fullArg, false); 
+                await sock.sendMessage(jid, { text: msg });
+                
+                // තත්පර 3-5 විවේකයක්
+                await sleep(Math.floor(Math.random() * 3000) + 3000);
+            } catch (e) { console.log(`Group Fail: ${jid}`); }
+        }
+    }
+
+    // ==========================================
+    // PHASE 2: INBOXES (ඉතාම ආරක්ෂිත වේගය)
+    // ==========================================
+    if (uniqueUsers.length > 0) {
+        console.log("Starting Inbox Broadcast...");
+        
+        for (let i = 0; i < uniqueUsers.length; i++) {
+            const jid = uniqueUsers[i];
+            try {
+                // Inbox වලට Greeting + Emoji ඔක්කොම දානවා
+                const msg = buildMessage(fullArg, true);
+                
+                await sock.sendMessage(jid, { 
+                    text: msg,
+                    // මේකෙන් පෙන්නන්නේ මැසේජ් එක Forward කරපු එකක් නෙවෙයි කියලා
+                    contextInfo: { isForwarded: false } 
+                });
+                
+                console.log(`Sent: ${msg} -> ${jid}`);
+
+                // 🛑 SAFETY DELAY (ජීවිතේ බේරගන්න)
+                // තත්පර 8 ත් 20 ත් අතර රැන්ඩම් වෙලාවක්
+                const delay = Math.floor(Math.random() * (20000 - 8000 + 1)) + 8000;
+                await sleep(delay);
+
+                // හැම මැසේජ් 20 කට පස්සේ විනාඩියක ලොකු විවේකයක්
+                if ((i + 1) % 20 === 0) {
+                    console.log("☕ Taking a coffee break (60s)...");
+                    await sleep(60000); 
                 }
-                // User Management
+
+            } catch (e) { console.log(`User Fail: ${jid}`); }
+        }
+    }
+
+    await sock.sendMessage(from, { text: "✅ All Messages Sent Successfully!" });
+}
                 
                 
                 if (cmd === 'ban') { 
