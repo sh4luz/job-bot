@@ -1255,7 +1255,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             const isTiktokLink = text.includes('tiktok.com');
             const isFbLink = text.includes('facebook.com') || text.includes('fb.watch');
             const isSpotifyLink = text.includes('http') && text.includes('spotify');
-
+            const isYtLink = text.includes('youtube.com') || text.includes('youtu.be');
             // ✅ SONG LOGIC (.ss)
             if (isSongRequest) {
                 if (SETTINGS.media && SETTINGS.song) {
@@ -1300,6 +1300,16 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                     return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Spotify downloading is OFF." });
                 }
             }
+
+            // ✅ AUTO LINK - YOUTUBE
+    if (isYtLink) {
+        if (SETTINGS.media && SETTINGS.video) {
+            // සාමාන්‍යයෙන් video ඩවුන්ලෝඩ් කරන function එකටම ලින්ක් එක යවනවා
+            return await mediaBot.handleVideo(silentSock, from, text, isVip);
+        } else {
+            return await sock.sendMessage(from, { text: "⚠️ YouTube Download Disabled." });
+        }
+    }
         };
 
             
@@ -1307,7 +1317,29 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
 
     
     
-       addToQueue(sock, from, isVip, queueTask);
+       // මේ විධානයන් තියෙනවා නම් විතරක් පෝලිමට (Queue) දාන්න
+const heavyCommands = [
+    '.movie', 
+    '.sticker', 
+    '.sv', 
+    '.ss', 
+    '.weather', 
+    'tiktok', 
+    'facebook', 
+    'fb.watch', 
+    'spotify', 
+    'youtube', 
+    'youtu.be'
+];
+const isHeavyTask = heavyCommands.some(cmd => text.toLowerCase().includes(cmd));
+
+if (isHeavyTask) {
+    // බර වැඩක් නම් පෝලිමට දාන්න
+    addToQueue(sock, from, isVip, queueTask);
+} else {
+    // පොඩි වැඩක් නම් කෙලින්ම Run කරන්න (පෝලිම් ඕනේ නෑ)
+    queueTask(); 
+}
 
         } catch (err) {
             // ✅ අර උඩින් මකපු catch එක අපි අන්තිමට දැම්මා
