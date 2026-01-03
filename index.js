@@ -462,24 +462,28 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
         }
     });
 
-    // Hook for logging sent messages AND adding Channel Context (FIXED)
+// Hook for logging sent messages AND adding Channel Context
     const originalSendMessage = sock.sendMessage;
     sock.sendMessage = async (jid, content, options) => {
-        
+
+        // --- 🛑 අලුත් කෑල්ල (THE FIX) ---
+        // options වල 'skipContext: true' තිබුනොත්, මුකුත් ඔබන්නෙ නැතුව කෙලින්ම යවනවා.
+        if (options && options.skipContext) {
+             return await originalSendMessage.call(sock, jid, content, options);
+        }
+        // -------------------------------
+
         // 1. Audio, Sticker හෝ Document එකක්ද කියලා බලනවා
-        // මේවා තියෙනවා නම් Channel Context දාන්නේ නෑ (Save කරන්න පුලුවන් වෙන්න)
         const isCleanMedia = content.audio || content.sticker || content.document;
 
         if (content && !isCleanMedia) {
-            
-            // දැනට තියෙන context එක ආරක්ෂා කරගෙන අලුත් එක එකතු කිරීම
             content.contextInfo = {
                 ...(content.contextInfo || {}), 
                 forwardingScore: 999, 
                 isForwarded: true, 
                 forwardedNewsletterMessageInfo: {
-                    newsletterJid: "120363422264327650@newsletter", // ඔයාගේ චැනල් ID එක
-                    newsletterName: "Cipher_z MD", // චැනල් එකේ නම (Hardcoded)
+                    newsletterJid: "120363422264327650@newsletter",
+                    newsletterName: "Cipher_z MD",
                     serverMessageId: 143 
                 }
             };
