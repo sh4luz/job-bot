@@ -439,18 +439,20 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
 
     const { version } = await fetchLatestBaileysVersion();
 
-    sock = makeWASocket({
-        version,
-        auth: state,
-        logger: pino({ level: 'silent' }),
-        browser: ["Ubuntu", "Chrome", "20.0.04"], 
-        printQRInTerminal: false, // QR පෙන්වන්නේ නෑ
-        markOnlineOnConnect: false, 
-        generateHighQualityLinkPreview: false,
-        connectTimeoutMs: 60000,
-        retryRequestDelayMs: 5000,
-        syncFullHistory: false 
-    });
+    const sock = makeWASocket({
+            version,
+            auth: state,
+            logger: pino({ level: 'silent' }),
+            printQRInTerminal: false, // Pairing Code පාවිච්චි කරන නිසා QR ඕන නෑ
+            browser: ["Ubuntu", "Chrome", "20.0.04"], // ඔයාගේ පරණ Browser නම (මේක හොඳයි)
+            markOnlineOnConnect: false, 
+            generateHighQualityLinkPreview: false, // ඩේටා ඉතිරි කරන්න
+            syncFullHistory: false, // ඉක්මනට ලෝඩ් වෙන්න
+            connectTimeoutMs: 60000, // තත්පර 60ක් බලන් ඉන්නවා
+            defaultQueryTimeoutMs: 60000, // Query Timeout වැඩි කළා
+            keepAliveIntervalMs: 10000, // තත්පර 10න් 10ට "මම ඉන්නවා" කියලා සිග්නල් යවනවා
+            retryRequestDelayMs: 5000, // වැරදුනොත් තත්පර 5කින් ආයේ ට්‍රයි කරනවා
+        });
 
     // ============================================================
     // 🛑 KOYEB FIX: GRACEFUL SHUTDOWN (Cut -> Freeze -> Save)
@@ -1813,6 +1815,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
