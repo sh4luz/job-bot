@@ -121,6 +121,20 @@ async function handleNewsCommand(sock, from, text, isOwner, isGroup) {
         await NewsGroup.findOneAndUpdate({ groupId: from }, { enabled: false }, { upsert: true, new: true });
         await sock.sendMessage(from, { text: "❌ *Auto News Deactivated!*" }, { skipContext: true });
     } 
+    // news.js ඇතුලේ handleNewsCommand එකේ මැදට මේක දාන්න
+    if (action === 'test') {
+        const testNews = await fetchLatestNews();
+        if (testNews) {
+            const msg = createNewsMessage(testNews);
+            // skipContext: true නිසා බොට්ගේ පරණ UI එක මගහරිනවා
+            await sock.sendMessage(from, msg, { skipContext: true });
+            await sock.sendMessage(from, { text: "✅ *News Service is 100% Functional!*" }, { skipContext: true });
+        } else {
+            await sock.sendMessage(from, { text: "❌ API Error: Could not fetch news." });
+        }
+        return true;
+    }
+        
     else {
         await sock.sendMessage(from, { 
             text: "⚙️ *News Commands:*\n\n🔹 `.news on` - සක්‍රිය කිරීමට\n🔹 `.news off` - අක්‍රිය කිරීමට" 
