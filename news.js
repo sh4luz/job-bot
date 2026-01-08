@@ -28,23 +28,23 @@ async function fetchLatestNews() {
     return null;
 }
 
-// 3. 🔥 ADVANCED LOGIC: ලින්ක් එක ඇතුලට ගිහින් විස්තරය ගන්න එක
+// 3. 🔥 ADVANCED LOGIC (WITH TIMEOUT PROTECTION)
 async function getFullNewsDetails(link) {
     try {
-        const response = await axios.get(link);
+        // තත්පර 5ක Timeout එකක් දානවා
+        const response = await axios.get(link, { timeout: 5000 });
         const $ = cheerio.load(response.data);
 
-        // හෙළකුරු සයිට් එකෙන් ඩිස්ක්‍රිප්ෂන් එක කපාගන්නවා
         let desc = $('meta[name="description"]').attr('content');
         
         if (!desc || desc.length < 10) {
-            desc = $('.news-content p').first().text(); // Body එකෙන් ගන්නවා
+            desc = $('.news-content p').first().text(); 
         }
 
-        return desc || "ɴᴏ ᴅᴇꜱᴄʀɪᴘᴛɪᴏɴ ꜰᴏᴜɴᴅ.";
+        return desc || ".";
     } catch (e) {
-        console.log("Scraping Error:", e.message);
-        return "ᴇʀʀᴏʀ ʀᴇᴛʀɪᴇᴠɪɴɢ ᴅᴇꜱᴄʀɪᴘᴛɪᴏɴ..";
+        console.log("Scraping Skipped/Error:", e.message);
+        return "(Network Slow).";
     }
 }
 
