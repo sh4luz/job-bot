@@ -34,8 +34,9 @@ const axios = require('axios');
 const os = require('os'); // මේක උඩම හරියට දාන්න
 const process = require('process');
 const { performance } = require('perf_hooks')
+console.log("⏳ Loading news_logic...");
+const newsBot = require('./news.js'); // 👈 අලුත් පේළිය
 
-console.log("🔴 [💾 MONGODB SCHEMAS");
 // ============================================================
 // 💾 MONGODB SCHEMAS (අලුතින් එකතු කළ කොටස)
 // ============================================================
@@ -629,6 +630,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             if (connection === 'open') {
      console.log('✅ Bot Connected!');
     marketBot.startSocketEngine(sock); // 🔥 මේක අනිවාර්යයි
+    newsBot.startNewsService(sock);
     // ... වෙනත් කෝඩ් ...
 }
 
@@ -1333,7 +1335,11 @@ if (cmd === 'sbc') {
             await marketBot.handleMarket(sock, msg, text, senderNum, from, isOwner);
              return; // Group logic එකට යන්න දෙන්න එපා
         }
-
+        
+        // 📰 NEWS HANDLER (.news on / off)
+        const isNewsCmd = await newsBot.handleNewsCommand(sock, from, text, isOwner, isGroup);
+        if (isNewsCmd) return; // News command එකක් නම් මෙතනින් නවතින්න
+       
         // ====================================================
             // 💻 SYSTEM STATUS & FULL SPEEDTEST (.system)
             // ====================================================
@@ -1748,3 +1754,4 @@ server.listen(port, () => {
 });
 
 // --------------------
+
