@@ -62,8 +62,7 @@ function createNewsMessage(news, fullDesc) {
 🕒 *Time:* ${time}
 ──────────────────────
 🔗 *Link:* ${link}
-        > *ᶜⁱᵖʰᵉʳ ᵒᶠᶜ*
-`.trim();
+ > *ᶜⁱᵖʰᵉʳ ᵒᶠᶜ* `.trim();
 
     return { 
         image: { url: coverImage }, 
