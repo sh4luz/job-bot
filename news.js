@@ -52,23 +52,20 @@ async function getFullNewsDetails(link) {
 function createNewsMessage(news, fullDesc) {
     const coverImage = news.cover || news.image || CONFIG.MENU_IMAGE || "https://i.ibb.co/7t5Qd3P/breaking-news.jpg"; 
     const title = news.titleSi || "ᴺᴼ ᵀᴵᵀᴸᴱ";
-    const time = news.time || news.date || "Just Now";
+    const sysTime = new Date().toLocaleString('en-US', { timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit', hour12: true });
+    const time = news.time || news.date || sysTime; // "Just now" අයින් කළා
     const link = news.share_url || "https://esana.lk";
     
     const caption = `
 ┏━━━━━━━━━━━━━━━━━━━━━━━━┓
   📰 *${title}*
+  
 ┗━━━━━━━━━━━━━━━━━━━━━━━━┛
-
 🕒 *ₜᵢₘₑ:* ${time}
-
-📝 *ᴅᴇꜱᴄʀɪᴘᴛɪᴏɴ:*
-${fullDesc}
-
 ─────────────────────────
 🔗 *Link:* ${link}
 
-   *ᴺᴱᵂˢ ᴮʸ ᵣₒₒₜ ₗₖ*
+   ᴺᴱᵂˢ ᴮʸ ᵣₒₒₜ 
 `.trim();
 
     return { 
