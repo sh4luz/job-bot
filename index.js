@@ -58,17 +58,22 @@ const GlobalData = mongoose.model('GlobalData', globalDataSchema);
 console.log("🔴 [📂 IMPORTS & MODULES");
 
 // ============================================
-// 🅰️ FANCY FONT CONVERTER (GLOBAL)
+// 🅰️ FANCY FONT CONVERTER (SUPER SAFE MODE)
 // ============================================
 const toFancy = (text) => {
     if (!text) return text;
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    const fancy = "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗"; 
-    
-    return text.toString().split('').map(c => {
-        const i = chars.indexOf(c);
-        return i !== -1 ? fancy[i] : c; // සිංහල අකුරු අහු වුනොත් ඒවා වෙනස් නොකර යවනවා
-    }).join('');
+
+    // මෙතන අපි පාවිච්චි කරන්නේ Regex (Regular Expression) එකක්.
+    // /[A-Za-z0-9]/g කියන්නේ ඉංග්‍රීසි අකුරු සහ ඉලක්කම් විතරක් අල්ලගන්න කියන එකයි.
+    // එතකොට සිංහල අකුරු මේකට අහුවෙන්නේ නෑ, ඒවා එහෙමම තියෙනවා.
+
+    return text.toString().replace(/[A-Za-z0-9]/g, (char) => {
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        const fancy = "𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣0123456789";
+        
+        const index = chars.indexOf(char);
+        return index !== -1 ? fancy[index] : char;
+    });
 };
 // ============================================================
 // 📂 IMPORTS & MODULES (DEBUG MODE)
@@ -536,6 +541,31 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
              return await originalSendMessage.call(sock, jid, content, options);
         }
         // ============================================
+        // 📊 1. LOG TYPE IDENTIFIER (ඔයා ඉල්ලපු කෑල්ල)
+        // ============================================
+        let msgType = "Media";
+        let logText = "";
+
+        // මැසේජ් එක මොකක්ද කියලා හරියටම බලමු
+        if (content.image) msgType = "📷 Photo";
+        else if (content.video) msgType = "🎥 Video";
+        else if (content.sticker) msgType = "🃏 Sticker";
+        else if (content.audio) msgType = "🎵 Audio";
+        else if (content.react) msgType = "✨ React";
+        else if (content.document) msgType = "📂 File";
+        else if (content.text) msgType = "📝 Text";
+
+        // ලොග් එක ලස්සනට හදමු
+        if (content.text) {
+            logText = content.text; // නිකන් Text එකක් නම්
+        } else if (content.caption) {
+            logText = `[${msgType}]: ${content.caption}`; // Photo + Caption නම්
+        } else if (content.react) {
+            logText = `[${msgType}]: ${content.react.text}`; // Emoji React නම්
+        } else {
+            logText = `[${msgType} Only]`; // ස්ටිකර්, ඕඩියෝ වගේ ඒවා
+        }
+        // ============================================
         // 🔥 GLOBAL FONT CHANGER (මෙන්න මැජික් එක)
         // ============================================
         if (content.text) {
@@ -545,7 +575,9 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             content.caption = toFancy(content.caption);
         }// -------------------------------
 
-        // 1. Audio, Sticker හෝ Document එකක්ද කියලා බලනවා
+       // ============================================
+        // ⚙️ 3. CONTEXT INFO (Channel Tag)
+        // ============================================
         const isCleanMedia = content.audio || content.sticker || content.document;
 
         if (content && !isCleanMedia) {
@@ -555,23 +587,28 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 isForwarded: true, 
                 forwardedNewsletterMessageInfo: {
                     newsletterJid: "120363422264327650@newsletter",
-                    newsletterName: "Cipher_z MD",
+                    newsletterName: toFancy("Cipher_z MD"), 
                     serverMessageId: 143 
                 }
             };
         }
 
-        // 2. Logging කොටස
+        // ============================================
+        // 🖨️ 4. PRINT LOG (අලුත් විදියට)
+        // ============================================
         try {
-            let logText = content.text || "[Media Message]";
+            // "Code" වගේ රහස් දේවල් ලොග් වෙන්න දෙන්න එපා
             if (!logText.includes("🔐")) {
-                Logger.log(`📤 BOT REPLY to ${jid.split('@')[0]}: ${logText.substring(0, 60)}`);
+                // දිග වැඩි නම් අකුරු 60කට කපනවා
+                let shortLog = logText.length > 60 ? logText.substring(0, 60) + "..." : logText;
+                
+                // දැන් ලොග් එකේ වැටෙන්නේ මෙහෙමයි: "📤 BOT REPLY to 947xxx: [📷 Photo]: Breaking News..."
+                Logger.log(`📤 BOT REPLY to ${jid.split('@')[0]}: ${shortLog}`);
             }
         } catch (e) {}
 
         return await originalSendMessage.call(sock, jid, content, options);
     };
-
 // 📞 ANTI-CALL SYSTEM (License Check එකතු කර ඇත)
     sock.ev.on('call', async (node) => {
         const fs = require('fs');
@@ -1776,5 +1813,6 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
