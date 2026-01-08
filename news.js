@@ -95,7 +95,7 @@ async function startNewsService(sock) {
     }, 60000); 
 }
 
-// 5. Command Handler
+// 5. Command Handler (.news on / off / test)
 async function handleNewsCommand(sock, from, text, isOwner, isGroup) {
     if (!text.toLowerCase().startsWith('.news')) return false;
 
@@ -107,40 +107,39 @@ async function handleNewsCommand(sock, from, text, isOwner, isGroup) {
     const args = text.trim().split(/\s+/);
     const action = args[1] ? args[1].toLowerCase() : "";
 
-    // Permission Check (Admin or Owner only)
-    // සටහන: index.js එකේ isAdmins හරියට පාස් වෙන්න ඕනේ. නැත්නම් isOwner විතරක් දාන්න.
-    // මෙතන ආරක්ෂාවට Owner ට විතරක් දෙමු දැනට (ඔයාට ඕනෙනම් Admin ලටත් දෙන්න පුළුවන්)
-    
-    // if (!isOwner) return true; // ඕනෙනම් මේක අයින් කරන්න
-
-    if (action === 'on') {
-        await NewsGroup.findOneAndUpdate({ groupId: from }, { enabled: true }, { upsert: true, new: true });
-        await sock.sendMessage(from, { text: "✅ *Auto News Activated!*\n(Clean Mode)" }, { skipContext: true });
-    } 
-    else if (action === 'off') {
-        await NewsGroup.findOneAndUpdate({ groupId: from }, { enabled: false }, { upsert: true, new: true });
-        await sock.sendMessage(from, { text: "❌ *Auto News Deactivated!*" }, { skipContext: true });
-    } 
-    // news.js ඇතුලේ handleNewsCommand එකේ මැදට මේක දාන්න
+    // 🧪 1. TEST COMMAND (දැන්ම වැඩ කරනවද බලන්න)
     if (action === 'test') {
         const testNews = await fetchLatestNews();
         if (testNews) {
             const msg = createNewsMessage(testNews);
-            // skipContext: true නිසා බොට්ගේ පරණ UI එක මගහරිනවා
             await sock.sendMessage(from, msg, { skipContext: true });
-            await sock.sendMessage(from, { text: "✅ *News Service is 100% Functional!*" }, { skipContext: true });
         } else {
-            await sock.sendMessage(from, { text: "❌ API Error: Could not fetch news." });
+            await sock.sendMessage(from, { text: "❌ API Error: Could not fetch news data." });
         }
         return true;
     }
-        
+
+    // ✅ 2. NEWS ON (සක්‍රිය කිරීම)
+    if (action === 'on') {
+        await NewsGroup.findOneAndUpdate({ groupId: from }, { enabled: true }, { upsert: true, new: true });
+        await sock.sendMessage(from, { text: "✅ *Auto News Activated!*" }, { skipContext: true });
+        return true;
+    } 
+
+    // ❌ 3. NEWS OFF (අක්‍රිය කිරීම)
+    else if (action === 'off') {
+        await NewsGroup.findOneAndUpdate({ groupId: from }, { enabled: false }, { upsert: true, new: true });
+        await sock.sendMessage(from, { text: "❌ *Auto News Deactivated!*" }, { skipContext: true });
+        return true;
+    } 
+
+    // ⚙️ 4. HELP MENU
     else {
         await sock.sendMessage(from, { 
-            text: "⚙️ *News Commands:*\n\n🔹 `.news on` - සක්‍රිය කිරීමට\n🔹 `.news off` - අක්‍රිය කිරීමට" 
-        });
+            text: "⚙️ *Agent Z News System*\n\n🔹 `.news on` - පුවත් සේවාව සක්‍රිය කිරීමට\n🔹 `.news off` - පුවත් සේවාව අක්‍රිය කිරීමට\n🔹 `.news test` - දැනට තියෙන පුවත පරීක්ෂා කිරීමට" 
+        }, { skipContext: true });
+        return true;
     }
-    return true;
 }
 
 module.exports = { startNewsService, handleNewsCommand };
