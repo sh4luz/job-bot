@@ -33,7 +33,7 @@ function createNewsMessage(news) {
     // ෆොටෝ එකක් නැත්නම් Config එකේ තියෙන බොට්ගේ ෆොටෝ එක ගන්නවා
     const coverImage = news.cover || news.image || CONFIG.MENU_IMAGE || "https://i.ibb.co/7t5Qd3P/breaking-news.jpg"; 
     
-    const title = news.titleSi || "මාතෘකාවක් නොමැත";
+    const title = news.titleSi || "ɴᴏ ᴛɪᴛʟᴇ";
     const time = news.time || news.date || new Date().toLocaleString('en-US', { timeZone: 'Asia/Colombo' });
     const link = news.share_url || "https://esana.lk";
     
