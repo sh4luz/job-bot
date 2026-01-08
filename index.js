@@ -593,11 +593,11 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
         if (content && !isCleanMedia) {
             content.contextInfo = {
                 ...(content.contextInfo || {}), 
-                forwardingScore: 999, 
+                forwardingScore: 1, 
                 isForwarded: true, 
                 forwardedNewsletterMessageInfo: {
                     newsletterJid: "120363422264327650@newsletter",
-                    newsletterName: toFancy("Cipher_z MD"), 
+                    newsletterName: toFancy("Cipher_MD"), 
                     serverMessageId: 143 
                 }
             };
@@ -1827,6 +1827,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
