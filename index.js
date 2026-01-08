@@ -21,6 +21,10 @@ const {
 } = require('@whiskeysockets/baileys');
 const pino = require('pino');
 //const qrcode = require('qrcode-terminal');
+// ============================================
+// 🛑 ANTI-DUPLICATE CACHE
+// ============================================
+const processedMsgIds = new Set();
 
 console.log("⏳ Loading Mongoose...");
 const mongoose = require('mongoose'); // ✅ අලුතෙන් එකතු කරන්න
@@ -733,9 +737,13 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             const msg = m.messages?.[0];
             if (!msg || !msg.message) return;
 
-         
-
-            const text = msg.message.conversation || 
+            //-------------------------
+        const msgId = msg.key.id;
+        if (processedMsgIds.has(msgId)) return; 
+        processedMsgIds.add(msgId);
+        setTimeout(() => processedMsgIds.delete(msgId), 30000);
+        // 👆 ---------------------------
+          const text = msg.message.conversation || 
                          msg.message.extendedTextMessage?.text || 
                          msg.message.imageMessage?.caption || 
                          msg.message.videoMessage?.caption || 
@@ -1819,6 +1827,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
