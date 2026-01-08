@@ -113,7 +113,9 @@ async function startNewsService(sock) {
 }
 
 // 6. Command Handler
+// 5. Command Handler (Debug Version)
 async function handleNewsCommand(sock, from, text, isOwner, isGroup) {
+    // 1. මූලික පරීක්ෂාව
     if (!text.toLowerCase().startsWith('.news')) return false;
 
     if (!isGroup) {
@@ -121,44 +123,55 @@ async function handleNewsCommand(sock, from, text, isOwner, isGroup) {
         return true;
     }
 
+    // 2. වචන කඩන විදිය (Space අයින් කරලා)
     const args = text.trim().split(/\s+/);
     const action = args[1] ? args[1].toLowerCase() : "";
 
-    // 🧪 TEST COMMAND (Scraping එක්කම ටෙස්ට් කරන්න)
+    // 🔥 DEBUG LINE (මේක ලොග් එකේ වැටෙයි)
+    console.log(`🔍 NEWS DEBUG: Type=[${text}] | Action Detected=[${action}]`);
+
+    // =================================================
+    // 🧪 ACTION: TEST
+    // =================================================
     if (action === 'test') {
-        await sock.sendMessage(from, { text: "🔄 News ꜱᴇᴀʀᴄʜɪɴɢ ᴀɴᴅ ᴏʙᴛᴀɪɴɪɴɢ ᴅᴇᴛᴀɪʟꜱ..." }, { skipContext: true });
-        
         const testNews = await fetchLatestNews();
         if (testNews) {
-            // Test එකටත් Scrape කරනවා
-            const fullDesc = await getFullNewsDetails(testNews.share_url);
-            const msg = createNewsMessage(testNews, fullDesc);
-            
+            const msg = createNewsMessage(testNews);
             await sock.sendMessage(from, msg, { skipContext: true });
         } else {
-            await sock.sendMessage(from, { text: "❌ API Error." });
+            await sock.sendMessage(from, { text: "❌ API Error: News not found." }, { skipContext: true });
         }
-        return true;
+        return true; // ✅ මෙතනින් නවතිනවා (Help එකට යන්නේ නෑ)
     }
 
+    // =================================================
+    // ✅ ACTION: ON
+    // =================================================
     if (action === 'on') {
         await NewsGroup.findOneAndUpdate({ groupId: from }, { enabled: true }, { upsert: true, new: true });
-        await sock.sendMessage(from, { text: "✅ *Auto News Activated!* (Advanced Mode)" }, { skipContext: true });
-        return true;
+        await sock.sendMessage(from, { text: "✅ *Auto News Activated!*" }, { skipContext: true });
+        return true; // ✅ මෙතනින් නවතිනවා
     } 
 
-    else if (action === 'off') {
+    // =================================================
+    // ❌ ACTION: OFF
+    // =================================================
+    if (action === 'off') {
         await NewsGroup.findOneAndUpdate({ groupId: from }, { enabled: false }, { upsert: true, new: true });
         await sock.sendMessage(from, { text: "❌ *Auto News Deactivated!*" }, { skipContext: true });
-        return true;
+        return true; // ✅ මෙතනින් නවතිනවා
     } 
 
-    else {
-        await sock.sendMessage(from, { 
-            text: "⚙️ *Agent Z News System*\n\n🔹 `.news on` - සක්‍රිය කිරීමට\n🔹 `.news off` - අක්‍රිය කිරීමට\n🔹 `.news test` - ටෙස්ට් කිරීමට" 
-        }, { skipContext: true });
-        return true;
-    }
+    // =================================================
+    // ⚙️ ELSE: HELP MENU (වෙන මොනවා හරි ගැහුවොත් විතරයි මේක එන්නේ)
+    // =================================================
+    await sock.sendMessage(from, { 
+        text: "⚙️ *Agent Z News System*\n\n🔹 `.news on` - සක්‍රිය කිරීමට\n🔹 `.news off` - අක්‍රිය කිරීමට\n🔹 `.news test` - ටෙස්ට් කිරීමට" 
+    }, { skipContext: true });
+    
+    return true;
+
+    
 }
 
 module.exports = { startNewsService, handleNewsCommand };
