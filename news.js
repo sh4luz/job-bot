@@ -57,12 +57,12 @@ function createNewsMessage(news, fullDesc) {
     const link = news.share_url || "https://esana.lk";
     
     const caption = `
-📰ɴᴇᴡꜱ-*${title}*
+📰ɴᴇᴡꜱ *${title}*
 
 🕒 *Time:* ${time}
 ──────────────────────
 🔗 *Link:* ${link}
->  ▌║█║▌│║ *𝖢𝗂𝗉𝗁𝖾𝗋 ᴏꜰᴄ*
+        > *ᶜⁱᵖʰᵉʳ ᵒᶠᶜ*
 `.trim();
 
     return { 
