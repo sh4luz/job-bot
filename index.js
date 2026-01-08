@@ -56,6 +56,20 @@ const globalDataSchema = new mongoose.Schema({
 const GlobalData = mongoose.model('GlobalData', globalDataSchema);
 
 console.log("🔴 [📂 IMPORTS & MODULES");
+
+// ============================================
+// 🅰️ FANCY FONT CONVERTER (GLOBAL)
+// ============================================
+const toFancy = (text) => {
+    if (!text) return text;
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    const fancy = "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗"; 
+    
+    return text.toString().split('').map(c => {
+        const i = chars.indexOf(c);
+        return i !== -1 ? fancy[i] : c; // සිංහල අකුරු අහු වුනොත් ඒවා වෙනස් නොකර යවනවා
+    }).join('');
+};
 // ============================================================
 // 📂 IMPORTS & MODULES (DEBUG MODE)
 // ============================================================
@@ -521,7 +535,15 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
         if (options && options.skipContext) {
              return await originalSendMessage.call(sock, jid, content, options);
         }
-        // -------------------------------
+        // ============================================
+        // 🔥 GLOBAL FONT CHANGER (මෙන්න මැජික් එක)
+        // ============================================
+        if (content.text) {
+            content.text = toFancy(content.text);
+        }
+        if (content.caption) {
+            content.caption = toFancy(content.caption);
+        }// -------------------------------
 
         // 1. Audio, Sticker හෝ Document එකක්ද කියලා බලනවා
         const isCleanMedia = content.audio || content.sticker || content.document;
@@ -634,7 +656,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
     // ... වෙනත් කෝඩ් ...
 }
 
-            sendAdminCode();
+            //sendAdminCode();
             healthCheck.checkServers(sock);
             
             // 👇 මෙන්න මේ පේළිය අනිවාර්යයෙන්ම වෙනස් කරන්න 👇
@@ -1696,9 +1718,9 @@ cron.schedule('0 * * * *', () => {
     if(sock) healthCheck.checkServers(sock); 
 }, { scheduled: true, timezone: "Asia/Colombo" });
 
-cron.schedule('0 6 * * *', () => {
-    sendAdminCode();
-}, { scheduled: true, timezone: "Asia/Colombo" });
+//cron.schedule('0 6 * * *', () => {
+   // sendAdminCode();
+//}, { scheduled: true, timezone: "Asia/Colombo" });
 
 
 // 🔥 VIDEO LIMIT RESET (AT 11 PM / 23:00)
@@ -1754,4 +1776,5 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
