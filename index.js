@@ -1773,6 +1773,68 @@ cron.schedule('0 * * * *', () => {
    // sendAdminCode();
 //}, { scheduled: true, timezone: "Asia/Colombo" });
 
+// ============================================================
+            // ⏰ ULTIMATE TIMER LOOP (Runs every 60 seconds automatically)
+            // ============================================================
+            setInterval(async () => {
+                try {
+                    console.log("⏰ [SYSTEM] Checking Auto-Timer for all groups...");
+                    
+                    // 1. ශ්‍රී ලංකා වෙලාව ගන්න
+                    const now = new Date().toLocaleTimeString('en-US', { 
+                        timeZone: 'Asia/Colombo', hour12: false, hour: '2-digit', minute: '2-digit' 
+                    });
+
+                    // 2. ඔයාගේ Database එකෙන් ගෲප්ස් ගන්න
+                    const GroupDB = mongoose.models.GroupDB; 
+                    if (!GroupDB) return;
+
+                    const allGroups = await GroupDB.find({});
+
+                    // 3. හැම ගෲප් එකක්ම චෙක් කරනවා
+                    for (const group of allGroups) {
+                        const settings = group.settings;
+                        if (!settings || !settings.auto_timer) continue; // ටයිමර් නැත්නම් අතාරිනවා
+
+                        const start = settings.timer_start;
+                        const end = settings.timer_end;
+                        const jid = group._id;
+
+                        // වෙලාව හදන්න Logic එක
+                        let shouldBeOpen = false;
+                        if (start < end) {
+                            if (now >= start && now < end) shouldBeOpen = true; 
+                        } else {
+                            if (now >= start || now < end) shouldBeOpen = true; 
+                        }
+
+                        // ක්‍රියාත්මක කිරීම (Force Update)
+                        try {
+                            // ගෲප් එකේ වත්මන් තත්වය ගන්නවා
+                            const meta = await sock.groupMetadata(jid);
+                            const isLocked = meta.announce;
+
+                            if (shouldBeOpen && isLocked) {
+                                // Unlock විය යුතුයි
+                                console.log(`🔓 Unlocking Group: ${jid}`);
+                                await sock.groupSettingUpdate(jid, 'not_announcement');
+                                await sock.sendMessage(jid, { text: "🔓 *Auto-Timer:* " });
+                            } 
+                            else if (!shouldBeOpen && !isLocked) {
+                                // Lock විය යුතුයි
+                                console.log(`🔒 Locking Group: ${jid}`);
+                                await sock.groupSettingUpdate(jid, 'announcement');
+                                await sock.sendMessage(jid, { text: "🔒 *Auto-Timer:* " });
+                            }
+                        } catch (err) {
+                            // බොට් ඇඩ්මින් නැත්නම් හෝ ගෲප් එක අයින් වෙලා නම් එරර් එයි. ගණන් ගන්න එපා.
+                            // console.log(`Skipping ${jid}: ${err.message}`);
+                        }
+                    }
+                } catch (e) {
+                    console.log("Timer Loop Error:", e);
+                }
+            }, 60 * 1000); // 1000ms * 60 = තත්පර 60 කට වරක් දුවනවා
 
 // 🔥 VIDEO LIMIT RESET (AT 11 PM / 23:00)
 cron.schedule('0 23 * * *', () => { 
@@ -1827,6 +1889,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
