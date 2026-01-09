@@ -29,7 +29,7 @@ const process = require('process');
 const { performance } = require('perf_hooks')
 console.log("⏳ Loading news_logic...");
 const newsBot = require('./news.js'); // 👈 අලුත් පේළිය
-
+const fs = require('fs');
 // ============================================================
 // 💾 MONGODB SCHEMAS (අලුතින් එකතු කළ කොටස)
 // ============================================================
@@ -2151,6 +2151,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
