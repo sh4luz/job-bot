@@ -5,6 +5,29 @@ const Media = require('./media_logic');
 const yts = require('yt-search'); 
 const axios = require('axios');
 const mongoose = require('mongoose');
+const { exec } = require("child_process"); // FFmpeg run කරන්න ඕන කෑල්ල
+const { downloadMediaMessage } = require('@whiskeysockets/baileys');
+
+// ============================================================
+// 📂 LOCAL FILE STORAGE (SIMPLE AFK SYSTEM)
+// ============================================================
+const AFK_FILE_PATH = path.join(__dirname, 'afk_db.json');
+
+// ෆයිල් එක කියවලා ඩේටා ගන්නවා (Load Data)
+let LOCAL_AFK_DB = {};
+if (fs.existsSync(AFK_FILE_PATH)) {
+    try {
+        LOCAL_AFK_DB = JSON.parse(fs.readFileSync(AFK_FILE_PATH));
+    } catch (e) {
+        LOCAL_AFK_DB = {};
+    }
+}
+
+// ඩේටා සේව් කරන ෆන්ෂන් එක (Save Data)
+const saveLocalAfk = () => {
+    fs.writeFileSync(AFK_FILE_PATH, JSON.stringify(LOCAL_AFK_DB, null, 2));
+};
+
 // ============================================================
 // 📂 SYSTEM CONFIGURATION & ASSETS
 // ============================================================
@@ -12,11 +35,14 @@ const GROUPS_DIR = CONFIG.FILES.groupsDir;
 const GLOBAL_SETTINGS_FILE = CONFIG.FILES.settings;
 const BAD_WORDS_FILE = CONFIG.FILES.badWords;
 
+
 // 🖼️ DEFAULT IMAGE (Ensure 'assets/default.jpg' exists in your bot root)
 const DEFAULT_IMG_PATH = path.join(__dirname, 'assets', 'default.jpg'); 
 
 // 🧠 RUNTIME MEMORY (Volatile)
 let ACTIVE_MATH_GAMES = {}; 
+// බොට්ගේ මතකය (Timer එක Spam නොවී තියාගන්න)
+let TIMER_CACHE = {};
 
 // Ensure Database Directory Exists
 if (!fs.existsSync(GROUPS_DIR)) fs.mkdirSync(GROUPS_DIR, { recursive: true });
@@ -53,33 +79,32 @@ const groupSchema = new mongoose.Schema({
 // Model එක කලින් හැදිලා නැත්නම් විතරක් හදනවා
 const GroupDB = mongoose.models.GroupDB || mongoose.model('GroupDB', groupSchema);
 
-// ============================================================
-// 🛠️ DATABASE MANAGEMENT (READ/WRITE)
-// ============================================================
+
 // ============================================================
 // 🛠️ NEW MONGODB FUNCTIONS (ASYNC)
 // ============================================================
 async function getGroupData(jid) {
-    // 1. Database එකෙන් දත්ත ඉල්ලනවා
-    let data = await GroupDB.findById(jid);
+
+    let data = await GroupDB.findById(jid).lean(); 
     
     if (!data) {
-        // 2. දත්ත නැත්නම් (අලුත් ගෲප් එකක් නම්) අලුතින් හදනවා
         const defaultData = {
             _id: jid,
-            isBotLocked: true, // 🔥 මුලින්ම ලොක් වෙලා එන්නේ
+            isBotLocked: true, 
             settings: {
                 antilink: false, antibadword: false, antifake: false, 
                 antiviewonce: false, antighost: true,
                 autotiktok: true, autofb: true, autospotify: true, autoplaylist: false,
                 welcome_sys: false, games_sys: false, rank_sys: false, extras_sys: false,
                 welcome_msg: "Welcome to the community!", 
-                bye_msg: "Goodbye!"
+                bye_msg: "Goodbye!",
+                auto_timer: false,   
+                timer_start: "06:00", 
+                timer_end: "22:00"    
             },
             members: {}, afk_users: {}, 
             smart_stats: { mood_score: { anger: 0, happy: 50, spam: 0 } }
         };
-        // MongoDB එකේ සේව් කරනවා
         await GroupDB.create(defaultData);
         return defaultData;
     }
@@ -87,9 +112,11 @@ async function getGroupData(jid) {
 }
 
 async function updateGroupData(jid, data) {
-    // තියෙන දත්ත අප්ඩේට් කරනවා
-    await GroupDB.findByIdAndUpdate(jid, data, { upsert: true });
+    // 🔥 FIX: findOneReplace වෙනුවට replaceOne පාවිච්චි කරමු.
+    // මේකෙන් පරණ ඩේටා ඔක්කොම අයින් වෙලා, අලුත් එක විතරක් ඉතුරු වෙනවා (Loop එක නවතී).
+    await GroupDB.replaceOne({ _id: jid }, data, { upsert: true });
 }
+
 // ============================================================
 // 👋 EVENT HANDLER: WELCOME & GOODBYE (PREMIUM ENGLISH)
 // ============================================================
@@ -174,15 +201,20 @@ It's sad to see you go. Best of luck on your journey!
 async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     if (!from.endsWith('@g.us')) return; 
 
-    // 1. Global Settings & Bad Words ඩේටාබේස් එකෙන් ගන්නවා
+    // 1. Global Settings & Bad Words (Database Fix)
     const gData = await GlobalData.findById("bot_master_data");
-    const GLOBAL_SETTINGS = gData?.settings || { tiktok: true, fb: true, media: true }; 
+    
+    // 👇 Playlist Fix: පරණ Database එකක් වුනත් වැඩ කරන්න බලෙන්ම හදනවා
+    let GLOBAL_SETTINGS = gData?.settings || {};
+    if (GLOBAL_SETTINGS.g_playlist === undefined) GLOBAL_SETTINGS.g_playlist = true;
+    if (GLOBAL_SETTINGS.media === undefined) GLOBAL_SETTINGS.media = true;
+
     const BAD_WORDS = gData?.badWords || [];
 
     let db = await getGroupData(from); 
     let settings = db.settings; 
     let saveNeeded = false;
-
+    
     // 2. Participants විස්තර ගන්නවා (Admin කවුද බලන්න)
     let participants = [];
     try { participants = (await sock.groupMetadata(from)).participants; } catch(e) {}
@@ -191,7 +223,7 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     const isSenderAdmin = isOwner || participants.some(p => p.id.includes(senderNum) && (p.admin === 'admin' || p.admin === 'superadmin'));
     const botNum = sock.user.id.split(':')[0];
     const isBotAdmin = participants.some(p => p.id.includes(botNum) && (p.admin === 'admin' || p.admin === 'superadmin'));
-    
+
    // ============================================================
     // 🔒 3. ADMIN GATEKEEPER (DUAL CHECK - JID & LID)
     // ============================================================
@@ -226,7 +258,50 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
         text.includes("@" + botNumber) || 
         text.includes("@" + botLidNumber)
     );
+    // ============================================================
+    // 💤 SIMPLE AFK SYSTEM (LOGIC PART)
+    // ============================================================
+    
+    // 1. Welcome Back (AFK ඉවත් කිරීම)
+    // මේක Lock එකට කලින් දුවන්න ඕනේ.
+    const isAfkCmdCheck = text.toLowerCase().startsWith('.afk') || text.toLowerCase().startsWith('.setafk');
 
+    // ලිස්ට් එකේ ඉන්න කෙනෙක් නම්, සහ මේ ගහන්නේ .afk කමාන්ඩ් එක නෙවෙයි නම් විතරක් අයින් කරනවා
+    if (LOCAL_AFK_DB[sender] && !isAfkCmdCheck) {
+        delete LOCAL_AFK_DB[sender];
+        saveLocalAfk(); // Save Changes
+        
+        await sock.sendMessage(from, { 
+            text: `👋 *Welcome Back* @${senderNum}!\n✅ AFK Removed.`, 
+            mentions: [sender] 
+        }, { quoted: msg });
+    }
+
+    // 2. Mention Alert (කවුරු හරි AFK කෙනෙක්ව ටැග් කළොත්)
+    if (mentions.length > 0) {
+        for (let m of mentions) {
+            if (LOCAL_AFK_DB[m]) {
+                const info = LOCAL_AFK_DB[m];
+                const afkTime = new Date(info.time).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+                const senderName = msg.pushName || senderNum;
+
+                // A. Group Reply
+                await sock.sendMessage(from, { 
+                    text: `🤫 *Shh!* @${m.split('@')[0]} is currently AFK.\n📝 Reason: ${info.reason}\n⏰ Since: ${afkTime}`, 
+                    mentions: [m] 
+                }, { quoted: msg });
+
+                // B. Inbox Alert (DM) - රහසින් කියනවා
+                try {
+                    let groupSubject = "Unknown Group";
+                    try { const gMeta = await sock.groupMetadata(from); groupSubject = gMeta.subject; } catch(e) {}
+
+                    const alertMsg = `🔔 *YOU WERE MENTIONED!* \n👤 *By:* ${senderName}\n🏠 *Group:* ${groupSubject}\n📝 *Message:* "${text.substring(0, 100)}..."\n_Reason: You are AFK_`;
+                    await sock.sendMessage(m, { text: alertMsg });
+                } catch (err) {}
+            }
+        }
+    }
     // ============================================================
     // 🔓 UNLOCK LOGIC
     // ============================================================
@@ -244,7 +319,6 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
         }
         return; 
     }
-
     // ============================================================
     // 🔒 LOCK LOGIC
     // ============================================================
@@ -256,40 +330,6 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
             return;
         }
     }
- 
-
-    // ============================================================
-    // 🧠 1. MATH GAME ANSWER VALIDATION
-    // ============================================================
-    if (ACTIVE_MATH_GAMES[from]) {
-        let answer = parseInt(text.trim());
-        if (!isNaN(answer) && answer === ACTIVE_MATH_GAMES[from].answer) {
-            const duration = ((Date.now() - ACTIVE_MATH_GAMES[from].time) / 1000).toFixed(1);
-            await sock.sendMessage(from, { text: `✅ *Correct Answer!* 🧠\n🏆 Winner: @${senderNum}\n⏱️ Time: ${duration}s`, mentions: [sender] }, { quoted: msg });
-            delete ACTIVE_MATH_GAMES[from];
-            return; 
-        }
-    }
-
-    // ============================================================
-    // 💤 2. AFK SYSTEM (AUTO-REPLY & RESTORE)
-    // ============================================================
-    // A. User returns (Speaks) -> Remove AFK
-    if (db.afk_users && db.afk_users[sender]) {
-        delete db.afk_users[sender];
-        saveNeeded = true;
-        await sock.sendMessage(from, { text: `👋 *Welcome Back* @${senderNum}!\nAFK status removed.`, mentions: [sender] }, { quoted: msg });
-    }
-    // B. Someone tags AFK user -> Notify
-    if (mentions.length > 0 && db.afk_users) {
-        for (let m of mentions) {
-            if (db.afk_users[m]) {
-                const info = db.afk_users[m];
-                await sock.sendMessage(from, { text: `🤫 *Shh!* @${m.split('@')[0]} is currently AFK.\n📝 Reason: ${info.reason}\n⏰ Since: ${new Date(info.time).toLocaleTimeString()}`, mentions: [m] }, { quoted: msg });
-            }
-        }
-    }
-
     // ============================================================
     // 🛡️ 3. SECURITY & AUTOMATION
     // ============================================================
@@ -358,33 +398,60 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     }
 
     // ============================================================
-    // 🔗 4. AUTO MEDIA DOWNLOADERS
+    // 🔗 4. AUTO MEDIA DOWNLOADERS (DEBUG MODE 🛠️)
     // ============================================================
     if (!text.startsWith('.')) {
+        // [DEBUG] ලින්ක් එක බොට්ට පේනවද බලන්න
+        console.log(`🔍 [MEDIA DEBUG] Message: ${text.substring(0, 50)}...`);
+        console.log(`⚙️ [SETTINGS CHECK] Media=${GLOBAL_SETTINGS.media} | PlaylistGlobal=${GLOBAL_SETTINGS.g_playlist} | GroupAuto=${settings.autoplaylist}`);
+
         if (GLOBAL_SETTINGS.media) {
-            // TikTok
-            if (settings.autotiktok && GLOBAL_SETTINGS.tiktok && text.includes('tiktok.com')) await Media.downloadTikTok(text, sock, from);
-            // Facebook
-            if (settings.autofb && GLOBAL_SETTINGS.fb && (text.includes('facebook.com') || text.includes('fb.watch'))) await Media.downloadFB(text, sock, from);
-            // Spotify
-            if (settings.autospotify && GLOBAL_SETTINGS.spotify && (text.includes('spotify.com') || text.includes('spotify.link'))) await Media.downloadSpotify(text, sock, from);
             
-            // YouTube Playlist (Auto-Loop)
-            if (settings.autoplaylist && GLOBAL_SETTINGS.g_playlist && text.includes('youtube.com/playlist')) {
-                 await sock.sendMessage(from, { text: "🔄 *Playlist Detected:* Processing songs..." });
-                 try {
-                     let listId = text.match(/[?&]list=([^#\&\?]+)/)?.[1];
-                     if(listId) {
-                         // Fetch playlist items (Limit to 10 for safety)
-                         const vids = (await yts({ listId: listId })).videos.slice(0, 10);
-                         for(let v of vids) {
-                             await Media.handleSong(sock, from, `.ss https://youtu.be/${v.videoId}`);
-                             await new Promise(r => setTimeout(r, 15000)); // 15s delay between songs
+            // 1. YouTube Playlist Detection
+            if (text.includes('youtube.com/playlist')) {
+                 console.log("✅ [MEDIA DEBUG] Playlist Link Identified!");
+
+                 if (settings.autoplaylist && GLOBAL_SETTINGS.g_playlist) {
+                     console.log("🚀 [MEDIA DEBUG] Starting Playlist Download...");
+                     
+                     await sock.sendMessage(from, { text: "🔄 *Playlist Detected:* Processing songs..." });
+                     
+                     try {
+                         let listId = text.match(/[?&]list=([^#\&\?]+)/)?.[1];
+                         console.log(`🆔 [MEDIA DEBUG] List ID: ${listId}`);
+                         
+                         if(listId) {
+                             const search = await yts({ listId: listId });
+                             if (!search || !search.videos) {
+                                 console.log("❌ [MEDIA DEBUG] No videos found in playlist.");
+                                 return;
+                             }
+                             
+                             const vids = search.videos.slice(0, 10); // පලවෙනි සින්දු 10
+                             console.log(`🎵 [MEDIA DEBUG] Found ${vids.length} songs.`);
+
+                             for(let v of vids) {
+                                 console.log(`⬇️ [MEDIA DEBUG] Queuing: ${v.title}`);
+                                 await Media.handleSong(sock, from, `.ss https://youtu.be/${v.videoId}`);
+                                 await new Promise(r => setTimeout(r, 15000)); 
+                             }
+                             await sock.sendMessage(from, { text: "✅ Playlist Download Complete." });
+                         } else {
+                             console.log("❌ [MEDIA DEBUG] Could not extract List ID.");
                          }
-                         await sock.sendMessage(from, { text: "✅ Playlist Download Complete." });
+                     } catch(e) {
+                         console.log("💥 [MEDIA DEBUG] Playlist Error:", e);
                      }
-                 } catch(e) {}
+
+                 } else {
+                     console.log("⚠️ [MEDIA DEBUG] Feature Disabled! (Check Group or Global Settings)");
+                 }
             }
+
+            // Other Downloaders (TikTok, FB etc. - Keep them simple)
+            if (settings.autotiktok && GLOBAL_SETTINGS.tiktok && text.includes('tiktok.com')) await Media.downloadTikTok(text, sock, from);
+            if (settings.autofb && GLOBAL_SETTINGS.fb && (text.includes('facebook.com') || text.includes('fb.watch'))) await Media.downloadFB(text, sock, from);
+            if (settings.autospotify && GLOBAL_SETTINGS.spotify && (text.includes('spotify.com') || text.includes('spotify.link'))) await Media.downloadSpotify(text, sock, from);
         }
         return;
     }
@@ -450,9 +517,36 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     };
     
     const cmd = cmdMap[rawCmd] || rawCmd;
+    // ---------------------------------------------------
+    // ⏰ AUTO TIMER COMMANDS (ADMIN ONLY)
+    // ---------------------------------------------------
+    if (cmd === '.auto') {
+        if (!isSenderAdmin) return sock.sendMessage(from, { text: "🚫 Admins Only!" });
+        
+        let times = argText.split(','); // Input: 7.30,22
+        if (times.length !== 2) return sock.sendMessage(from, { text: "⚠️ Example: .auto 7.30,22.00" });
+
+        let start = parseTime(times[0]);
+        let end = parseTime(times[1]);
+
+        if (!start || !end) return sock.sendMessage(from, { text: "❌ Invalid Time!" });
+
+        settings.timer_start = start;
+        settings.timer_end = end;
+        settings.auto_timer = true;
+        saveNeeded = true; // Database Save
+
+        await sock.sendMessage(from, { text: `⏰ *Timer Set!* (Active)\n🟢 Start: ${start}\n🔴 End: ${end}` });
+    }
+
+    if (cmd === '.timer') {
+        if (!isSenderAdmin) return sock.sendMessage(from, { text: "🚫 Admins Only!" });
+        if (args[0] === 'on') { settings.auto_timer = true; saveNeeded = true; await sock.sendMessage(from, { text: "⏰ Timer ON" }); }
+        else if (args[0] === 'off') { settings.auto_timer = false; saveNeeded = true; await sock.sendMessage(from, { text: "⏰ Timer OFF" }); }
+    }
 
     // ---------------------------------------------------
-    // 🔥 MODERN ADMIN PANEL (Redesigned & Professional)
+    // 🔥 MODERN ADMIN PANEL (Updated with New Features)
     // ---------------------------------------------------
     if (cmd === '.panel') {
         if (!isSenderAdmin) return sock.sendMessage(from, { text: "🚫 *Access Denied:* Admins Only." });
@@ -460,36 +554,31 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
         const s = (v) => v ? '🟢' : '🔴'; // Status Indicators
         
         const menuText = `
-┏━━━〔 🛡️ 𝐀𝐃𝐌𝐈𝐍 𝐂𝐎𝐍𝐒𝐎𝐋𝐄  〕━━━┓
+┏━━━〔 🛡️ 𝐆𝐑𝐎𝐔𝐏 𝐂𝐎𝐍𝐓𝐑𝐎𝐋 〕━━━┓
 ┃
 ┃ 👮 *Admin:* @${senderNum}
 ┃ 🏠 *Group:* ${from.split('@')[0]}
-┃ 📡 *System:* Online
 ┃
-┣━━ ⚙️ *SYSTEM CONTROL* ━━━━━┫
+┣━━ ⚙️ *SYSTEM SETTINGS* ━━━━━┫
 ┃
-┃ ${s(settings.welcome_sys)} Welcome    ${s(settings.games_sys)} Games
-┃ ${s(settings.rank_sys)} Rank       ${s(settings.extras_sys)} Tools
+┃ ${s(settings.welcome_sys)} Welcome    
+┃ ${s(settings.rank_sys)} Rank       
+┃ ${s(settings.games_sys)} Games
+┃ ${s(settings.auto_timer)} Auto-Timer
 ┃
 ┣━━ 🔒 *SECURITY PROTOCOLS* ━━┫
 ┃
 ┃ ${s(settings.antilink)} Anti-Link
 ┃ ${s(settings.antibadword)} Bad-Word
 ┃ ${s(settings.antifake)} Anti-Fake
-┃ ${s(settings.antiviewonce)} Anti-ViewOnce
 ┃ ${s(settings.antighost)} Anti-Spam
 ┃
-┣━━ 🎵 *MEDIA AUTOMATION* ━━━━┫
+┣━━ ⚡ *COMMAND CENTER* ━━━━━━┫
 ┃
-┃ ${s(settings.autotiktok)} TikTok     ${s(settings.autofb)} FB
-┃ ${s(settings.autospotify)} Spotify    ${s(settings.autoplaylist)} Playlist
-┃
-┣━━ ⚡ *MANAGEMENT TOOLS* ━━━━┫
-┃
-┃ 👤 .k .a .p .d (Manage Users)
-┃ 🔒 .mt .umt (Lock/Unlock)
-┃ 📢 .h .tagall (Announce)
-┃ 🗑️ .del (Clean)
+┃ 👥 *Users:* .kick .add .promote .demote
+┃ 🔒 *Chat:* .mute .unmute .lock .unlock
+┃ 📢 *Notify:* .hidetag .tagall
+┃ ⏰ *Timer:* .auto [start],[end]
 ┃  
 ┗━━━━━━━━━━━━━━━━━━━━━━┛
 > 📢 *Official Channel:* ${CONFIG.CHANNEL_LINK}
@@ -510,33 +599,31 @@ _Type any command above to toggle or execute._
     // ---------------------------------------------------
     // 🌍 PUBLIC COMMANDS
     // ---------------------------------------------------
-    if (cmd === '.google') {
-        if (!argText) return sock.sendMessage(from, { text: "🔎 Please enter a search term." });
-        await sock.sendMessage(from, { text: `🔎 *Google Search:* ${argText}\n🔗 https://www.google.com/search?q=${args.join("+")}` });
-    }
+   
     if (cmd === '.ss') await Media.handleSong(sock, from, text);
     if (cmd === '.weather') await Media.handleWeather(sock, from, text);
-    if (cmd === '.ping') await sock.sendMessage(from, { text: `Pong! ⚡\nLatency: ${Date.now() - msg.messageTimestamp * 1000}ms` });
     
-    if (cmd === '.sticker') await sock.sendMessage(from, { text: "♻️ *Sticker:* Reply to an image to convert." });
 
-    if (cmd === '.setafk') {
-        if (!db.afk_users) db.afk_users = {};
-        db.afk_users[sender] = { reason: argText || "Busy", time: Date.now() };
-        saveNeeded = true;
-        await sock.sendMessage(from, { text: `💤 *AFK Mode Activated!*` });
+     // ============================================================
+    // 💤 SET AFK COMMAND (COMMAND PART)
+    // ============================================================
+    if (cmd === '.setafk' || cmd === '.afk') {
+        const reason = argText || "Busy";
+        
+        // 1. ෆයිල් සිස්ටම් එකට දානවා (නම්බර් එකයි, ගෲප් එකයි, වෙලාවයි)
+        LOCAL_AFK_DB[sender] = {
+            reason: reason,
+            time: Date.now(),
+            fromGroup: from 
+        };
+        saveLocalAfk(); // ෆයිල් එක Save කරනවා
+
+        // 2. මැසේජ් එක යවනවා
+        await sock.sendMessage(from, { 
+            text: `💤 *AFK Activated!*\n📝 Reason: ${reason}\n\n_I will notify you in Inbox if someone tags you._` 
+        });
     }
-
-    if (cmd === '.define') {
-        try {
-            const res = await axios.get(`https://api.dictionaryapi.dev/api/v2/entries/en/${args[0]}`);
-            const def = res.data[0].meanings[0].definitions[0].definition;
-            await sock.sendMessage(from, { text: `📚 *Dictionary:*\nWord: ${args[0]}\nDefinition: ${def}` });
-        } catch {
-            await sock.sendMessage(from, { text: "❌ Word not found in dictionary." });
-        }
-    }
-
+    
     // ---------------------------------------------------
     // 🎮 GAMES & FUN
     // ---------------------------------------------------
@@ -595,8 +682,8 @@ _Type any command above to toggle or execute._
         if (cmd === '.promote') await doAct("promote", mentions);
         if (cmd === '.demote') await doAct("demote", mentions);
         
-        if (cmd === '.mute') { await sock.groupSettingUpdate(from, 'announcement'); await sock.sendMessage(from, { text: "🔒 *Group Muted* (Admins Only)" }); }
-        if (cmd === '.unmute') { await sock.groupSettingUpdate(from, 'not_announcement'); await sock.sendMessage(from, { text: "🔓 *Group Unmuted* (Open)" }); }
+        if (cmd === '.mute') { await sock.groupSettingUpdate(from, 'announcement'); await sock.sendMessage(from, { text: "🔒" }); }
+        if (cmd === '.unmute') { await sock.groupSettingUpdate(from, 'not_announcement'); await sock.sendMessage(from, { text: "🔓" }); }
         
         if (cmd === '.hidetag') await sock.sendMessage(from, { text: argText || "📢 *Attention!*", mentions: participants.map(p=>p.id) });
         if (cmd === '.tagall') {
@@ -631,6 +718,17 @@ _Type any command above to toggle or execute._
     }
 
     if (saveNeeded) await updateGroupData(from, db);
+}
+// 🕒 Helper Function: වෙලාව හරියට හදාගන්න (Time Parser)
+function parseTime(input) {
+    if (!input) return null;
+    let clean = input.trim().replace('.', ':');
+    let parts = clean.split(':');
+    let h = parseInt(parts[0]);
+    let m = parts[1] ? parseInt(parts[1]) : 0;
+    if (isNaN(h) || h < 0 || h > 23) return null;
+    if (isNaN(m) || m < 0 || m > 59) return null;
+    return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
 }
 
 module.exports = { handleGroupLogic, handleGroupEvent };
