@@ -1,15 +1,4 @@
-console.log("🚀 BOT STARTING...");
-console.log("📂 Checking for config.js file...");
 
-const fs = require('fs');
-if (fs.existsSync('./config.js')) {
-    console.log("✅ config.js FILE FOUND inside Koyeb!");
-    const conf = require('./config');
-    console.log("🔍 Testing MongoDB URL from File:", conf.MONGO_URL ? "URL Found" : "URL Empty");
-} else {
-    console.log("❌ config.js FILE IS MISSING inside Koyeb!");
-    console.log("💡 Solution: Add variables to Koyeb Settings.");
-}
 
 
 const { 
@@ -2162,6 +2151,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
