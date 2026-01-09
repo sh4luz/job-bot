@@ -8,7 +8,7 @@ const CONFIG = require('./config');
 console.log("🔹 [DEBUG] Media Logic: Config loaded.");
 
 console.log("🔹 [DEBUG] Media Logic: Loading Logger...");
-//const Logger = require('./logger');
+const Logger = require('./logger');
 console.log("🔹 [DEBUG] Media Logic: Logger bypassed.");
 
 // ============================================================
@@ -500,18 +500,19 @@ async function handleVideo(sock, from, text, isOwner) {
 // 📱 3. TIKTOK DOWNLOADER (FIXED)
 // ============================================================
 async function downloadTikTok(url, sock, from) {
+    // 1. මුලින්ම Checking මැසේජ් එක දානවා
     const initMsg = await sock.sendMessage(from, { text: "⬇️ TikTok: Checking Cache..." });
 
     try {
         const tikUrl = url.match(/https?:\/\/[^\s]+/)?.[0];
         if(!tikUrl) return;
 
-        // Save Path
+        // Save Path හදාගැනීම
         const id = tikUrl.split('/').pop().split('?')[0] || Date.now();
         const fileName = `tiktok_${id}.mp4`;
         const filePath = path.join(CONFIG.FILES.videoCacheDir, fileName);
 
-        // Check Cache
+        // Check Cache (කලින් බාපු එකක්ද?)
         if(isValidFile(filePath)) {
              await sock.sendMessage(from, { text: "⬇️ Found in Cache! Uploading...", edit: initMsg.key });
              await sock.sendMessage(from, { video: { url: filePath }, caption: `🎥 TikTok (Cached)${CONFIG.FOOTER}`, mimetype: 'video/mp4' });
@@ -520,8 +521,8 @@ async function downloadTikTok(url, sock, from) {
 
         await sock.sendMessage(from, { text: "⬇️ TikTok Found\n⏳ Calculating Time...\nConnecting to Servers...", edit: initMsg.key });
         
-        // 🔥 100 EXPLICIT SERVER LINES
-        const providers = [
+        // 🔥 FIX 1: නම 'apis' ලෙස වෙනස් කළා (Loop එකට ගැලපෙන්න)
+        const apis = [
             // --- Set 1 ---
             async () => (await axios.post('https://www.tikwm.com/api/', { url: tikUrl })).data.data?.play,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/tiktok?url=${tikUrl}`)).data.data?.play,
@@ -633,13 +634,14 @@ async function downloadTikTok(url, sock, from) {
         ];
         let success = false;
         
-        // Loop through 'apis'
-        // downloadTikTok එකේ Loop එක:
+       // Loop through 'apis'
         for (let i = 0; i < apis.length; i++) {
             try {
+                console.log(`🔄 Trying Server ${i+1}...`);
                 const videoUrl = await apis[i]();
                 
                 if (videoUrl) {
+                    // Download Helper Function එක
                     await downloadWithProgress(videoUrl, filePath, sock, from, initMsg, "TikTok Video");
                     
                     if (isValidFile(filePath)) {
@@ -652,22 +654,23 @@ async function downloadTikTok(url, sock, from) {
                             console.log("⚠️ TikTok Send Error:", sendErr.message);
                         }
 
-                        break; // 🛑 Loop එක කඩනවා
+                        break; // 🛑 හරි ගියොත් Loop එක නවත්වනවා
                     }
                 }
-            } catch (e) {}
-        
-            
+            } catch (e) {
+                // එක Server එකක් වැඩ නැත්නම් අනිත් එකට යනවා
+                // console.log("Server Fail, Trying Next...");
+            }
         }
 
         if(!success) await sock.sendMessage(from, { text: "❌ TikTok Failed (All Servers Busy).", edit: initMsg.key });
 
     } catch(e) { 
-        Logger.log("TikTok Error: " + e.message); 
+        // 🔥 FIX 2: Logger වෙනුවට console.log දැම්මා
+        console.log("TikTok Error: " + e.message); 
         await sock.sendMessage(from, { text: "❌ Error: " + e.message, edit: initMsg.key });
     }
 }
-
 // ============================================================
 // 📘 4. FB DOWNLOADER (FIXED VARIABLES)
 // ============================================================
@@ -1021,3 +1024,4 @@ async function handleWeather(sock, from, text) {
 }
 
 module.exports = { handleSong, handleVideo, downloadTikTok, downloadSpotify, handleWeather, downloadFB };
+
