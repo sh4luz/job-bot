@@ -1930,7 +1930,7 @@ ${CONFIG.FOOTER}
                 const hiddenLink = text.trim(); 
                 
                 return await sock.sendMessage(from, { 
-                    text: `> 🎥︎ *YouTube Detected!*\n>\n> 👇 *Reply with a format:*\n>\n> 🎵︎ *SONG* - For Audio\n> 🎬︎ *VIDEO* - For Video\n>\n> 🔗︎ _Link: ${hiddenLink}_`
+                    text: `> 🎥︎ *YouTube Detected!*\n>\n> 👇 *Reply with a format:*\n>\n> 🎵︎ *SONG* - For Audio\n> 🎬︎ *VIDEO* - For Video\n>\n> 🔗︎ _Link: ${hiddenLink}_`,
                     contextInfo: {
                         externalAdReply: {
                             title: "Select Format",
@@ -2255,6 +2255,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
