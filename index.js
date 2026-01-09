@@ -1534,6 +1534,225 @@ ${CONFIG.FOOTER}
         // 🚀 QUEUE TASKS (ALL FEATURES UNLOCKED - NO GROUP LIMITS)
         // ============================================================
         const queueTask = async () => {
+            
+            // 1. Command Parsing (හැම එකටම පොදුයි)
+            const parts = text.trim().split(' ');
+            const cmd = parts[0].toLowerCase();  // ✅ අපි පාවිච්චි කරන්නේ 'cmd' විතරයි
+            const args = parts.slice(1);
+            const argText = args.join(" ");
+
+            // 🔎 GOOGLE SEARCH
+            if (cmd === '.google') {
+                if (!argText) return await sock.sendMessage(from, { text: "🔎 Please enter a search term." });
+                await sock.sendMessage(from, { text: `🔎 *Google Search:* ${argText}\n🔗 https://www.google.com/search?q=${args.join("+")}` });
+            }
+
+            // ⚡ PING
+            if (cmd === '.ping') {
+                await sock.sendMessage(from, { text: `Pong! ⚡\nLatency: ${Date.now() - msg.messageTimestamp * 1000}ms` });
+            }
+
+            // 📱 QR CODE GENERATOR
+            if (cmd === '.qr') {
+                if (!argText) return await sock.sendMessage(from, { text: "⚠️ Text එකක් දෙන්න!\nExample: .qr Hello" });
+                await sock.sendMessage(from, { 
+                    image: { url: `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(argText)}` }, 
+                    caption: "✅ QR Code Generated!" 
+                });
+            }
+
+            // 🗣️ TEXT-TO-SPEECH (TTS)
+            if (cmd === '.tts') {
+                if (!argText) return await sock.sendMessage(from, { text: "⚠️ Example: .tts Hello / .tts si මම එනවා" });
+
+                let lang = 'si'; 
+                let textData = argText;
+
+                if (args[0].length === 2) {
+                    lang = args[0];
+                    textData = args.slice(1).join(' ');
+                }
+                
+                const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${lang}&q=${encodeURIComponent(textData)}`;
+                await sock.sendMessage(from, { audio: { url: ttsUrl }, mimetype: 'audio/mp4', ptt: true });
+            }
+          
+
+            // 🎧 AUDIO FILTERS (LEVEL 4: PRESET PROFILES 🎛️)
+            let filters = {
+                // Simple Filters
+                '.blown': '-af acrusher=.1:1:64:0:log',
+                '.deep': '-af asetrate=44100*0.75,aresample=44100,atempo=1/0.75',
+                '.nightcore': '-filter:a asetrate=44100*1.25,aresample=44100',
+                '.slow': '-filter:a asetrate=44100*0.8,aresample=44100',
+                '.reverse': '-filter_complex "areverse"',
+                '.robot': '-filter_complex "afftfilt=real=\'hypot(re,im)*sin(0)\':imag=\'hypot(re,im)*cos(0)\':win_size=512:overlap=0.75"'
+            };
+
+            let selectedFilter = filters[cmd];
+            let replyText = "🎧 Processing Audio...";
+
+            // 🔥 INTELLIGENT BASS ENGINE
+            if (cmd === '.bass') {
+                const type = args[0]?.toLowerCase() || 'std'; // Default to Standard
+                const valStr = args[1] || args[0]; // If type is skipped, use arg 0 as level
+                let level = parseInt(valStr);
+
+                // If user only typed ".bass 50" (treat as standard)
+                if (!isNaN(parseInt(args[0])) && !args[1]) {
+                    level = parseInt(args[0]);
+                }
+                
+                if (isNaN(level)) level = 20; // Default Level
+                if (level > 100) level = 100; // Safety Limit
+
+                // 🎚️ PRESET DEFINITIONS (PC STUDIO MODE: MULTIBAND PROCESSING 🖥️)
+                const presets = {
+                    // 1. STUDIO MASTER (The Best Quality) 🏆
+                    // මේකෙන් සින්දුව දෙකට කඩනවා. Bass එකට විතරක් ඉෆෙක්ට් දාලා, වචන (Highs) බේරගන්නවා.
+                    // [b] = Bass (Lowpass 100Hz) -> Harmonics + Boost
+                    // [t] = Treble (Highpass 100Hz) -> Original Clean
+                    'std': `-filter_complex "asplit=2[b][t];[b]lowpass=f=100,asubboost=dry=0.6:wet=0.8,bass=g=${level}:f=60:w=0.5[bass_out];[t]highpass=f=100[treble_out];[bass_out][treble_out]amix=inputs=2:duration=first,volume=2dB"`,
+                    
+                    // 2. EDM / CLUB (Aggressive Multiband) 🥁
+                    // මෙතන Bass එක තව ටිකක් තද කරනවා (Compressor Effect Simulation)
+                    'edm': `-filter_complex "asplit=2[b][t];[b]lowpass=f=120,asubboost=dry=0.5:wet=1.0,bass=g=${level}:f=80:w=0.6,equalizer=f=60:width_type=h:width=50:g=5[bass_out];[t]highpass=f=120[treble_out];[bass_out][treble_out]amix=inputs=2:duration=first,volume=3dB"`,
+
+                    // 3. PURE SUB (Cinema/Car Setup) 🚗
+                    // වචන (Highs) පොඩ්ඩක් අඩු කරලා, Bass එක මතු කරනවා.
+                    'car': `-filter_complex "asplit=2[b][t];[b]lowpass=f=80,asubboost=dry=0.5:wet=1.0,bass=g=${level}:f=50:w=1.0[bass_out];[t]highpass=f=80,volume=0.8[treble_out];[bass_out][treble_out]amix=inputs=2:duration=first,volume=4dB"`,
+
+                    // 4. EXTREME (No Split - Direct Boost) ⚠️
+                    // පරණ විදිහ (කැමති අයට)
+                    'max': `-filter_complex "asubboost,bass=g=${level}:f=100:w=0.5,volume=5dB"`
+                };
+                // Select Preset
+                if (presets[type]) {
+                    selectedFilter = presets[type];
+                    replyText = `🎧 Applying *${type.toUpperCase()}* Bass Profile (Lvl: ${level})...`;
+                } else {
+                    // If user typed ".bass 50" directly
+                    selectedFilter = presets['std'];
+                    replyText = `🎧 Applying Standard Bass (Lvl: ${level})...`;
+                }
+            }
+
+            if (selectedFilter) {
+                const quoted = msg.message.extendedTextMessage?.contextInfo?.quotedMessage;
+                
+                if (!quoted && !msg.message.audioMessage) {
+                    return await sock.sendMessage(from, { text: "⚠️ Reply to an audio!\nUsage: .bass <type> <level>\nTypes: edm, vocal, movie" });
+                }
+
+                await sock.sendMessage(from, { text: replyText });
+
+                try {
+                    let stream;
+                    if (quoted) {
+                         stream = await downloadContentFromMessage(quoted.audioMessage, 'audio');
+                    } else {
+                         stream = await downloadContentFromMessage(msg.message.audioMessage, 'audio');
+                    }
+                    
+                    let buffer = Buffer.from([]);
+                    for await(const chunk of stream) {
+                        buffer = Buffer.concat([buffer, chunk]);
+                    }
+
+                    let ran = Math.floor(Math.random() * 10000);
+                    let inputFile = path.join(__dirname, `temp_in_${ran}.mp3`);
+                    let outputFile = path.join(__dirname, `temp_out_${ran}.mp3`);
+
+                    fs.writeFileSync(inputFile, buffer);
+
+                    exec(`ffmpeg -i "${inputFile}" ${selectedFilter} "${outputFile}"`, async (err, stderr, stdout) => {
+                        if (fs.existsSync(inputFile)) fs.unlinkSync(inputFile);
+
+                        if (err) {
+                            console.log("FFmpeg Error:", err);
+                            return await sock.sendMessage(from, { text: "❌ Processing Failed!" });
+                        }
+
+                        let audioData = fs.readFileSync(outputFile);
+                        await sock.sendMessage(from, { audio: audioData, mimetype: 'audio/mp4', ptt: false });
+
+                        if (fs.existsSync(outputFile)) fs.unlinkSync(outputFile);
+                    });
+
+                } catch (e) {
+                    console.log("Audio Process Error:", e);
+                    await sock.sendMessage(from, { text: "❌ Error: " + e.message });
+                }
+            }
+
+
+
+            // ============================================================
+            // 🛠️ TOOL COMMANDS HUB (TRANSLATE & SHORTENER ONLY)
+            // ============================================================
+            
+            // 🛑 CONFLICT FIX: මේ කමාන්ඩ් එකක් නම්, යට තියෙන FB/TikTok ඩවුන්ලෝඩ් වෙන්න දෙන්න එපා
+            const isToolCmd = text.toLowerCase().startsWith('.short') || 
+                              text.toLowerCase().startsWith('.trt');
+
+            if (isToolCmd) {
+
+                // ------------------------------------------------------------
+                // 🌍 1. TRANSLATE (.trt)
+                // ------------------------------------------------------------
+                if (text.toLowerCase().startsWith('.trt')) {
+                    try {
+                        let args = text.split(' ');
+                        let lang = args[1]; 
+                        let textToTrt = args.slice(2).join(' ');
+
+                        // Reply එකක් නම් ඒ මැසේජ් එක ගන්නවා
+                        if (!textToTrt && msg.message.extendedTextMessage?.contextInfo?.quotedMessage) {
+                            textToTrt = msg.message.extendedTextMessage.contextInfo.quotedMessage.conversation || 
+                                        msg.message.extendedTextMessage.contextInfo.quotedMessage.extendedTextMessage?.text;
+                        }
+
+                        if (!textToTrt) return await sock.sendMessage(from, { text: "⚠️ Usage: .trt si <text>" });
+
+                        // Google Translate API (Always Works)
+                        const trtUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${lang || 'si'}&dt=t&q=${encodeURIComponent(textToTrt)}`;
+                        const { data } = await axios.get(trtUrl);
+                        await sock.sendMessage(from, { text: `🌍 *TRANSLATION*\n\n🔤 Original: ${textToTrt}\n🔠 Result: ${data[0][0][0]}` }, { quoted: msg });
+
+                    } catch (e) {
+                        await sock.sendMessage(from, { text: "❌ Translate Error. Try code: si, en, ta" });
+                    }
+                }
+
+                // ------------------------------------------------------------
+                // 🔗 2. LINK SHORTENER (.short) - 3 BACKUP SERVERS
+                // ------------------------------------------------------------
+                if (text.toLowerCase().startsWith('.short')) {
+                    try {
+                        const url = text.split(' ')[1] || (msg.message.extendedTextMessage?.contextInfo?.quotedMessage?.conversation);
+                        if (!url) return await sock.sendMessage(from, { text: "⚠️ Give a link!" });
+
+                        // 🔥 3 BACKUP SERVERS (එකක් බැරි වුනොත් අනිත් එකෙන් වැඩ)
+                        const shorteners = [
+                            async () => (await axios.get(`https://is.gd/create.php?format=simple&url=${encodeURIComponent(url)}`)).data,
+                            async () => (await axios.get(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(url)}`)).data,
+                            async () => (await axios.get(`https://clck.ru/--?url=${encodeURIComponent(url)}`)).data
+                        ];
+
+                        let shortUrl = null;
+                        for (let api of shorteners) {
+                            try { shortUrl = await api(); if(shortUrl) break; } catch(e) {}
+                        }
+
+                        if (shortUrl) await sock.sendMessage(from, { text: `🔗 *Short Link:* ${shortUrl}` }, { quoted: msg });
+                        else await sock.sendMessage(from, { text: "❌ All Shortener Servers Busy!" });
+
+                    } catch (e) { await sock.sendMessage(from, { text: "❌ Error: Invalid URL." }); }
+                }
+
+                return; // 🛑 Stop FB/TikTok Downloaders from running
+            }
+            
             // ====================================================
             // 🔄 REPLY HANDLER (SONG / VIDEO) - NEW ✅
             // ====================================================
@@ -1699,18 +1918,36 @@ ${CONFIG.FOOTER}
     
        // මේ විධානයන් තියෙනවා නම් විතරක් පෝලිමට (Queue) දාන්න
 const heavyCommands = [
-    '.movie', 
-    '.sticker', 
-    '.sv', 
-    '.ss', 
-    '.weather', 
-    'tiktok', 
-    'facebook', 
-    'fb.watch', 
-    'spotify', 
-    'youtube', 
-    'youtu.be'
-];
+            // 1. Media Downloaders (Downloads & Uploads)
+            '.movie', 
+            '.sticker', 
+            '.sv', 
+            '.ss', 
+            '.weather', 
+            'tiktok', 
+            'facebook', 
+            'fb.watch', 
+            'spotify', 
+            'youtube', 
+            'youtu.be',
+
+            // 2. Audio Filters (FFmpeg - High CPU Usage) 🎧
+            '.bass',
+            '.blown',
+            '.deep',
+            '.nightcore',
+            '.slow',
+            '.reverse',
+            '.robot',
+
+            // 3. Generators & Tools (API Calls) 🛠️
+            '.qr',
+            '.tts',
+            '.logo',
+            '.lyrics',
+            '.trt',       // Translate
+            '.short'      // Link Shortener
+        ];
 const isHeavyTask = heavyCommands.some(cmd => text.toLowerCase().includes(cmd));
 
 if (isHeavyTask) {
@@ -1925,6 +2162,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
