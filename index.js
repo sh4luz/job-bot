@@ -13,6 +13,7 @@ const pino = require('pino');
 const processedMsgIds = new Set();
 
 console.log("⏳ Loading Mongoose...");
+let sock; // 🔥 මෙන්න මේක අලුතින් එකතු කරන්න (Global Variable)
 const mongoose = require('mongoose'); 
 console.log("⏳ Loading MongoAuth...");
 const { useMongoDBAuthState } = require('./mongoAuth'); 
@@ -437,7 +438,8 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
 
     const { version } = await fetchLatestBaileysVersion();
 
-    const sock = makeWASocket({
+    //const sock = makeWASocket({
+    sock = makeWASocket({
             version,
             auth: state,
             logger: pino({ level: 'silent' }),
@@ -793,7 +795,40 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 return;
             }
 
-            
+            // ============================================================
+        // 🔥 NEW GROUP LOGIC CONNECTION (AUTO-REPAIR VERSION)
+        // ============================================================
+        if (from.endsWith('@g.us')) {
+            try {
+                // 1. GroupDB මොඩල් එක හදාගන්නවා (Safe Mode)
+                const GroupDB = mongoose.models.GroupDB || mongoose.model('GroupDB', new mongoose.Schema({}, { strict: false }));
+                
+                // 2. මේ ගෲප් එකේ Data ගන්නවා
+                let gDoc = await GroupDB.findById(from);
+
+                // 3. 🚑 REPAIR: Data තියෙනවා නම්, නමුත් settings නැත්නම් --> අලුතින් හදනවා
+                if (gDoc && !gDoc.settings) {
+                    console.log(`🛠️ Repairing Corrupt Group Data for: ${from}`);
+                    await GroupDB.findByIdAndUpdate(from, {
+                        $set: {
+                            settings: {
+                                antilink: false, antibadword: false, antifake: false, 
+                                antiviewonce: false, antighost: true,
+                                autotiktok: true, autofb: true, autospotify: true, autoplaylist: false,
+                                welcome_sys: false, games_sys: false, rank_sys: false, extras_sys: false,
+                                welcome_msg: "Welcome!", bye_msg: "Bye!"
+                            }
+                        }
+                    });
+                }
+            } catch (e) {
+                console.log("⚠️ DB Repair Logic Error:", e.message);
+            }
+
+            // 4. දැන් බය නැතුව Group Logic එකට යවනවා (පරණ විදියටම)
+            // Note: අපි මෙතනට SETTINGS පාස් කරන්නේ නෑ, මොකද group_logic එකේ ඒක ඉල්ලලා නෑ.
+            await groupBot.handleGroupLogic(silentSock, msg, text, senderJid, from, isOwner);
+        }
             
             // ============================================================
             // 👀 4. STATUS VIEW & REACT (WITH RANDOM DELAY)
@@ -946,10 +981,25 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 }, 1000); // තත්පර 2ක Delay එක
             }
 
-           
+            // ============================================================
+            // 🛑 4. COMMAND FILTER (දැන් විතරක් Command චෙක් කරන්න)
+            // ============================================================
+            
             const tTrim = text.toLowerCase().trim();
-            if (!tTrim.startsWith('.') && !text.includes('http') && !text.includes('www.') && tTrim !== 'song' && tTrim !== 'video') return;
+            
+            // මැසේජ් එක Command එකක්ද කියලා බලන විචල්‍යය
+            const isCommand = tTrim.startsWith('.') || 
+                              text.includes('http') || 
+                              text.includes('www.') || 
+                              tTrim === 'song' || 
+                              tTrim === 'video' ||
+                              tTrim === 'tiktok' ||
+                              tTrim === 'facebook';
 
+            // Command එකක් නෙවෙයි නම්, සහ Owner නෙවෙයි නම් මෙතනින් නවතින්න
+            // (හැබැයි Group Logic එක ඊට කලින් රන් වුන නිසා AFK/Badword වැඩ කරලා ඉවරයි)
+            if (!isCommand && !isOwner) return;
+           
             // ============================================================
             // 🟢 7. MAIN LOGIC & LOGGING
             // ============================================================
@@ -1357,40 +1407,7 @@ if (cmd === 'sbc') {
             return;
         }
 
-        // ============================================================
-        // 🔥 NEW GROUP LOGIC CONNECTION (AUTO-REPAIR VERSION)
-        // ============================================================
-        if (from.endsWith('@g.us')) {
-            try {
-                // 1. GroupDB මොඩල් එක හදාගන්නවා (Safe Mode)
-                const GroupDB = mongoose.models.GroupDB || mongoose.model('GroupDB', new mongoose.Schema({}, { strict: false }));
-                
-                // 2. මේ ගෲප් එකේ Data ගන්නවා
-                let gDoc = await GroupDB.findById(from);
-
-                // 3. 🚑 REPAIR: Data තියෙනවා නම්, නමුත් settings නැත්නම් --> අලුතින් හදනවා
-                if (gDoc && !gDoc.settings) {
-                    console.log(`🛠️ Repairing Corrupt Group Data for: ${from}`);
-                    await GroupDB.findByIdAndUpdate(from, {
-                        $set: {
-                            settings: {
-                                antilink: false, antibadword: false, antifake: false, 
-                                antiviewonce: false, antighost: true,
-                                autotiktok: true, autofb: true, autospotify: true, autoplaylist: false,
-                                welcome_sys: false, games_sys: false, rank_sys: false, extras_sys: false,
-                                welcome_msg: "Welcome!", bye_msg: "Bye!"
-                            }
-                        }
-                    });
-                }
-            } catch (e) {
-                console.log("⚠️ DB Repair Logic Error:", e.message);
-            }
-
-            // 4. දැන් බය නැතුව Group Logic එකට යවනවා (පරණ විදියටම)
-            // Note: අපි මෙතනට SETTINGS පාස් කරන්නේ නෑ, මොකද group_logic එකේ ඒක ඉල්ලලා නෑ.
-            await groupBot.handleGroupLogic(silentSock, msg, text, senderJid, from, isOwner);
-        }
+        
 
         // 🛒 MARKET HANDLER
         if (['.market', '.crypto', '.arb', '.nft', '.price'].some(c => text.toLowerCase().startsWith(c))) {
@@ -2152,6 +2169,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
