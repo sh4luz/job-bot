@@ -1,6 +1,6 @@
 const axios = require('axios');
 const mongoose = require('mongoose');
-const cheerio = require('cheerio'); // ✅ The Advanced Part
+const cheerio = require('cheerio'); 
 const CONFIG = require('./config');
 
 // 1. Database Schema
@@ -10,9 +10,6 @@ const NewsSchema = new mongoose.Schema({
 });
 
 const NewsGroup = mongoose.models.NewsGroup || mongoose.model('NewsGroup', NewsSchema);
-
-let lastNewsTime = null; 
-let isServiceRunning = false;
 
 // 2. මූලික නිවුස් එක ගන්න Function එක (API)
 async function fetchLatestNews() {
@@ -53,7 +50,7 @@ function createNewsMessage(news, fullDesc) {
     const coverImage = news.cover || news.image || CONFIG.MENU_IMAGE || "https://i.ibb.co/7t5Qd3P/breaking-news.jpg"; 
     const title = news.titleSi || "ᴺᴼ ᵀᴵᵀᴸᴱ";
     const sysTime = new Date().toLocaleString('en-US', { timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit', hour12: true });
-    const time = news.time || news.date || sysTime; // "Just now" අයින් කළා
+    const time = news.time || news.date || sysTime; 
     const link = news.share_url || "https://esana.lk";
     
     const caption = `
@@ -70,45 +67,8 @@ function createNewsMessage(news, fullDesc) {
     };
 }
 
-// 5. Auto News Service (The Loop)
-async function startNewsService(sock) {
-    if (isServiceRunning) return;
-    isServiceRunning = true;
-    console.log("📰 Auto News Service Started (with Scraping)...");
-
-    const initialNews = await fetchLatestNews();
-    if (initialNews) lastNewsTime = initialNews.time;
-
-    setInterval(async () => {
-        const news = await fetchLatestNews();
-        
-        // අලුත් නිවුස් එකක් ආවොත් විතරක් Scrape කරලා යවනවා
-        if (news && news.time !== lastNewsTime) {
-            console.log("🔥 New News Found! Scraping details...");
-            lastNewsTime = news.time; 
-
-            // 🔥 මෙන්න Advanced කෑල්ල: විස්තරය හොයාගන්නවා
-            const fullDesc = await getFullNewsDetails(news.share_url);
-            
-            const message = createNewsMessage(news, fullDesc);
-            const groups = await NewsGroup.find({ enabled: true });
-
-            for (const group of groups) {
-                try {
-                    await sock.sendMessage(group.groupId, message, { skipContext: true });
-                    await new Promise(r => setTimeout(r, 2500)); 
-                } catch (e) {
-                    console.log(`❌ Fail: ${group.groupId}`);
-                }
-            }
-        }
-    }, 60000); 
-}
-
-// 6. Command Handler
-// 5. Command Handler (Debug Version)
+// 5. Command Handler
 async function handleNewsCommand(sock, from, text, isOwner, isGroup) {
-    // 1. මූලික පරීක්ෂාව
     if (!text.toLowerCase().startsWith('.news')) return false;
 
     if (!isGroup) {
@@ -116,16 +76,12 @@ async function handleNewsCommand(sock, from, text, isOwner, isGroup) {
         return true;
     }
 
-    // 2. වචන කඩන විදිය (Space අයින් කරලා)
     const args = text.trim().split(/\s+/);
     const action = args[1] ? args[1].toLowerCase() : "";
 
-    // 🔥 DEBUG LINE (මේක ලොග් එකේ වැටෙයි)
     console.log(`🔍 NEWS DEBUG: Type=[${text}] | Action Detected=[${action}]`);
 
-    // =================================================
-    // 🧪 ACTION: TEST
-    // =================================================
+    // TEST ACTION
     if (action === 'test') {
         const testNews = await fetchLatestNews();
         if (testNews) {
@@ -134,37 +90,36 @@ async function handleNewsCommand(sock, from, text, isOwner, isGroup) {
         } else {
             await sock.sendMessage(from, { text: "❌ API Error: News not found." }, { skipContext: true });
         }
-        return true; // ✅ මෙතනින් නවතිනවා (Help එකට යන්නේ නෑ)
+        return true; 
     }
 
-    // =================================================
-    // ✅ ACTION: ON
-    // =================================================
+    // ON ACTION
     if (action === 'on') {
         await NewsGroup.findOneAndUpdate({ groupId: from }, { enabled: true }, { upsert: true, new: true });
         await sock.sendMessage(from, { text: "✅ *Auto News Activated!*" }, { skipContext: true });
-        return true; // ✅ මෙතනින් නවතිනවා
+        return true; 
     } 
 
-    // =================================================
-    // ❌ ACTION: OFF
-    // =================================================
+    // OFF ACTION
     if (action === 'off') {
         await NewsGroup.findOneAndUpdate({ groupId: from }, { enabled: false }, { upsert: true, new: true });
         await sock.sendMessage(from, { text: "❌ *Auto News Deactivated!*" }, { skipContext: true });
-        return true; // ✅ මෙතනින් නවතිනවා
+        return true; 
     } 
 
-    // =================================================
-    // ⚙️ ELSE: HELP MENU (වෙන මොනවා හරි ගැහුවොත් විතරයි මේක එන්නේ)
-    // =================================================
+    // HELP MENU
     await sock.sendMessage(from, { 
         text: "⚙️ *Agent Z News System*\n\n🔹 `.news on` - සක්‍රිය කිරීමට\n🔹 `.news off` - අක්‍රිය කිරීමට\n🔹 `.news test` - ටෙස්ට් කිරීමට" 
     }, { skipContext: true });
     
     return true;
-
-    
 }
 
-module.exports = { startNewsService, handleNewsCommand };
+// Export All Needed Functions
+module.exports = { 
+    fetchLatestNews, 
+    getFullNewsDetails, 
+    createNewsMessage, 
+    handleNewsCommand, 
+    NewsGroup // Database Model එක Index එකට යවනවා
+};
