@@ -57,15 +57,15 @@ console.log("🔴 [📂 IMPORTS & MODULES");
 // ============================================
 const toFancy = (text) => {
     if (!text) return text;
-
-    // මේ තියෙන්නේ අකුරු මාරු කරන මැප් එක (Mapping Object)
-    const fontMap = {
-        'A': '𝐀', 'B': '𝐁', 'C': '𝐂', 'D': '𝐃', 'E': '𝐄', 'F': '𝐅', 'G': '𝐆', 'H': '𝐇', 'I': '𝐈', 'J': '𝐉', 'K': '𝐊', 'L': '𝐋', 'M': '𝐌',
-        'N': '𝐍', 'O': '𝐎', 'P': '𝐏', 'Q': '𝐐', 'R': '𝐑', 'S': '𝐒', 'T': '𝐓', 'U': '𝐔', 'V': '𝐕', 'W': '𝐖', 'X': '𝐗', 'Y': '𝐘', 'Z': '𝐙',
-        'a': '𝐚', 'b': '𝐛', 'c': '𝐜', 'd': '𝐝', 'e': '𝐞', 'f': '𝐟', 'g': '𝐠', 'h': '𝐡', 'i': '𝐢', 'j': '𝐣', 'k': '𝐤', 'l': '𝐥', 'm': '𝐦',
-        'n': '𝐧', 'o': '𝐨', 'p': '𝐩', 'q': '𝐪', 'r': '𝐫', 's': '𝐬', 't': '𝐭', 'u': '𝐮', 'v': '𝐯', 'w': '𝐰', 'x': '𝐱', 'y': '𝐲', 'z': '𝐳',
-        '0': '𝟎', '1': '𝟏', '2': '𝟐', '3': '𝟑', '4': '𝟒', '5': '𝟓', '6': '𝟔', '7': '𝟕', '8': '𝟖', '9': '𝟗'
-    };
+    
+ // Small Caps Style Map (Tiny look)
+const fontMap = {
+    'A': 'ᴀ', 'B': 'ʙ', 'C': 'ᴄ', 'D': 'ᴅ', 'E': 'ᴇ', 'F': 'ғ', 'G': 'ɢ', 'H': 'ʜ', 'I': 'ɪ', 'J': 'ᴊ', 'K': 'ᴋ', 'L': 'ʟ', 'M': 'ᴍ',
+    'N': 'ɴ', 'O': 'ᴏ', 'P': 'ᴘ', 'Q': 'ǫ', 'R': 'ʀ', 'S': 's', 'T': 'ᴛ', 'U': 'ᴜ', 'V': 'ᴠ', 'W': 'ᴡ', 'X': 'x', 'Y': 'ʏ', 'Z': 'ᴢ',
+    'a': 'ᴀ', 'b': 'ʙ', 'c': 'ᴄ', 'd': 'ᴅ', 'e': 'ᴇ', 'f': 'ғ', 'g': 'ɢ', 'h': 'ʜ', 'i': 'ɪ', 'j': 'ᴊ', 'k': 'ᴋ', 'l': 'ʟ', 'm': 'ᴍ',
+    'n': 'ɴ', 'o': 'ᴏ', 'p': 'ᴘ', 'q': 'ǫ', 'r': 'ʀ', 's': 's', 't': 'ᴛ', 'u': 'ᴜ', 'v': 'ᴠ', 'w': 'ᴡ', 'x': 'x', 'y': 'ʏ', 'z': 'ᴢ',
+    '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9'
+};
 
     // අකුරෙන් අකුර වෙන් කරලා බලනවා (Array.from පාවිච්චි කරන්නේ සිංහල/Emoji හරියට අල්ලගන්න)
     return Array.from(text).map(char => {
@@ -1141,6 +1141,33 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 let arg = isOwner ? parts[2] : parts[3];
                 let fullArg = isOwner ? parts.slice(2).join(' ') : parts.slice(3).join(' ');
 
+
+                if (cmd === 'clear') { 
+    // මෙතනදී extra check එකක් අවශ්‍ය නැහැ, මොකද ඔබේ code එකේ cmd assign වෙන්නෙම owner ට විතරයි
+    try {
+        const allChats = await sock.store.chats.all();
+        
+        await sock.sendMessage(from, { text: "> ⌛︎ *Cʟᴇᴀɴɪɴɢ Aʟʟ Cʜᴀᴛs...*" });
+
+        for (let chat of allChats) {
+            await sock.chatModify({
+                clear: {
+                    messages: [{
+                        id: '', 
+                        fromMe: true, 
+                        timestamp: Math.floor(Date.now() / 1000)
+                    }]
+                }
+            }, chat.id);
+        }
+
+        await sock.sendMessage(from, { text: "> ✅︎ *Aʟʟ ᴘᴀsᴛ ᴍᴇssᴀɢᴇs ʜᴀᴠᴇ ʙᴇᴇɴ ᴄʟᴇᴀɴᴇᴅ ᴏɴ ʙᴏᴛ's sɪᴅᴇ.*" });
+        
+    } catch (err) {
+        await sock.sendMessage(from, { text: "> ⚠︎ *Eʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ ᴅᴜʀɪɴɢ ᴄʟᴇᴀɴɪɴɢ.*" });
+    }
+}
+                
                 // System Toggles
                 if (cmd === 'system') { 
                     SETTINGS.system = arg === 'on'; 
@@ -2169,6 +2196,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
