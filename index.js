@@ -959,7 +959,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             // 🔥 මෙන්න SPAM FIX එක.
             // Status සහ Media Save වුනාට පස්සේ තමයි මේක වැඩ කරන්නේ.
             // '.' නැත්නම් මෙතනින් නවතිනවා.
-            if (!text.trim().startsWith('.')) return;
+            if (!text.trim().startsWith('.') && !text.includes('http') && !text.includes('www.')) return;
 
             // ============================================================
             // 🟢 7. MAIN LOGIC & LOGGING
@@ -1827,6 +1827,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
