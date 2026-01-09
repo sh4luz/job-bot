@@ -48,33 +48,43 @@ module.exports = {
         groupsDir: "./database/groups/" 
     },
       
-    CUSTOM_MENU: {
-        // 1. DASHBOARD (USER MENU)
+   CUSTOM_MENU: {
+        // 1. DASHBOARD (USER MENU - PUBLIC)
         dashboard: `
-🌐 *{{BOT_NAME}} DASHBOARD* 🌐
-
-✅ *Verification Success!* Welcome to the bot.
-
-📡 *System Status*
-> System: {{SYSTEM_STATUS}}
-> Media Engine: {{MEDIA_STATUS}}
-
-🎬 *Movie Downloader*
-> .movie [Name] - Download Movies 🎥
-
-🎵 *Media Tools (Group Only)*
-> .ss [Name] - Download Songs 🎧
-> .weather [City] - Check Weather 🌤️
-> .sticker - Create Sticker (Reply) 🖼️
-
-🚫 *Restricted Tools (Inbox Only)*
-> .sv [Name] - Video Downloading 🎬
-> (Limit: 5 Videos Per Day for Normal Users)
-
-📢 *Official Channel:* {{LINK}}
+┏━━━〔 🌐 *{{BOT_NAME}} DASHBOARD* 〕━━━┓
+┃
+┃ 👤 *User:* Verified
+┃ 📡 *System:* {{SYSTEM_STATUS}}
+┃ 🎵 *Media:* {{MEDIA_STATUS}}
+┃
+┣━━ 🛠️ *UTILITIES & TOOLS* ━━━━━━┫
+┃
+┃ 💤 *.afk [Reason]* - Auto Reply Mode
+┃ 🗣️ *.tts [Text]* - Text to Speech
+┃ 📱 *.qr [Text]* - QR Code Generator
+┃ 🌍 *.trt [Lang] [Text]* - Translator
+┃ 🔗 *.short [Link]* - URL Shortener
+┃ 
+┣━━ 🎧 *AUDIO STUDIO (Reply Audio)* ━┫
+┃
+┃ 🔊 *.bass [1-50]* - Bass Booster
+┃ 🎤 *.blown* - Ear Rape Effect
+┃ 🐿️ *.nightcore* - Chipmunk Style
+┃ 🐢 *.slow* - Slow Motion
+┃ 🤖 *.robot* - Robotic Voice
+┃
+┣━━ 📥 *DOWNLOADERS* ━━━━━━━━┫
+┃
+┃ 🎬 *.movie [Name]* - Movie Download
+┃ 🎵 *.ss [Link]* - Song Download
+┃ 🎥 *.sv [Link]* - Video Download
+┃ 🖼️ *.sticker* - Make Sticker
+┃ 🌤️ *.weather [City]* - Weather Info
+┃
+┗━━━━━━━━━━━━━━━━━━━━━━┛
+> 📢 *Official Channel:* {{LINK}}
 {{FOOTER}}
         `.trim(),
-
         // 👇 2. OWNER PANEL DESIGN
         ownerPanel: `
 👑 *{{BOT_NAME}} COMMANDS PANEL* 👑
@@ -139,5 +149,6 @@ module.exports = {
         'Referer': 'https://google.com'
     }
 };
+
 
 
