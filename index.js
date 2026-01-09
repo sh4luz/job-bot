@@ -1,6 +1,3 @@
-
-
-
 const { 
     makeWASocket, 
     useMultiFileAuthState, 
@@ -9,27 +6,31 @@ const {
     fetchLatestBaileysVersion
 } = require('@whiskeysockets/baileys');
 const pino = require('pino');
-//const qrcode = require('qrcode-terminal');
+
 // ============================================
 // 🛑 ANTI-DUPLICATE CACHE
 // ============================================
 const processedMsgIds = new Set();
 
 console.log("⏳ Loading Mongoose...");
-const mongoose = require('mongoose'); // ✅ අලුතෙන් එකතු කරන්න
+const mongoose = require('mongoose'); 
 console.log("⏳ Loading MongoAuth...");
-const { useMongoDBAuthState } = require('./mongoAuth'); // ✅ අලුතෙන් එකතු කරන්න
+const { useMongoDBAuthState } = require('./mongoAuth'); 
 console.log("✅ Modules Loaded Successfully!");
 const cron = require('node-cron');
 const Tesseract = require('tesseract.js');
 const path = require('path'); 
 const axios = require('axios');
-const os = require('os'); // මේක උඩම හරියට දාන්න
+const os = require('os'); 
 const process = require('process');
-const { performance } = require('perf_hooks')
+const { performance } = require('perf_hooks');
+
 console.log("⏳ Loading news_logic...");
-const newsBot = require('./news.js'); // 👈 අලුත් පේළිය
-const fs = require('fs');
+const newsBot = require('./news.js'); 
+const fs = require('fs'); 
+
+// 🔥🔥 මෙන්න මේ පේළිය අලුතෙන් එකතු කරන්න (FFmpeg වැඩ කරන්න මේක ඕනේ) 🔥🔥
+const { exec } = require("child_process");
 // ============================================================
 // 💾 MONGODB SCHEMAS (අලුතින් එකතු කළ කොටස)
 // ============================================================
@@ -2151,6 +2152,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
