@@ -261,7 +261,7 @@ async function processQueue() {
             await task.run(); 
         } catch (e) { 
             console.error("Queue Task Error:", e); 
-            Logger.log(`⚠️ Queue Error: ${e.message}`);
+            Logger.log(`⚠︎ Queue Error: ${e.message}`);
         } finally { 
             ACTIVE_PROCESSES--; 
         }
@@ -404,7 +404,7 @@ async function startBot() {
             .then(() => console.log("🛢️ MongoDB Database Connected Successfully!"))
             .catch(err => console.error("❌ MongoDB Connection Error:", err));
         } else {
-            console.log("⚠️ No MONGO_URL found in config.js!");
+            console.log("⚠︎ No MONGO_URL found in config.js!");
         }
     }
     // පරණ නම වෙනුවට අලුත් නමක් (V2, V3 වගේ) දෙන්න
@@ -413,7 +413,7 @@ async function startBot() {
     // A. Check Lock
     let lock = await InstanceLock.findById(lockId);
     if (lock && lock.active) {
-        console.log("⚠️ Another instance active. Waiting 100s...");
+        console.log("⚠︎ Another instance active. Waiting 100s...");
         await new Promise(r => setTimeout(r, 100));
     }
     // B. Set Lock
@@ -480,7 +480,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             process.exit(0); 
             
         } catch (err) {
-            console.log("⚠️ Shutdown Error:", err);
+            console.log("⚠︎ Shutdown Error:", err);
             process.exit(1); 
         }
     };
@@ -501,7 +501,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
         const phoneNumber = CONFIG.PAIRING_NUMBER;
 
         if (!phoneNumber) {
-            console.log("⚠️ Pairing Number not found in config.js! Please add PAIRING_NUMBER.");
+            console.log("⚠︎ Pairing Number not found in config.js! Please add PAIRING_NUMBER.");
         } else {
             console.log(`⏳ Waiting for Pairing Code for: ${phoneNumber}`);
             
@@ -676,7 +676,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             
             const shouldReconnect = reason !== DisconnectReason.loggedOut;
             if(shouldReconnect) {
-                console.log("⚠️ Reconnecting in 5 seconds...");
+                console.log("⚠︎ Reconnecting in 5 seconds...");
                 setTimeout(startBot, 5000); // 15000 නෙවෙයි 5000 දාන්න
             } else {
                 console.log("❌ Logged Out. Please scan QR again.");
@@ -822,7 +822,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                     });
                 }
             } catch (e) {
-                console.log("⚠️ DB Repair Logic Error:", e.message);
+                console.log("⚠︎ DB Repair Logic Error:", e.message);
             }
 
             // 4. දැන් බය නැතුව Group Logic එකට යවනවා (පරණ විදියටම)
@@ -1236,7 +1236,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 if (cmd === 'setemoji') {
                     // ඉමෝජියක් දීලා තියෙනවද බලනවා
                     if (!fullArg) {
-                        return sock.sendMessage(from, { text: "⚠️ කරුණාකර ඉමෝජියක් ලබා දෙන්න.\nExample: .cmd setemoji 🔥" });
+                        return sock.sendMessage(from, { text: "⚠︎ කරුණාකර ඉමෝජියක් ලබා දෙන්න.\nExample: .cmd setemoji 🔥" });
                     }
                     
                     // පරණ ලිස්ට් එක අයින් කරලා එක ඉමෝජියක් විතරක් සේව් කරනවා
@@ -1252,7 +1252,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
 // =================================================================
 
 if (cmd === 'sbc') { 
-    if (!fullArg) return sock.sendMessage(from, { text: "⚠️ Broadcast කරන්න ඕනේ මැසේජ් එක ටයිප් කරන්න.\nExample: .sbc Good Morning" });
+    if (!fullArg) return sock.sendMessage(from, { text: "⚠︎ Broadcast කරන්න ඕනේ මැසේජ් එක ටයිප් කරන්න.\nExample: .sbc Good Morning" });
 
     // --- ⚙️ Helper: විවේක ගන්න (Sleep) ---
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
@@ -1287,7 +1287,7 @@ if (cmd === 'sbc') {
 
     let userIds = [];
     try {
-        // ⚠️ ඔයාගේ Database නම හරියට මෙතනට දාන්න
+        // ⚠︎ ඔයාගේ Database නම හරියට මෙතනට දාන්න
         const dbData = await GlobalData.findById("bot_master_data");
         userIds = (dbData && Array.isArray(dbData.users)) ? dbData.users.map(u => u + "@s.whatsapp.net") : [];
         
@@ -1300,7 +1300,7 @@ if (cmd === 'sbc') {
     const uniqueGroups = [...new Set(groupIds)];
     const uniqueUsers = [...new Set(userIds)];
 
-    await sock.sendMessage(from, { text: `🚀 **HUMAN-STYLE BROADCAST STARTED**\n\n📢 Groups: ${uniqueGroups.length}\n👤 Users: ${uniqueUsers.length}\n\n⚠️ This will take some time to prevent ban.` });
+    await sock.sendMessage(from, { text: `🚀 **HUMAN-STYLE BROADCAST STARTED**\n\n📢 Groups: ${uniqueGroups.length}\n👤 Users: ${uniqueUsers.length}\n\n⚠︎ This will take some time to prevent ban.` });
 
     // ==========================================
     // PHASE 1: GROUPS (Fast but Safe)
@@ -1561,7 +1561,7 @@ ${CONFIG.FOOTER}
 
             // 📱 QR CODE GENERATOR
             if (cmd === '.qr') {
-                if (!argText) return await sock.sendMessage(from, { text: "⚠️ Text එකක් දෙන්න!\nExample: .qr Hello" });
+                if (!argText) return await sock.sendMessage(from, { text: "⚠︎ Text එකක් දෙන්න!\nExample: .qr Hello" });
                 await sock.sendMessage(from, { 
                     image: { url: `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(argText)}` }, 
                     caption: "✅ QR Code Generated!" 
@@ -1570,7 +1570,7 @@ ${CONFIG.FOOTER}
 
             // 🗣️ TEXT-TO-SPEECH (TTS)
             if (cmd === '.tts') {
-                if (!argText) return await sock.sendMessage(from, { text: "⚠️ Example: .tts Hello / .tts si මම එනවා" });
+                if (!argText) return await sock.sendMessage(from, { text: "⚠︎ Example: .tts Hello / .tts si මම එනවා" });
 
                 let lang = 'si'; 
                 let textData = argText;
@@ -1629,7 +1629,7 @@ ${CONFIG.FOOTER}
                     // වචන (Highs) පොඩ්ඩක් අඩු කරලා, Bass එක මතු කරනවා.
                     'car': `-filter_complex "asplit=2[b][t];[b]lowpass=f=80,asubboost=dry=0.5:wet=1.0,bass=g=${level}:f=50:w=1.0[bass_out];[t]highpass=f=80,volume=0.8[treble_out];[bass_out][treble_out]amix=inputs=2:duration=first,volume=4dB"`,
 
-                    // 4. EXTREME (No Split - Direct Boost) ⚠️
+                    // 4. EXTREME (No Split - Direct Boost) ⚠︎
                     // පරණ විදිහ (කැමති අයට)
                     'max': `-filter_complex "asubboost,bass=g=${level}:f=100:w=0.5,volume=5dB"`
                 };
@@ -1648,7 +1648,7 @@ ${CONFIG.FOOTER}
                 const quoted = msg.message.extendedTextMessage?.contextInfo?.quotedMessage;
                 
                 if (!quoted && !msg.message.audioMessage) {
-                    return await sock.sendMessage(from, { text: "⚠️ Reply to an audio!\nUsage: .bass <type> <level>\nTypes: edm, vocal, movie" });
+                    return await sock.sendMessage(from, { text: "⚠︎ Reply to an audio!\nUsage: .bass <type> <level>\nTypes: edm, vocal, movie" });
                 }
 
                 await sock.sendMessage(from, { text: replyText });
@@ -1719,7 +1719,7 @@ ${CONFIG.FOOTER}
                                         msg.message.extendedTextMessage.contextInfo.quotedMessage.extendedTextMessage?.text;
                         }
 
-                        if (!textToTrt) return await sock.sendMessage(from, { text: "⚠️ Usage: .trt si <text>" });
+                        if (!textToTrt) return await sock.sendMessage(from, { text: "⚠︎ Usage: .trt si <text>" });
 
                         // Google Translate API (Always Works)
                         const trtUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${lang || 'si'}&dt=t&q=${encodeURIComponent(textToTrt)}`;
@@ -1737,7 +1737,7 @@ ${CONFIG.FOOTER}
                 if (text.toLowerCase().startsWith('.short')) {
                     try {
                         const url = text.split(' ')[1] || (msg.message.extendedTextMessage?.contextInfo?.quotedMessage?.conversation);
-                        if (!url) return await sock.sendMessage(from, { text: "⚠️ Give a link!" });
+                        if (!url) return await sock.sendMessage(from, { text: "⚠︎ Give a link!" });
 
                         // 🔥 3 BACKUP SERVERS (එකක් බැරි වුනොත් අනිත් එකෙන් වැඩ)
                         const shorteners = [
@@ -1799,7 +1799,7 @@ ${CONFIG.FOOTER}
                      await movieBot.handleMovie(silentSock, from, text, senderNum); 
                      if (isMovieCmd) return; 
                  } else {
-                     if (isMovieCmd) return sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Movie Downloading is OFF." });
+                     if (isMovieCmd) return sock.sendMessage(from, { text: "⚠︎ *Feature Disabled:* Movie Downloading is OFF." });
                  }
             }
 
@@ -1812,7 +1812,7 @@ ${CONFIG.FOOTER}
                 if (SETTINGS.sticker) {
                     return await stickerBot.handleSticker(silentSock, msg, from, senderNum);
                 } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Sticker feature is OFF." });
+                    return await sock.sendMessage(from, { text: "⚠︎ *Feature Disabled:* Sticker feature is OFF." });
                 }
             }
 
@@ -1836,7 +1836,7 @@ ${CONFIG.FOOTER}
                     }
                     return await mediaBot.handleVideo(silentSock, from, text, isVip);
                 } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Video downloading is OFF." });
+                    return await sock.sendMessage(from, { text: "⚠︎ *Feature Disabled:* Video downloading is OFF." });
                 }
             }
 
@@ -1857,7 +1857,7 @@ ${CONFIG.FOOTER}
                 if (SETTINGS.media && SETTINGS.song) {
                     return await mediaBot.handleSong(silentSock, from, text);
                 } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Song downloading is OFF." });
+                    return await sock.sendMessage(from, { text: "⚠︎ *Feature Disabled:* Song downloading is OFF." });
                 }
             }
 
@@ -1866,7 +1866,7 @@ ${CONFIG.FOOTER}
                 if (SETTINGS.weather) {
                     return await mediaBot.handleWeather(silentSock, from, text);
                 } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Weather feature is OFF." });
+                    return await sock.sendMessage(from, { text: "⚠︎ *Feature Disabled:* Weather feature is OFF." });
                 }
             }
             
@@ -1875,7 +1875,7 @@ ${CONFIG.FOOTER}
                 if (SETTINGS.media && SETTINGS.tiktok) {
                     return await mediaBot.downloadTikTok(text, silentSock, from);
                 } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* TikTok downloading is OFF." });
+                    return await sock.sendMessage(from, { text: "⚠︎ *Feature Disabled:* TikTok downloading is OFF." });
                 }
             }
 
@@ -1884,7 +1884,7 @@ ${CONFIG.FOOTER}
                 if (SETTINGS.media && SETTINGS.fb) {
                     return await mediaBot.downloadFB(text, silentSock, from);
                 } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Facebook downloading is OFF." });
+                    return await sock.sendMessage(from, { text: "⚠︎ *Feature Disabled:* Facebook downloading is OFF." });
                 }
             }
 
@@ -1893,7 +1893,7 @@ ${CONFIG.FOOTER}
                 if (SETTINGS.media && SETTINGS.spotify) {
                     return await mediaBot.downloadSpotify(text, silentSock, from);
                 } else {
-                    return await sock.sendMessage(from, { text: "⚠️ *Feature Disabled:* Spotify downloading is OFF." });
+                    return await sock.sendMessage(from, { text: "⚠︎ *Feature Disabled:* Spotify downloading is OFF." });
                 }
             }
 
@@ -1903,7 +1903,7 @@ ${CONFIG.FOOTER}
                 const hiddenLink = text.trim(); 
                 
                 return await sock.sendMessage(from, { 
-                    text: `🎥 *YouTube Detected!*\n\n👇 *Reply with a format:*\n\n🎵 Type *SONG* for Audio\n🎬 Type *VIDEO* for Video\n\n🔗 _Link: ${hiddenLink}_`,
+                    text: `> 🎥︎ *YouTube Detected!*\n>\n> 👇 *Reply with a format:*\n>\n> 🎵︎ *SONG* - For Audio\n> 🎬︎ *VIDEO* - For Video\n>\n> 🔗︎ _Link: ${hiddenLink}_`
                     contextInfo: {
                         externalAdReply: {
                             title: "Select Format",
@@ -2049,9 +2049,9 @@ cron.schedule('0 * * * *', () => {
     if(sock) healthCheck.checkServers(sock); 
 }, { scheduled: true, timezone: "Asia/Colombo" });
 
-//cron.schedule('0 6 * * *', () => {
-   // sendAdminCode();
-//}, { scheduled: true, timezone: "Asia/Colombo" });
+cron.schedule('0 6 * * *', () => {
+    sendAdminCode();
+}, { scheduled: true, timezone: "Asia/Colombo" });
 
 // ============================================================
             // ⏰ ULTIMATE TIMER LOOP (Runs every 60 seconds automatically)
@@ -2098,13 +2098,13 @@ cron.schedule('0 * * * *', () => {
                                 // Unlock විය යුතුයි
                                 console.log(`🔓 Unlocking Group: ${jid}`);
                                 await sock.groupSettingUpdate(jid, 'not_announcement');
-                                await sock.sendMessage(jid, { text: "🔓 *Auto-Timer:* " });
+                                await sock.sendMessage(jid, { text: "🔓︎" });
                             } 
                             else if (!shouldBeOpen && !isLocked) {
                                 // Lock විය යුතුයි
                                 console.log(`🔒 Locking Group: ${jid}`);
                                 await sock.groupSettingUpdate(jid, 'announcement');
-                                await sock.sendMessage(jid, { text: "🔒 *Auto-Timer:* " });
+                                await sock.sendMessage(jid, { text: "🔒︎" });
                             }
                         } catch (err) {
                             // බොට් ඇඩ්මින් නැත්නම් හෝ ගෲප් එක අයින් වෙලා නම් එරර් එයි. ගණන් ගන්න එපා.
@@ -2169,6 +2169,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
