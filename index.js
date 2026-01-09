@@ -27,7 +27,7 @@ const process = require('process');
 const { performance } = require('perf_hooks');
 
 console.log("⏳ Loading news_logic...");
-const newsBot = require('./news.js'); 
+const { fetchLatestNews, getFullNewsDetails, createNewsMessage, NewsGroup } = require('./news.js');; 
 const fs = require('fs'); 
 
 // 🔥🔥 මෙන්න මේ පේළිය අලුතෙන් එකතු කරන්න (FFmpeg වැඩ කරන්න මේක ඕනේ) 🔥🔥
@@ -2151,6 +2151,65 @@ cron.schedule('0 23 * * *', () => {
 }, { scheduled: true, timezone: "Asia/Colombo" });
 
 // ============================================================
+    // 📰 AUTO NEWS LOOP (Running in Index)
+    // ============================================================
+    
+    let lastNewsTime = null; // මතක තියාගන්න variable එක
+
+    console.log("📰 Auto News Service Loop Started in Index...");
+
+    // මුලින්ම පටන් ගන්නකොට අන්තිම නිවුස් එකේ වෙලාව සෙට් කරගන්නවා (නැත්නම් බොට් ඔන් කරපු ගමන් පරණ එක යවයි)
+    fetchLatestNews().then(initialNews => {
+        if (initialNews) {
+            lastNewsTime = initialNews.time;
+            console.log(`✅ Initial News Time Set: ${lastNewsTime}`);
+        }
+    });
+
+    // විනාඩියෙන් විනාඩිය දුවන Loop එක (60,000 ms)
+    setInterval(async () => {
+        try {
+            const news = await fetchLatestNews();
+            
+            // 1. නිවුස් එකක් තිබිය යුතුයි
+            // 2. ඒකේ වෙලාව කලින් එකට වඩා වෙනස් විය යුතුයි
+            if (news && news.time !== lastNewsTime) {
+                console.log("🔥 New News Found! Scraping details...");
+                lastNewsTime = news.time; // වෙලාව අප්ඩේට් කරනවා
+
+                // 🔥 විස්තරය Scrape කරනවා
+                const fullDesc = await getFullNewsDetails(news.share_url);
+                
+                // මැසේජ් එක හදනවා
+                const message = createNewsMessage(news, fullDesc);
+                
+                // ඩේටාබේස් එකෙන් 'enabled: true' තියෙන ගෲප් ගන්නවා
+                const groups = await NewsGroup.find({ enabled: true });
+
+                if (groups.length > 0) {
+                    console.log(`📤 Sending news to ${groups.length} groups...`);
+                    
+                    for (const group of groups) {
+                        try {
+                            await sock.sendMessage(group.groupId, message, { skipContext: true });
+                            // තත්පර 2.5ක පරතරයක් (Ban නොවී යවන්න)
+                            await new Promise(r => setTimeout(r, 2500)); 
+                        } catch (e) {
+                            console.log(`❌ Fail to send: ${group.groupId}`);
+                        }
+                    }
+                } else {
+                    console.log("⚠️ No active news groups found.");
+                }
+            }
+        } catch (err) {
+            console.error("❌ Auto News Loop Error:", err.message);
+        }
+    }, 60000); // 60 තත්පර (විනාඩියයි)
+
+    // ============================================================
+
+// ============================================================
 // 📅 DAILY LICENSE CHECK (TWICE A DAY - 6 AM & 6 PM)
 // ============================================================
 cron.schedule('0 6,18 * * *', async () => { 
@@ -2196,6 +2255,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
