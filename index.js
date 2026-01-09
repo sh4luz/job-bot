@@ -956,10 +956,9 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 }, 1000); // තත්පර 2ක Delay එක
             }
 
-            // 🔥 මෙන්න SPAM FIX එක.
-            // Status සහ Media Save වුනාට පස්සේ තමයි මේක වැඩ කරන්නේ.
-            // '.' නැත්නම් මෙතනින් නවතිනවා.
-            if (!text.trim().startsWith('.') && !text.includes('http') && !text.includes('www.')) return;
+           
+            const tTrim = text.toLowerCase().trim();
+            if (!tTrim.startsWith('.') && !text.includes('http') && !text.includes('www.') && tTrim !== 'song' && tTrim !== 'video') return;
 
             // ============================================================
             // 🟢 7. MAIN LOGIC & LOGGING
@@ -1535,7 +1534,34 @@ ${CONFIG.FOOTER}
         // 🚀 QUEUE TASKS (ALL FEATURES UNLOCKED - NO GROUP LIMITS)
         // ============================================================
         const queueTask = async () => {
+            // ====================================================
+            // 🔄 REPLY HANDLER (SONG / VIDEO) - NEW ✅
+            // ====================================================
+            const cleanText = text.toLowerCase().trim();
+            const isReplyCmd = (cleanText === 'song' || cleanText === 'video');
 
+            if (isReplyCmd && msg.message.extendedTextMessage?.contextInfo?.quotedMessage) {
+                
+                // 1. Reply කරපු මැසේජ් එකේ Link එකක් තියෙනවද බලනවා
+                const quotedMsg = msg.message.extendedTextMessage.contextInfo.quotedMessage;
+                const quotedText = quotedMsg.conversation || quotedMsg.extendedTextMessage?.text || "";
+                
+                const urlMatch = quotedText.match(/(https?:\/\/[^\s]+)/);
+                
+                if (urlMatch) {
+                    const extractedUrl = urlMatch[0];
+                    console.log(`🔗 Extracted URL from Reply: ${extractedUrl}`);
+                    
+                    if (cleanText === 'song') {
+                        // .ss විදිහට හදලා යවනවා (එතකොට පරණ logic එකම වැඩ)
+                        return await mediaBot.handleSong(silentSock, from, `.ss ${extractedUrl}`);
+                    } 
+                    else if (cleanText === 'video') {
+                        // .sv විදිහට හදලා යවනවා
+                        return await mediaBot.handleVideo(silentSock, from, `.sv ${extractedUrl}`, isVip);
+                    }
+                }
+            }
             // ====================================================
             // 🎬 1. MOVIE DOWNLOADER
             // ====================================================
@@ -1645,15 +1671,25 @@ ${CONFIG.FOOTER}
                 }
             }
 
-            // ✅ AUTO LINK - YOUTUBE
-    if (isYtLink) {
-        if (SETTINGS.media && SETTINGS.video) {
-            // සාමාන්‍යයෙන් video ඩවුන්ලෝඩ් කරන function එකටම ලින්ක් එක යවනවා
-            return await mediaBot.handleVideo(silentSock, from, text, isVip);
-        } else {
-            return await sock.sendMessage(from, { text: "⚠️ YouTube Download Disabled." });
-        }
-    }
+            // ✅ AUTO LINK - YOUTUBE (ASK MODE 🎥)
+            if (isYtLink) {
+                // Link එක මැසේජ් එකේම තියෙන්න ඕනේ (Reply කරාම අල්ලගන්න)
+                const hiddenLink = text.trim(); 
+                
+                return await sock.sendMessage(from, { 
+                    text: `🎥 *YouTube Detected!*\n\n👇 *Reply with a format:*\n\n🎵 Type *SONG* for Audio\n🎬 Type *VIDEO* for Video\n\n🔗 _Link: ${hiddenLink}_`,
+                    contextInfo: {
+                        externalAdReply: {
+                            title: "Select Format",
+                            body: "Audio or Video?",
+                            thumbnail: { url: "https://i.imgur.com/4LXSJ8h.png" },
+                            sourceUrl: hiddenLink,
+                            mediaType: 1,
+                            renderLargerThumbnail: true
+                        }
+                    }
+                }, { quoted: msg });
+            }
         };
 
             
@@ -1889,6 +1925,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
