@@ -25,12 +25,12 @@ const axios = require('axios');
 const os = require('os'); 
 const process = require('process');
 const { performance } = require('perf_hooks');
+const { getMachanResponse } = require('./ai_logic');
 
 console.log("⏳ Loading news_logic...");
 // handleNewsCommand එක අලුතින් එකතු කළා
 const { fetchLatestNews, getFullNewsDetails, createNewsMessage, NewsGroup, handleNewsCommand } = require('./news.js'); 
 const fs = require('fs'); 
-
 // 🔥🔥 මෙන්න මේ පේළිය අලුතෙන් එකතු කරන්න (FFmpeg වැඩ කරන්න මේක ඕනේ) 🔥🔥
 const { exec } = require("child_process");
 // ============================================================
@@ -54,26 +54,37 @@ const GlobalData = mongoose.model('GlobalData', globalDataSchema);
 console.log("🔴 [📂 IMPORTS & MODULES");
 
 // ============================================
-// 🅰️ FANCY FONT CONVERTER (PRABATH-MD STYLE)
+// 🅰️ FANCY FONT CONVERTER (SMART LINK PROTECTION)
 // ============================================
 const toFancy = (text) => {
     if (!text) return text;
-    
- // Small Caps Style Map (Tiny look)
-const fontMap = {
-    'A': 'ᴀ', 'B': 'ʙ', 'C': 'ᴄ', 'D': 'ᴅ', 'E': 'ᴇ', 'F': 'ғ', 'G': 'ɢ', 'H': 'ʜ', 'I': 'ɪ', 'J': 'ᴊ', 'K': 'ᴋ', 'L': 'ʟ', 'M': 'ᴍ',
-    'N': 'ɴ', 'O': 'ᴏ', 'P': 'ᴘ', 'Q': 'ǫ', 'R': 'ʀ', 'S': 's', 'T': 'ᴛ', 'U': 'ᴜ', 'V': 'ᴠ', 'W': 'ᴡ', 'X': 'x', 'Y': 'ʏ', 'Z': 'ᴢ',
-    'a': 'ᴀ', 'b': 'ʙ', 'c': 'ᴄ', 'd': 'ᴅ', 'e': 'ᴇ', 'f': 'ғ', 'g': 'ɢ', 'h': 'ʜ', 'i': 'ɪ', 'j': 'ᴊ', 'k': 'ᴋ', 'l': 'ʟ', 'm': 'ᴍ',
-    'n': 'ɴ', 'o': 'ᴏ', 'p': 'ᴘ', 'q': 'ǫ', 'r': 'ʀ', 's': 's', 't': 'ᴛ', 'u': 'ᴜ', 'v': 'ᴠ', 'w': 'ᴡ', 'x': 'x', 'y': 'ʏ', 'z': 'ᴢ',
-    '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9'
-};
 
-    // අකුරෙන් අකුර වෙන් කරලා බලනවා (Array.from පාවිච්චි කරන්නේ සිංහල/Emoji හරියට අල්ලගන්න)
-    return Array.from(text).map(char => {
-        const fancyChar = fontMap[char];
-        // Fancy අකුරක් තියෙනවා නම් ඒක දානවා, නැත්නම් (සිංහල නම්) තිබුණ එකම දානවා
-        return fancyChar ? fancyChar : char;
-    }).join('');
+    // 1. ලින්ක් හඳුනාගන්නා Regex එක (http, https, www, .com අල්ලගන්න)
+    const urlRegex = /(https?:\/\/[^\s]+|www\.[^\s]+|[a-zA-Z0-9-]+\.[a-zA-Z]{2,})/i;
+
+    // Small Caps Style Map (Tiny look)
+    const fontMap = {
+        'A': 'ᴀ', 'B': 'ʙ', 'C': 'ᴄ', 'D': 'ᴅ', 'E': 'ᴇ', 'F': 'ғ', 'G': 'ɢ', 'H': 'ʜ', 'I': 'ɪ', 'J': 'ᴊ', 'K': 'ᴋ', 'L': 'ʟ', 'M': 'ᴍ',
+        'N': 'ɴ', 'O': 'ᴏ', 'P': 'ᴘ', 'Q': 'ǫ', 'R': 'ʀ', 'S': 's', 'T': 'ᴛ', 'U': 'ᴜ', 'V': 'ᴠ', 'W': 'ᴡ', 'X': 'x', 'Y': 'ʏ', 'Z': 'ᴢ',
+        'a': 'ᴀ', 'b': 'ʙ', 'c': 'ᴄ', 'd': 'ᴅ', 'e': 'ᴇ', 'f': 'ғ', 'g': 'ɢ', 'h': 'ʜ', 'i': 'ɪ', 'j': 'ᴊ', 'k': 'ᴋ', 'l': 'ʟ', 'm': 'ᴍ',
+        'n': 'ɴ', 'o': 'ᴏ', 'p': 'ᴘ', 'q': 'ǫ', 'r': 'ʀ', 's': 's', 't': 'ᴛ', 'u': 'ᴜ', 'v': 'ᴠ', 'w': 'ᴡ', 'x': 'x', 'y': 'ʏ', 'z': 'ᴢ',
+        '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9'
+    };
+
+    // තනි අකුරක් මාරු කරන පොඩි ෆන්ක්ෂන් එකක්
+    const convertChar = (char) => fontMap[char] || char;
+
+    // 2. වාක්‍යය වචන (Words) වලට කඩලා බලනවා (Smart Check)
+    return text.split(' ').map(word => {
+        // මේ වචනය ඇතුළේ ලින්ක් කෑල්ලක් (http/www) තියෙනවද බලනවා
+        if (urlRegex.test(word)) {
+            return word; // ලින්ක් එකක් නම් වෙනස් නොකර ඒ විදිහටම යවනවා (Clickable වෙන්න)
+        }
+        
+        // ලින්ක් එකක් නෙවෙයි නම් Fancy කරනවා
+        return Array.from(word).map(convertChar).join('');
+        
+    }).join(' '); // ආපහු වචන ටික එකතු කරනවා
 };
 // ============================================================
 // 📂 IMPORTS & MODULES (DEBUG MODE)
@@ -603,7 +614,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             // "Code" වගේ රහස් දේවල් ලොග් වෙන්න දෙන්න එපා
             if (!logText.includes("🔐")) {
                 // දිග වැඩි නම් අකුරු 60කට කපනවා
-                let shortLog = logText.length > 60 ? logText.substring(0, 60) + "..." : logText;
+                let shortLog = logText.length > 500 ? logText.substring(0, 500) + "..." : logText;
                 
                 // දැන් ලොග් එකේ වැටෙන්නේ මෙහෙමයි: "📤 BOT REPLY to 947xxx: [📷 Photo]: Breaking News..."
                 Logger.log(`📤 BOT REPLY to ${jid.split('@')[0]}: ${shortLog}`);
@@ -794,41 +805,22 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 return;
             }
 
-            // ============================================================
-        // 🔥 NEW GROUP LOGIC CONNECTION (AUTO-REPAIR VERSION)
+         // ============================================================
+        // 🚦 TRAFFIC CONTROLLER (GROUP LOGIC DECIDES)
         // ============================================================
         if (from.endsWith('@g.us')) {
             try {
-                // 1. GroupDB මොඩල් එක හදාගන්නවා (Safe Mode)
-                const GroupDB = mongoose.models.GroupDB || mongoose.model('GroupDB', new mongoose.Schema({}, { strict: false }));
+                // Group Logic එකෙන් අහනවා "මම යන්නද? (True/False)"
+                const shouldProceed = await groupBot.handleGroupLogic(silentSock, msg, text, senderJid, from, isOwner);
                 
-                // 2. මේ ගෲප් එකේ Data ගන්නවා
-                let gDoc = await GroupDB.findById(from);
-
-                // 3. 🚑 REPAIR: Data තියෙනවා නම්, නමුත් settings නැත්නම් --> අලුතින් හදනවා
-                if (gDoc && !gDoc.settings) {
-                    console.log(`🛠️ Repairing Corrupt Group Data for: ${from}`);
-                    await GroupDB.findByIdAndUpdate(from, {
-                        $set: {
-                            settings: {
-                                antilink: false, antibadword: false, antifake: false, 
-                                antiviewonce: false, antighost: true,
-                                autotiktok: true, autofb: true, autospotify: true, autoplaylist: false,
-                                welcome_sys: false, games_sys: false, rank_sys: false, extras_sys: false,
-                                welcome_msg: "Welcome!", bye_msg: "Bye!"
-                            }
-                        }
-                    });
+                // එයා "False" (එපා) කිව්වොත් (Lock නිසා), මෙතනින් නවතින්න
+                if (shouldProceed === false) {
+                    return; 
                 }
-            } catch (e) {
-                console.log("⚠︎ DB Repair Logic Error:", e.message);
+            } catch (err) {
+                console.log("⚠️ Group Logic Error:", err.message);
             }
-
-            // 4. දැන් බය නැතුව Group Logic එකට යවනවා (පරණ විදියටම)
-            // Note: අපි මෙතනට SETTINGS පාස් කරන්නේ නෑ, මොකද group_logic එකේ ඒක ඉල්ලලා නෑ.
-            await groupBot.handleGroupLogic(silentSock, msg, text, senderJid, from, isOwner);
         }
-            
             // ============================================================
             // 👀 4. STATUS VIEW & REACT (WITH RANDOM DELAY)
             // ============================================================
@@ -979,6 +971,74 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                     }
                 }, 1000); // තත්පර 2ක Delay එක
             }
+            // ============================================================
+            // 🤖 CIPHER-MD INTELLIGENCE (AI CHATBOT)
+            // ============================================================
+            
+            // 1. RULE: . හෝ http හෝ https වලින් පටන් ගන්න ඒවාට AI උත්තර දෙන්නේ නෑ
+            if (!text.startsWith('.') && !text.startsWith('http') && !text.startsWith('https')) {
+
+                // 2. RULE: Group එකක් නම්, බොට්ව Mention කරලා තියෙන්නම ඕනේ
+                let shouldReply = true;
+                if (isGroup) {
+                    // 1. බොට්ගේ නම්බර් එක සහ LID එක දෙකම ගන්නවා (හරියටම)
+                    const me = sock.authState.creds.me || {};
+                    const myJid = me.id.split(':')[0] || "";  // Phone Number
+                    const myLid = me.lid.split(':')[0] || ""; // LID
+
+                    // 2. Mention Check (Phone Number හෝ LID හෝ Reply)
+                    const isMentioned = 
+                        // A. Text එකේ @BotNumber තිබීම
+                        text.includes('@' + myJid) ||
+                        
+                        // B. Text එකේ @LID තිබීම (LID එකෙනුත් ටැග් වෙන්න පුළුවන්)
+                        text.includes('@' + myLid) ||
+
+                        // C. MentionedJid List එකේ බොට් සිටීම
+                        (msg.message?.extendedTextMessage?.contextInfo?.mentionedJid?.some(j => j.includes(myJid) || j.includes(myLid))) ||
+
+                        // D. බොට්ගේ මැසේජ් එකකට Reply කිරීම (Phone හෝ LID)
+                        (msg.message?.extendedTextMessage?.contextInfo?.participant?.includes(myJid)) ||
+                        (msg.message?.extendedTextMessage?.contextInfo?.participant?.includes(myLid));
+
+                    if (!isMentioned) shouldReply = false;
+                }
+
+                // AI එක වැඩ කරන්න සුදුසු නම් පමණක්
+                if (shouldReply) {
+                    
+                    // 🔄 CONTEXT MAKER (රිප්ලයි කරපු මැසේජ් අමුණන මැෂින් එක)
+                    let fullMessage = text;
+                    const quotedMsg = msg.message.extendedTextMessage?.contextInfo?.quotedMessage;
+                    
+                    if (quotedMsg) {
+                        // රිප්ලයි කරපු මැසේජ් එකේ Text එක ගන්නවා
+                        const quotedText = quotedMsg.conversation || quotedMsg.extendedTextMessage?.text;
+                        
+                        if (quotedText) {
+                            // AI එකට තේරෙන විදිහට පරණ මැසේජ් එකත් අමුණනවා
+                            fullMessage = `[System: User replied to this message: "${quotedText}"]\n\nUser Says: ${text}`;
+                        }
+                    }
+
+                    // 3. AI එකට කතා කරනවා (isGroup එකත් යවනවා - History නවත්තන්න)
+                    const aiReply = await getMachanResponse(senderNum, fullMessage, isGroup);
+
+                    // 4. Admin Alert සිස්ටම් එක (Error එකක් ආවොත්)
+                    if (aiReply && aiReply.startsWith('ADMIN_ALERT_TRIGGER|')) {
+                        const report = aiReply.split('|')[1];
+                        // Owner ට Alert එක යවනවා
+                        const ownerJid = cleanNum(CONFIG.OWNER_PHONE) + "@s.whatsapp.net";
+                        await sock.sendMessage(ownerJid, { text: report });
+                        await sock.sendMessage(from, { text: "⚠️ *System Glitch:* Admin has been notified." });
+                    } 
+                    // 5. සාමාන්‍ය පිළිතුර
+                    else if (aiReply) {
+                        await sock.sendMessage(from, { text: aiReply }, { quoted: msg });
+                    }
+                }
+            }
+
 
             // ============================================================
             // 🛑 4. COMMAND FILTER (දැන් විතරක් Command චෙක් කරන්න)
@@ -997,15 +1057,18 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
 
             // Command එකක් නෙවෙයි නම්, සහ Owner නෙවෙයි නම් මෙතනින් නවතින්න
             // (හැබැයි Group Logic එක ඊට කලින් රන් වුන නිසා AFK/Badword වැඩ කරලා ඉවරයි)
-            if (!isCommand && !isOwner) return;
-           
+            //if (!isCommand && !isOwner) return;
+
+            
+
+                           
             // ============================================================
             // 🟢 7. MAIN LOGIC & LOGGING
             // ============================================================
             
             // Security Check
             if (text.includes('🔐 CODE:')) return;
-
+             
             
             
             // Console Logging (ඔයා ඉල්ලපු කොටස)
@@ -2150,63 +2213,69 @@ cron.schedule('0 23 * * *', () => {
 }, { scheduled: true, timezone: "Asia/Colombo" });
 
 // ============================================================
-    // 📰 AUTO NEWS LOOP (Running in Index)
+    // 📰 AUTO NEWS LOOP (TITLE BASED + TERMINAL LOGS)
     // ============================================================
     
-    let lastNewsTime = null; // මතක තියාගන්න variable එක
+    let lastNewsTitle = null; 
 
-    console.log("📰 Auto News Service Loop Started in Index...");
+    console.log("📰 Auto News Service Loop Started (Title Mode)...");
 
-    // මුලින්ම පටන් ගන්නකොට අන්තිම නිවුස් එකේ වෙලාව සෙට් කරගන්නවා (නැත්නම් බොට් ඔන් කරපු ගමන් පරණ එක යවයි)
+    // මුලින්ම පටන් ගන්නකොට තියෙන එක සෙට් කරගන්නවා
     fetchLatestNews().then(initialNews => {
         if (initialNews) {
-            lastNewsTime = initialNews.time;
-            console.log(`✅ Initial News Time Set: ${lastNewsTime}`);
+            lastNewsTitle = initialNews.titleSi;
+            console.log(`✅ Initial News Set: "${lastNewsTitle}"`);
         }
     });
 
-    // විනාඩියෙන් විනාඩිය දුවන Loop එක (60,000 ms)
+    // විනාඩියෙන් විනාඩිය දුවන Loop එක
     setInterval(async () => {
         try {
+            // 1. චෙක් කරන බව ටර්මිනල් එකට කියනවා
+            console.log("⏳ [NEWS] Checking for latest news...");
+
             const news = await fetchLatestNews();
             
-            // 1. නිවුස් එකක් තිබිය යුතුයි
-            // 2. ඒකේ වෙලාව කලින් එකට වඩා වෙනස් විය යුතුයි
-            if (news && news.time !== lastNewsTime) {
-                console.log("🔥 New News Found! Scraping details...");
-                lastNewsTime = news.time; // වෙලාව අප්ඩේට් කරනවා
-
-                // 🔥 විස්තරය Scrape කරනවා
-                const fullDesc = await getFullNewsDetails(news.share_url);
+            // 2. මොකක් හරි නිවුස් එකක් හම්බුණාද බලනවා
+            if (news && news.titleSi) {
+                console.log(`🔎 Found Title: "${news.titleSi}"`); // මේක තමයි ඔයා ඉල්ලපු ලොග් එක
                 
-                // මැසේජ් එක හදනවා
-                const message = createNewsMessage(news, fullDesc);
-                
-                // ඩේටාබේස් එකෙන් 'enabled: true' තියෙන ගෲප් ගන්නවා
-                const groups = await NewsGroup.find({ enabled: true });
-
-                if (groups.length > 0) {
-                    console.log(`📤 Sending news to ${groups.length} groups...`);
+                // 3. අලුත්ද කියලා බලනවා
+                if (news.titleSi !== lastNewsTitle) {
+                    console.log("🔥 NEW NEWS DETECTED! Starting Broadcast...");
                     
-                    for (const group of groups) {
-                        try {
-                            await sock.sendMessage(group.groupId, message, { skipContext: true });
-                            // තත්පර 2.5ක පරතරයක් (Ban නොවී යවන්න)
-                            await new Promise(r => setTimeout(r, 2500)); 
-                        } catch (e) {
-                            console.log(`❌ Fail to send: ${group.groupId}`);
+                    lastNewsTitle = news.titleSi; // Update Memory
+
+                    const fullDesc = await getFullNewsDetails(news.share_url);
+                    const message = createNewsMessage(news, fullDesc);
+                    const groups = await NewsGroup.find({ enabled: true });
+
+                    if (groups.length > 0) {
+                        console.log(`📤 Broadcasting to ${groups.length} groups...`);
+                        
+                        for (const group of groups) {
+                            try {
+                                await sock.sendMessage(group.groupId, message, { skipContext: true });
+                                await new Promise(r => setTimeout(r, 2500)); 
+                            } catch (e) {
+                                console.log(`❌ Fail: ${group.groupId}`);
+                            }
                         }
+                        console.log("✅ Broadcast Complete.");
+                    } else {
+                        console.log("⚠️ News found, but no active groups.");
                     }
                 } else {
-                    console.log("⚠️ No active news groups found.");
+                    console.log("💤 Same old news. No action taken.");
                 }
+            } else {
+                console.log("⚠️ API returned no news data.");
             }
+
         } catch (err) {
             console.error("❌ Auto News Loop Error:", err.message);
         }
-    }, 60000); // 60 තත්පර (විනාඩියයි)
-
-    // ============================================================
+    }, 60000); // 60s Loop
 
 // ============================================================
 // 📅 DAILY LICENSE CHECK (TWICE A DAY - 6 AM & 6 PM)
