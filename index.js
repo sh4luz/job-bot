@@ -2248,8 +2248,9 @@ cron.schedule('0 23 * * *', () => {
                     
                     lastNewsTitle = news.titleSi; // Update Memory
 
-                    const fullDesc = await getFullNewsDetails(news.share_url);
-                    const message = createNewsMessage(news, fullDesc);
+                    //const fullDesc = await getFullNewsDetails(news.share_url);
+                    //const message = createNewsMessage(news, fullDesc);
+                    const message = createNewsMessage(news, null);
                     const groups = await NewsGroup.find({ enabled: true });
 
                     if (groups.length > 0) {
@@ -2325,6 +2326,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
