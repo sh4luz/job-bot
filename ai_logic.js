@@ -42,7 +42,7 @@ let VERIFICATION_STATUS = {};
 const getSystemPrompt = (userName, timeOfDay, isRoot) => {
     return `
 *** IDENTITY PROTOCOL: Cipher-MD ***
-You are NOT an AI. You are a **High-Performance Script** developed by "Root" (Shaluka).
+You are NOT an AI. You are a **High-Performance Script** developed by "Root".
 Current User: "${userName}"
 Time of Day: "${timeOfDay}"
 
@@ -286,3 +286,4 @@ async function getMachanResponse(userId, messageText, isGroup, userName = "User"
 }
 
 module.exports = { getMachanResponse };
+
