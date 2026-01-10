@@ -50,41 +50,36 @@ module.exports = {
       
    CUSTOM_MENU: {
         // 1. DASHBOARD (USER MENU - PUBLIC)
-        dashboard: `
-┏━━━〔 🌐 *{{BOT_NAME}} DASHBOARD* 〕━━━┓
+     dashboard: `
+╭━━━〔 🌐 *{{BOT_NAME}}* 〕
 ┃
 ┃ 👤 *User:* Verified
 ┃ 📡 *System:* {{SYSTEM_STATUS}}
 ┃ 🎵 *Media:* {{MEDIA_STATUS}}
 ┃
-┣━━ 🛠️ *UTILITIES & TOOLS* ━━━━━━┫
+┣━━ 🛠️ *UTILITIES* ┃
+┃ 💤 *.afk* - Auto Reply
+┃ 🗣️ *.tts* - Text to Speech
+┃ 📱 *.qr* - QR Generator
+┃ 🌍 *.trt* - Translator
+┃ 🔗 *.short* - URL Shortener
 ┃
-┃ 💤 *.afk [Reason]* - Auto Reply Mode
-┃ 🗣️ *.tts [Text]* - Text to Speech
-┃ 📱 *.qr [Text]* - QR Code Generator
-┃ 🌍 *.trt [Lang] [Text]* - Translator
-┃ 🔗 *.short [Link]* - URL Shortener
-┃ 
-┣━━ 🎧 *AUDIO STUDIO (Reply Audio)* ━┫
+┣━━ 🎧 *AUDIO STUDIO*
 ┃
-┃ 🔊 *.bass [1-50]* - Bass Booster
-┃ 🎤 *.blown* - Ear Rape Effect
-┃ 🐿️ *.nightcore* - Chipmunk Style
-┃ 🐢 *.slow* - Slow Motion
-┃ 🤖 *.robot* - Robotic Voice
+┃ 🔊 *.bass* 🐢 *.slow*
+┃ 🎤 *.blown* 🤖 *.robot*
+┃ 🐿️ *.nightcore*
 ┃
-┣━━ 📥 *DOWNLOADERS* ━━━━━━━━┫
+┣━━ 📥 *DOWNLOADERS*
 ┃
-┃ 🎬 *.movie [Name]* - Movie Download
-┃ 🎵 *.ss [Link]* - Song Download
-┃ 🎥 *.sv [Link]* - Video Download
-┃ 🖼️ *.sticker* - Make Sticker
-┃ 🌤️ *.weather [City]* - Weather Info
+┃ 🎬 *.movie* 🎵 *.ss*
+┃ 🎥 *.sv* 🖼️ *.sticker*
+┃ 🌤️ *.weather*
 ┃
-┗━━━━━━━━━━━━━━━━━━━━━━┛
-📢 *Official Channel:* {{LINK}}
+╰━━━━━━━━━━━━━━━━━━━
+📢 *Channel:* {{LINK}}
 {{FOOTER}}
-        `.trim(),
+`.trim(),
         // 👇 2. OWNER PANEL DESIGN
         ownerPanel: `
 👑 *{{BOT_NAME}} COMMANDS PANEL* 👑
@@ -149,6 +144,7 @@ module.exports = {
         'Referer': 'https://google.com'
     }
 };
+
 
 
 
