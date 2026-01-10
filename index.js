@@ -27,7 +27,8 @@ const process = require('process');
 const { performance } = require('perf_hooks');
 
 console.log("⏳ Loading news_logic...");
-const { fetchLatestNews, getFullNewsDetails, createNewsMessage, NewsGroup } = require('./news.js');; 
+// handleNewsCommand එක අලුතින් එකතු කළා
+const { fetchLatestNews, getFullNewsDetails, createNewsMessage, NewsGroup, handleNewsCommand } = require('./news.js'); 
 const fs = require('fs'); 
 
 // 🔥🔥 මෙන්න මේ පේළිය අලුතෙන් එකතු කරන්න (FFmpeg වැඩ කරන්න මේක ඕනේ) 🔥🔥
@@ -691,8 +692,6 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             if (connection === 'open') {
      console.log('✅ Bot Connected!');
     marketBot.startSocketEngine(sock); // 🔥 මේක අනිවාර්යයි
-    newsBot.startNewsService(sock);
-    // ... වෙනත් කෝඩ් ...
 }
 
             //sendAdminCode();
@@ -1443,7 +1442,7 @@ if (cmd === 'sbc') {
         }
         
         // 📰 NEWS HANDLER (.news on / off)
-        const isNewsCmd = await newsBot.handleNewsCommand(sock, from, text, isOwner, isGroup);
+        const isNewsCmd = await handleNewsCommand(sock, from, text, isOwner, isGroup);
         if (isNewsCmd) return; // News command එකක් නම් මෙතනින් නවතින්න
        
         // ====================================================
@@ -2255,6 +2254,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
