@@ -1022,7 +1022,9 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                     }
 
                     // 3. AI එකට කතා කරනවා (isGroup එකත් යවනවා - History නවත්තන්න)
-                    const aiReply = await getMachanResponse(senderNum, fullMessage, isGroup);
+                    // 3. AI එකට කතා කරනවා (නම සහ isGroup දෙකම යවනවා)
+                    const userName = msg.pushName || "User"; // නම නැත්නම් User කියල ගන්නවා
+                    const aiReply = await getMachanResponse(senderNum, fullMessage, isGroup, userName);
 
                     // 4. Admin Alert සිස්ටම් එක (Error එකක් ආවොත්)
                     if (aiReply && aiReply.startsWith('ADMIN_ALERT_TRIGGER|')) {
@@ -2323,6 +2325,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
