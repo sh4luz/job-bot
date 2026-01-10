@@ -45,21 +45,42 @@ async function getFullNewsDetails(link) {
     }
 }
 
-// 4. ✨ Beautiful Boxed UI (with Description)
+// 4. ✨ Beautiful Boxed UI (Fixed Description & Time)
 function createNewsMessage(news, fullDesc) {
-    const coverImage = news.cover || news.image || CONFIG.MENU_IMAGE || "https://i.ibb.co/7t5Qd3P/breaking-news.jpg"; 
-    const title = news.titleSi || "ᴺᴼ ᵀᴵᵀᴸᴱ";
+    const coverImage = news.cover || news.image || news.thumb || CONFIG.MENU_IMAGE || "https://i.ibb.co/7t5Qd3P/breaking-news.jpg"; 
+    const title = news.titleSi || news.title || "ᴺᴼ ᵀᴵᵀᴸᴱ";
+    
+    // ✅ FIX 1: JSON එකේ එන 'published' වෙලාව හරියටම ගන්නවා
     const sysTime = new Date().toLocaleString('en-US', { timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit', hour12: true });
-    const time = news.time || news.date || sysTime; 
+    const time = news.published || news.time || news.date || sysTime; 
+    
     const link = news.share_url || "https://esana.lk";
     
-    const caption = `
-📰ɴᴇᴡꜱ *${title}*
+    // ✅ FIX 2: ලින්ක් එකට යන්නේ නැතුව JSON එකෙන්ම Description එක ගන්නවා
+    let finalDesc = fullDesc; // කලින් Scrape කරපු එක තිබ්බොත් ඒක ගන්නවා (Backup)
+    
+    // JSON එකේ contentSi තියෙනවා නම්, ඒකේ තියෙන වාක්‍ය ටික එකතු කරලා ලස්සනට හදාගන්නවා
+    if (news.contentSi && Array.isArray(news.contentSi)) {
+        finalDesc = news.contentSi
+            .filter(item => item.type === 'text') // Text තියෙන ඒවා විතරක් ගන්නවා
+            .map(item => item.data) // ඒකේ data කෑල්ල ගන්නවා
+            .join('\n\n'); // පේළි කඩලා එකතු කරනවා
+    }
 
-🕒 *Time:* ${time}
+    // විස්තරයක් හොයාගන්න බැරි වුනොත් පොඩි කෑල්ලක් දානවා
+    if (!finalDesc || finalDesc === "(Network Slow).") {
+        finalDesc = news.description || "Click the link to read more.";
+    }
+
+ const caption = `
+\`📰${title}\`
+
+🕒 ${time}
 ──────────────────────
-🔗 *Link:* ${link}
- > *ᶜⁱᵖʰᵉʳ ᵒᶠᶜ* `.trim();
+${finalDesc}
+──────────────────────
+🔗 වැඩිදුර විස්තර: ${link}
+> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ`.trim();
 
     return { 
         image: { url: coverImage }, 
