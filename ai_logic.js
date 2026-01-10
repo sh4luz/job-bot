@@ -24,14 +24,18 @@ const CONFIG = {
     MAX_TOKENS: 1024,
     SESSION_DIR: "./sessions",
     RATE_LIMIT_MS: 3000, 
-    MAX_HISTORY_LINES: 15, 
+    MAX_HISTORY_LINES: 8, 
 };
 
 // API Keys (Rotation System)
+// --- [1. API KEYS ROTATION LIST] ---
 const API_KEYS = [
     process.env.GROQ_API_KEY_1,
-    process.env.GROQ_API_KEY_2
-];
+    process.env.GROQ_API_KEY_2,
+    process.env.GROQ_API_KEY_3,
+    process.env.GROQ_API_KEY_4,
+    process.env.GROQ_API_KEY_5
+].filter(key => key); // හිස් ඒවා අයින් කරගන්නවා
 let currentKeyIndex = 0;
 
 // Verification Memory
@@ -286,4 +290,5 @@ async function getMachanResponse(userId, messageText, isGroup, userName = "User"
 }
 
 module.exports = { getMachanResponse };
+
 
