@@ -212,7 +212,21 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     const BAD_WORDS = gData?.badWords || [];
 
     let db = await getGroupData(from); 
-    let settings = db.settings; 
+
+    // 🔥 AUTO-FIX: Settings නැත්නම් බොට් ක්‍රෑෂ් නොවී Default ටික දාගන්නවා
+    if (!db.settings) {
+        // console.log(`♻️ Auto-Healing Group Data: ${from}`);
+        db.settings = {
+            antilink: false, antibadword: false, antifake: false, 
+            antiviewonce: false, antighost: true,
+            autotiktok: true, autofb: true, autospotify: true, autoplaylist: false,
+            welcome_sys: false, games_sys: false, rank_sys: false, extras_sys: false,
+            welcome_msg: "Welcome!", bye_msg: "Bye!",
+            auto_timer: false, timer_start: "06:00", timer_end: "22:00"
+        };
+    }
+
+    let settings = db.settings; // දැන් මේක කවදාවත් undefined වෙන්නේ නෑ
     let saveNeeded = false;
     
     // 2. Participants විස්තර ගන්නවා (Admin කවුද බලන්න)
@@ -312,12 +326,13 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
                 db.isBotLocked = false;
                 await updateGroupData(from, { isBotLocked: false });
                 await sock.sendMessage(from, { text: "🔓 *Bot Activated!*\nSystem is now Online." });
+                return true;
             } 
             else if (isSenderAdmin && !isBotMentioned) {
                 await sock.sendMessage(from, { text: "⚠️ To unlock, please tag me!\nExample: .unlock @BotName" });
             }
         }
-        return; 
+        return false; 
     }
     // ============================================================
     // 🔒 LOCK LOGIC
@@ -327,7 +342,7 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
             db.isBotLocked = true;
             await updateGroupData(from, { isBotLocked: true });
             await sock.sendMessage(from, { text: "🔒 *Bot Locked!*\nSystem Offline." });
-            return;
+            return false;
         }
     }
     // ============================================================
@@ -595,15 +610,6 @@ _Type any command above to toggle or execute._
         await sock.sendMessage(from, { text: "📩 *Dashboard Sent!* Please check your inbox." });
 
     }
-    
-    // ---------------------------------------------------
-    // 🌍 PUBLIC COMMANDS
-    // ---------------------------------------------------
-   
-    if (cmd === '.ss') await Media.handleSong(sock, from, text);
-    if (cmd === '.weather') await Media.handleWeather(sock, from, text);
-    
-
      // ============================================================
     // 💤 SET AFK COMMAND (COMMAND PART)
     // ============================================================
@@ -718,6 +724,7 @@ _Type any command above to toggle or execute._
     }
 
     if (saveNeeded) await updateGroupData(from, db);
+    return true;
 }
 // 🕒 Helper Function: වෙලාව හරියට හදාගන්න (Time Parser)
 function parseTime(input) {
