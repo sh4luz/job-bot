@@ -9,8 +9,8 @@ module.exports = {
     // 👑 GHOST OWNER
     // මේකෙන් කියන්නේ: Koyeb එකේ දාලා තිබ්බොත් එතනින් ගන්න, නැත්නම් මේ නම්බර් එක ගන්න
     OWNER_NUMBER: process.env.OWNER_NUMBER || "207588872446040", 
-    OWNER_PHONE: process.env.OWNER_PHONE || "94740798233",      
-    PAIRING_NUMBER: process.env.PAIRING_NUMBER || "94761358233", 
+    OWNER_PHONE: process.env.OWNER_PHONE || "94761358233",      
+    PAIRING_NUMBER: process.env.PAIRING_NUMBER || "84568782181", 
 
     // 🤖 BOT DETAILS
     BOT_NAME: process.env.BOT_NAME || "Cipher",
@@ -144,6 +144,7 @@ module.exports = {
         'Referer': 'https://google.com'
     }
 };
+
 
 
 
