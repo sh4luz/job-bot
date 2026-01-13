@@ -13,13 +13,13 @@ module.exports = {
     PAIRING_NUMBER: process.env.PAIRING_NUMBER || "94761358233", 
 
     // 🤖 BOT DETAILS
-    BOT_NAME: process.env.BOT_NAME || "Cipher_Z",
+    BOT_NAME: process.env.BOT_NAME || "Cipher",
     
     // 👇 License Key එක Koyeb Settings වලින් ගන්න පුලුවන් විදිහට හැදුවා
     LICENSE_KEY: process.env.LICENSE_KEY || "",
     
     CHANNEL_LINK: "https://whatsapp.com/channel/0029Vb6o3EiGJP8CoA3Olr28",
-    FOOTER: "\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ ⚡︎",
+    FOOTER: "\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴍᴇᴅɪᴀ ⚡︎",
 
     // 👇 Database URL එක Koyeb එකෙන් ගන්න පුලුවන් විදිහට හැදුවා
     MONGO_URL: process.env.MONGO_URL || 'mongodb+srv://AgentZalu_db_user:kwLaJXzs3xdvAbKh@cluster0.wrm9huq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0',
@@ -134,7 +134,7 @@ module.exports = {
 📢 *Official Channel:* {{LINK}}
         `.trim(),
 
-        footer: "\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ ⚡︎"
+        footer: "\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴍᴇᴅɪᴀ  ⚡︎"
     },
 
     // 🌐 BROWSER HEADERS
@@ -144,6 +144,7 @@ module.exports = {
         'Referer': 'https://google.com'
     }
 };
+
 
 
 
