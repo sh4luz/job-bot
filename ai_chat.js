@@ -251,8 +251,9 @@ async function handleChatRequest(text, history, userName, isRoot, sock) {
     }
     // 👆 UPDATED BACKUP LOGIC 👆
 
-    return "⚠️ System Overload. All AI keys are currently busy. Please try again in 5 minutes.\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ-ꜱᴏʀʀʏ ꜰᴏʀ ᴛʜᴇ ᴅᴇʟᴀʏ";
+    return "⚠️ System Overload.\n ROOT script is currently busy..\n System error. Owner notified. Try again later.\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ-ꜱᴏʀʀʏ ꜰᴏʀ ᴛʜᴇ ᴅᴇʟᴀʏ";
 }
 
 
 module.exports = { handleChatRequest };
+
