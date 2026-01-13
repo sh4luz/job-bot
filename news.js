@@ -140,10 +140,11 @@ async function handleNewsCommand(sock, from, text, isOwner, isGroup) {
 function cleanDescription(text) {
     if (!text) return "";
     return text
-      .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, "")
-      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "")
-      .replace(/<[^>]*>/g, "")
-      .replace(/\s{2,}/g, " ")
+      .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, "") // Scripts අයින් කරයි
+      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "")   // Styles අයින් කරයි
+      .replace(/<br\s*\/?>/gi, "\n")                    // <br> ටැග් තිබ්බොත් ඒවා Enter විදිහට ගන්නවා
+      .replace(/<[^>]*>/g, "")                          // අනිත් HTML ටැග් මකනවා
+      .replace(/[ \t]{2,}/g, " ")                       // 🔥 FIX: Enter මකන්නේ නැතුව, අනවශ්‍ය හිස්තැන් (Space) විතරක් මකනවා
       .trim();
 }
 // Export All Needed Functions
