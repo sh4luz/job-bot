@@ -196,7 +196,7 @@ async function handleChatRequest(text, history, userName, isRoot, sock) {
             try {
                 const ownerJid = num.replace(/[^0-9]/g, "") + "@s.whatsapp.net";
                 await sock.sendMessage(ownerJid, { 
-                    text: "⚠️ *MAIN AI FAILURE*\n\nAll Llama Keys are dead!\n🔄 Activate Emergency Protocol: **Backup Key 8**."
+                    text: "⚠️ *MAIN AI FAILURE*\n\nAll Llama Keys are dead!\n🔄 Activate Emergency Protocol: *Backup Key 8*. \n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ ꜱᴇᴄᴜʀɪᴛʏ ᴀʟᴇʀᴛ 🛡️"
                 }, { skipContext: true });
             } catch (e) {
                 console.error(`❌ Chat Alert Failed for ${num}`); 
@@ -226,7 +226,7 @@ async function handleChatRequest(text, history, userName, isRoot, sock) {
                     try {
                         const ownerJid = num.replace(/[^0-9]/g, "") + "@s.whatsapp.net";
                         await sock.sendMessage(ownerJid, { 
-                            text: "💀 *SYSTEM DEAD (CRITICAL)*\n\nBackup Key 8 also Failed!\nChatbot is now completely OFFLINE."
+                            text: "💀 *SYSTEM DEAD (CRITICAL)*\n\nBackup Key 8 also Failed!\nChatbot is now completely OFFLINE.\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ ꜱᴇᴄᴜʀɪᴛʏ ʀɪꜱᴋ 🛡️"
                         }, { skipContext: true });
                     } catch (err) {}
                 }
@@ -251,7 +251,8 @@ async function handleChatRequest(text, history, userName, isRoot, sock) {
     }
     // 👆 UPDATED BACKUP LOGIC 👆
 
-    return "⚠️ System Overload. All AI keys are currently busy. Please try again in 5 minutes.";
+    return "⚠️ System Overload. All AI keys are currently busy. Please try again in 5 minutes.\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ-ꜱᴏʀʀʏ ꜰᴏʀ ᴛʜᴇ ᴅᴇʟᴀʏ";
 }
+
 
 module.exports = { handleChatRequest };
