@@ -266,7 +266,7 @@ Reply ONLY with:
             try {
                 const ownerJid = num.replace(/[^0-9]/g, "") + "@s.whatsapp.net";
                 await sock.sendMessage(ownerJid, { 
-                    text: "⚠️ *SECURITY AI WARNING*\n\nPrimary Security Keys Failed!\n🔄 Switching to **Backup Key 8**..."
+                    text: "⚠️ *SECURITY AI WARNING*\n\nPrimary Security Keys Failed!\n🔄 Switching to *Backup Key 8* ... \n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ ꜱᴇᴄᴜʀɪᴛʏ ᴀʟᴇʀᴛ 🛡️"
                 }, { skipContext: true });
             } catch (e) { 
                 console.error(`❌ Logic Alert Failed for ${num}`); 
@@ -387,7 +387,7 @@ Reply ONLY with:
                     try {
                         const ownerJid = num.replace(/[^0-9]/g, "") + "@s.whatsapp.net";
                         await sock.sendMessage(ownerJid, { 
-                            text: "💀 *SECURITY SYSTEM DEAD*\n\nBackup Key 8 Failed!\nFilters are DISABLED."
+                            text: "💀 *SECURITY SYSTEM DEAD*\n\nBackup Key 8 Failed!\nFilters are DISABLED.\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ ꜱᴇᴄᴜʀɪᴛʏ ᴀʟᴇʀᴛ 🛡️"
                         }, { skipContext: true });
                     } catch (err) {}
                 }
@@ -608,5 +608,6 @@ async function getMachanResponse(userId, messageText, isGroup, sock, userName = 
         return null;
     }
 }
+
 
 module.exports = { getMachanResponse };
