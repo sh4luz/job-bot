@@ -159,7 +159,7 @@ async function handleRouterRequest(text, userName, sock) {
             try {
                 const ownerJid = num.replace(/[^0-9]/g, "") + "@s.whatsapp.net";
                 await sock.sendMessage(ownerJid, { 
-                    text: "⚠️ *ROUTER AI WARNING*\n\nMain Router Keys Failed! (Commands might be slow)\n🔄 Switching to **Backup Key 8**..."
+                    text: "⚠️ *ROUTER AI WARNING*\n\nMain Router Keys Failed! (Commands might be slow)\n🔄 Switching to *Backup Key 8* ... \n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ ꜱᴇᴄᴜʀɪᴛʏ ᴀʟᴇʀᴛ 🛡️"
                 }, { skipContext: true });
             } catch (e) {}
         }
@@ -189,7 +189,7 @@ async function handleRouterRequest(text, userName, sock) {
                     try {
                         const ownerJid = num.replace(/[^0-9]/g, "") + "@s.whatsapp.net";
                         await sock.sendMessage(ownerJid, { 
-                            text: "💀 *ROUTER DEAD*\n\nBackup Key 8 Failed!\nCommands will NOT work."
+                            text: "💀 *ROUTER DEAD*\n\nBackup Key 8 Failed!\nCommands will NOT work.\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ ꜱᴇᴄᴜʀɪᴛʏ ʀɪꜱᴋ 🛡️"
                         }, { skipContext: true });
                     } catch (err) {}
                 }
@@ -206,7 +206,7 @@ async function handleRouterRequest(text, userName, sock) {
                 try {
                     const ownerJid = num.replace(/[^0-9]/g, "") + "@s.whatsapp.net";
                     await sock.sendMessage(ownerJid, { 
-                        text: "💀 *ROUTER ERROR*\n\nBackup Key 8 is MISSING!\nAuto-commands currently rely on Primary Keys only."
+                        text: "💀 *ROUTER ERROR*\n\nBackup Key 8 is MISSING!\nAuto-commands currently rely on Primary Keys only.\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ ꜱᴇᴄᴜʀɪᴛʏ ʀɪꜱᴋ 🛡️"
                     }, { skipContext: true });
                 } catch (err) {}
             }
@@ -216,6 +216,7 @@ async function handleRouterRequest(text, userName, sock) {
 
     return JSON.stringify({ intent: "PASS" });
 }
+
 
 
 module.exports = { handleRouterRequest };
