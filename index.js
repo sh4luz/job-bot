@@ -443,7 +443,7 @@ async function startBot() {
     
     
 
-const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
+const sessionName = process.env.SESSION_ID || CONFIG.SESSION_ID || 'cipher_default_session';
     const { state, saveCreds } = await useMongoDBAuthState(sessionName);
     GLOBAL_SAVE_CREDS = saveCreds;
     console.log("🔄 Initializing WhatsApp Connection...");
@@ -2351,6 +2351,7 @@ server.listen(port, () => {
 });
 
 // --------------------
+
 
 
 
