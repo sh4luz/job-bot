@@ -1,4 +1,5 @@
 const fs = require('fs');
+const { Canvas, loadImage } = require('skia-canvas');
 const path = require('path');
 const CONFIG = require('./config');
 const Media = require('./media_logic'); 
@@ -116,85 +117,179 @@ async function updateGroupData(jid, data) {
     // මේකෙන් පරණ ඩේටා ඔක්කොම අයින් වෙලා, අලුත් එක විතරක් ඉතුරු වෙනවා (Loop එක නවතී).
     await GroupDB.replaceOne({ _id: jid }, data, { upsert: true });
 }
+// 🎨 [HELPER] CANVAS GENERATOR (Styles 1 & 3 Only)
+async function getWelcomeCanvas(ppUrl, gName, count) {
+    const size = 1024;
+    const canvas = new Canvas(size, size);
+    const ctx = canvas.getContext('2d');
+    
+    // Style 1 හෝ 3 විතරයි පාවිච්චි කරන්නේ
+    const styleId = Math.random() > 0.5 ? 1 : 3; 
+    const watermark = "CIPHER-MD VISUAL ENGINE v2.0";
 
-// ============================================================
-// 👋 EVENT HANDLER: WELCOME & GOODBYE (PREMIUM ENGLISH)
-// ============================================================
+    let img;
+    try { 
+        img = await loadImage(ppUrl || DEFAULT_IMG_PATH); 
+    } catch (e) { 
+        img = await loadImage(DEFAULT_IMG_PATH); 
+    }
+
+    // 1. Background Blur
+    ctx.filter = 'blur(50px) brightness(0.5)';
+    ctx.drawImage(img, -50, -50, size + 100, size + 100);
+    ctx.filter = 'none';
+
+    // 2. Styles Logic (1 & 3)
+    if (styleId === 1) {
+        ctx.strokeStyle = 'rgba(0, 242, 255, 0.1)';
+        for (let i = 0; i < size; i += 60) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, size); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(size, i); ctx.stroke();
+        }
+    } else {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 20; i++) {
+            ctx.beginPath(); ctx.moveTo(Math.random() * size, Math.random() * size);
+            ctx.lineTo(Math.random() * size, Math.random() * size); ctx.stroke();
+        }
+    }
+
+    // 3. Highlight Beam
+    ctx.save();
+    const beamGrad = ctx.createLinearGradient(0, 0, size, size);
+    beamGrad.addColorStop(0, 'rgba(0, 242, 255, 0)');
+    beamGrad.addColorStop(0.5, 'rgba(0, 242, 255, 0.15)'); 
+    beamGrad.addColorStop(1, 'rgba(0, 242, 255, 0)');
+    ctx.fillStyle = beamGrad; ctx.rotate(-15 * Math.PI / 180);
+    ctx.fillRect(-size, size / 3, size * 2, 150); ctx.restore();
+
+    // 4. ✅ AVATAR CENTERED (පොටෝ එක හරි මැදට ගත්තා)
+    const centerX = size / 2;
+    const centerY = size / 2; // මැදටම ගත්තා
+    const radius = 250; // පොඩ්ඩක් ලොකු කළා ලස්සන නිසා
+
+    ctx.save();
+    ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 12; ctx.shadowBlur = 40; ctx.shadowColor = '#00f2ff';
+    ctx.beginPath(); ctx.arc(centerX, centerY, radius + 15, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    
+    ctx.save();
+    ctx.beginPath(); ctx.arc(centerX, centerY, radius, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(img, centerX - radius, centerY - radius, radius * 2, radius * 2); ctx.restore();
+
+    // 5. ✅ TEXT LAYOUT (පිළිවෙළට සකස් කළා)
+    ctx.textAlign = 'center';
+    
+    // 1. "W E L C O M E" Label (මැද රවුමට පහළින්)
+    ctx.font = 'bold 60px sans-serif'; 
+    ctx.strokeStyle = 'rgba(0, 242, 255, 0.8)';
+    ctx.lineWidth = 3; 
+    ctx.strokeText("W E L C O M E", centerX, centerY + radius + 120);
+
+    // 2. Group Name & Count (මේක පොඩ්ඩක් ඉහළට ගත්තා)
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)'; 
+    ctx.font = '35px sans-serif';
+    // කලින් තිබ්බ +210 වෙනුවට +190 ට ගත්තා
+    ctx.fillText(`${gName} • MEMBER #${count}`, centerX, centerY + radius + 190);
+
+    // 3. Watermark (මේක තවත් පල්ලෙහාට කරා)
+    ctx.globalAlpha = 0.3; 
+    ctx.font = 'bold 25px sans-serif'; 
+    ctx.fillStyle = '#ffffff';
+    // කලින් තිබ්බ size - 50 වෙනුවට size - 30 ට ගත්තා
+    ctx.fillText(watermark, centerX, size - 30);
+
+    return await canvas.toBuffer('png');
+}
+
 async function handleGroupEvent(sock, update) {
     const { id, participants, action } = update;
     
-    // Check Global Master Switch (MongoDB)
+    // 1. Global & Local Switch Check
     const gData = await GlobalData.findById("bot_master_data");
     const GLOBAL_SETTINGS = gData?.settings || { g_welcome: true };
     if (GLOBAL_SETTINGS.g_welcome === false) return;
 
-    // Check Group Local Switch
-    let db = await getGroupData(id); // await දැම්මා
-    if (!db.settings.welcome_sys) return; 
+    let db = await getGroupData(id); 
+    if (!db?.settings?.welcome_sys) return;
 
-    // Fetch Group Metadata
+    // 2. Fetch Group Metadata
     let groupMeta;
-    try { groupMeta = await sock.groupMetadata(id); } catch(e) { groupMeta = { subject: 'Community', participants: [] }; }
+    try { 
+        groupMeta = await sock.groupMetadata(id); 
+    } catch(e) { 
+        groupMeta = { subject: 'Community', participants: [] }; 
+    }
 
-    for (const participant of participants) {
-        const user = participant.id || String(participant);
-        if (!user.includes('@')) continue;
-        const userName = user.split('@')[0];
+if (action === 'add') {
+        for (const participant of participants) {
+            const userJid = participant.id || String(participant);
+            if (!userJid.includes('@')) continue;
 
-        // 🖼️ 1. Resolve Profile Picture
-        let ppUrl;
-        try { ppUrl = await sock.profilePictureUrl(user, 'image'); } catch (e) { ppUrl = null; }
-        
-        // 🖼️ 2. Determine Image Source (DP or Default)
-       const imageMessage = { url: ppUrl ? ppUrl : CONFIG.MENU_IMAGE };
-        // 🕒 3. Timestamp
-        const date = new Date().toLocaleDateString('en-GB');
-        const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            // 🕒 1. ටයිම් එක හදාගමු
+            const date = new Date().toLocaleDateString('en-GB');
+            const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 
-        // 👋 HANDLE ADD (WELCOME)
-        if (action === 'add') {
+            // 👤 2. [ULTIMATE NAME RESOLVER] - නම්බර් එක වෙනුවට නම ගැනීම
+            let userName = userJid.split('@')[0]; // Default එක නම්බර් එක
+            
+            try {
+                // ක්‍රමය A: බොට්ගේ Contact Store එකෙන් නම බැලීම
+                const contactName = await sock.getName(userJid);
+                
+                if (contactName && !contactName.includes('@')) {
+                    userName = contactName;
+                } else {
+                    // ක්‍රමය B: සර්වර් එකෙන් Notify Name එක කෙලින්ම ඉල්ලීම
+                    const [res] = await sock.onWhatsApp(userJid);
+                    if (res && res.notify) {
+                        userName = res.notify;
+                    }
+                }
+            } catch (e) {
+                userName = userJid.split('@')[0]; // ඔක්කොම අවුල් නම් නම්බර් එක
+            }
+
+            // 🖼️ 3. ප්‍රොෆයිල් පික්චර් එක ගැනීම
+            let ppUrl;
+            try { ppUrl = await sock.profilePictureUrl(userJid, 'image'); } catch (e) { ppUrl = null; }
+            
+            // 🎨 4. කැන්වස් එක ඇඳීම (දැන් නම හරියටම පාස් වෙනවා)
+           const canvasBuffer = await getWelcomeCanvas(ppUrl, groupMeta.subject, groupMeta.participants.length);
+
+            // 👋 5. වෙල්කම් මැසේජ් එක
             const welcomeCaption = `
-┏━━━〔 ✨ 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 〕━━━┓
+┏━━━━〔✨𝐖𝐄𝐋𝐂𝐎𝐌𝐄 〕━━━┓
 ┃
 ┃ 👤 *Member:* @${userName}
 ┃ 🏠 *Group:* ${groupMeta.subject}
 ┃ 🔢 *Count:* #${groupMeta.participants.length}
 ┃ 📅 *Joined:* ${date} at ${time}
 ┃
-┣━━━━━━━━━━━━━━━━━━┫
+┣━━━━━━━━━━━━━━━━━━━┫
 ┃
 ┃ Hello and warm greetings! 👋
-┃ We are thrilled to have you here.
-┃ Please verify the rules and make yourself at home.
 ┃
-┗━━━━━━━━━━━━━━━━━━┛
+┃ We are thrilled to have 
+┃  you here.
+┃
+┃ Please verify the rules and
+┃  make yourself at home.
+┃
+┗━━━━━━━━━━━━━━━━━━━┛
 
 ❝ _${db.settings.welcome_msg}_ ❞
             `.trim();
 
-            if (imageMessage) await sock.sendMessage(id, { image: imageMessage, caption: welcomeCaption, mentions: [user] });
-            else await sock.sendMessage(id, { text: welcomeCaption, mentions: [user] });
-
-        // 👋 HANDLE REMOVE (GOODBYE)
-        } else if (action === 'remove') {
-            const byeCaption = `
-┏━━━〔 🥀 𝐆𝐎𝐎𝐃𝐁𝐘𝐄 〕━━━┓
-┃
-┃ 👤 *User:* @${userName}
-┃ 🏠 *From:* ${groupMeta.subject}
-┃ 📉 *Remaining:* ${groupMeta.participants.length - 1}
-┃
-┗━━━━━━━━━━━━━━━━━━┛
-
-It's sad to see you go. Best of luck on your journey!
-            `.trim();
-
-            if (imageMessage) await sock.sendMessage(id, { image: imageMessage, caption: byeCaption, mentions: [user] });
-            else await sock.sendMessage(id, { text: byeCaption, mentions: [user] });
+            // 🚀 6. පින්තූරය යැවීම
+            await sock.sendMessage(id, { 
+                image: canvasBuffer, 
+                caption: welcomeCaption, 
+                mentions: [userJid] 
+            });
         }
     }
-}
-
+}    
 // ============================================================
 // ⚙️ MAIN LOGIC CONTROLLER
 // ============================================================
