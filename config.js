@@ -25,7 +25,7 @@ module.exports = {
     MONGO_URL: process.env.MONGO_URL || 'mongodb+srv://AgentZalu_db_user:kwLaJXzs3xdvAbKh@cluster0.wrm9huq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0',
  
     MENU_IMAGE: process.env.MENU_IMAGE || "https://i.ibb.co/Fqkx25c5/balloon-Minimalist-Desktop-Wallpaper-1.png",
-    SESSION_ID: "cipher_md_session_v1", // ඔයාට කැමති නමක් මෙතන දෙන්න
+    SESSION_ID: "cipher_md_session_444484", // ඔයාට කැමති නමක් මෙතන දෙන්න
     // 👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇
     // 🛑 WARNING: DO NOT EDIT ANYTHING BELOW THIS LINE!
     // 🛑 අවවාදයයි: මෙතැනින් පහළ කිසිම දෙයක් වෙනස් කරන්න එපා!
@@ -144,6 +144,7 @@ module.exports = {
         'Referer': 'https://google.com'
     }
 };
+
 
 
 
