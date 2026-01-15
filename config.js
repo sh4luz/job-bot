@@ -19,7 +19,7 @@ module.exports = {
     LICENSE_KEY: process.env.LICENSE_KEY || "",
     
     CHANNEL_LINK: "https://whatsapp.com/channel/0029Vb6o3EiGJP8CoA3Olr28",
-    FOOTER: "\n\n⚡ Powered by Cypher_MD ⚡",
+    FOOTER: "\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴍᴇᴅɪᴀ ⚡︎",
 
     // 👇 Database URL එක Koyeb එකෙන් ගන්න පුලුවන් විදිහට හැදුවා
     MONGO_URL: process.env.MONGO_URL || 'mongodb+srv://USER:PASS@HOST/',
@@ -129,7 +129,7 @@ module.exports = {
 📢 *Official Channel:* {{LINK}}
         `.trim(),
 
-        footer: "\n\n⚡ Powered by Cypher_MD ⚡"
+        footer: "\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴍᴇᴅɪᴀ ⚡︎"
     },
 
     // 🌐 BROWSER HEADERS
@@ -139,5 +139,6 @@ module.exports = {
         'Referer': 'https://google.com'
     }
 };
+
 
 
