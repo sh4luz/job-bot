@@ -13,14 +13,12 @@ const { OWNER_NUMBER, OWNER_PHONE } = require('./config.js');
 dotenv.config();
 
 
-// --- [CONFIGURATIONS] ---
 const CONFIG = {
     MODEL: "openai/gpt-oss-120b", 
     TEMPERATURE: 0.4,                 
     MAX_TOKENS: 3000,                 
 };
 
-// --- [API KEYS ROTATION] ---
 const PRIMARY_KEYS = [
     process.env.GROQ_API_KEY_5,
     process.env.GROQ_API_KEY_6,
@@ -28,24 +26,17 @@ const PRIMARY_KEYS = [
 ].filter(key => key);
 const BACKUP_KEY = process.env.GROQ_API_KEY_8;
 
-// --- [DYNAMIC SYSTEM PROMPT GENERATOR] ---
 const getSystemPrompt = (userName, isRoot, userMessage) => {
-    // 1. වෙලාව සහ දවස ගන්න (2026 වසර ලෙස සකසන ලදී)
     const now = new Date();
     const fullDate = now.toLocaleDateString('en-GB', { timeZone: 'Asia/Colombo' });
     const simpleTime = now.toLocaleTimeString('en-US', { timeZone: 'Asia/Colombo', hour12: true });
     
-    // වෙලාව (පැය) ගන්නවා Greeting Logic එකට
     const hour = now.getHours();
     
-    // විශේෂ කොන්දේසිය: පාන්දර 1-8 අතරද?
     const isMorningTime = hour >= 1 && hour <= 8;
 
     const msg = (userMessage || "").toLowerCase();
 
-    // ============================================================
-    // 🧱 THE BASE (අත්තිවාරම - යාවත්කාලීන කරන ලදී)
-    // ============================================================
     let systemPrompt = `
 *** IDENTITY PROTOCOL: Cipher-MD ***
 You are NOT an AI model. You are a **High-Performance Script** executed by "Root" NAME is CIPHER .
@@ -85,11 +76,7 @@ User Status: ${isRoot ? "ROOT ADMIN (MASTER)" : "GUEST USER"}
 2. **ZERO FLUFF:** Direct answers only.
 3. **EXCEPTION:** If user asks "Explain", "Teach", or "Guide", THEN provide full details.
 `;
-    // ============================================================
-    // 🧩 DYNAMIC MODULES (අවශ්‍ය නම් විතරක් ඇඩ් වෙන කෑලි)
-    // ============================================================
 
-    // ➤ MODULE 1: MATH & IDENTITY LOGIC (කවුද ඇහුවොත් / ගණන් ඇහුවොත්)
     if (msg.match(/who are|how.*?work|are you ai|math|solve|calculate|equation|who.*?you|your.*?name|created.*?you|bot|ai|intelligence|sum|minus|multiply|divide|root|percentage|log|algebra|geometry|ගණිතය|විසඳන්න/i)) {
         systemPrompt += `
 \n*** 🧮 LOGIC & IDENTITY MODULE ***
@@ -103,7 +90,6 @@ User Status: ${isRoot ? "ROOT ADMIN (MASTER)" : "GUEST USER"}
 `;
     }
 
-    // ➤ MODULE 2: TRANSLATOR (Translate කරන්න කිව්වොත්)
     if (msg.match(/translate|parivarthanaya|meaning|change language|sinhala to|english to|theruma|sinhalata|engalantheta|pariwarthana|bhashawa|language|convert|transcribe|interpret|sinhalaen|englishwen|පරිවර්තනය|තේරුම|භාෂාව/i)) {
         systemPrompt += `
 \n*** 🌐 TRANSLATOR MODULE ***
@@ -113,9 +99,6 @@ User Status: ${isRoot ? "ROOT ADMIN (MASTER)" : "GUEST USER"}
 `;
     }
 
-    // ➤ MODULE 3: CODING EXPERT (Code එකක් ඉල්ලුවොත්)
-// ➤ MODULE 3: ELITE CODING ARCHITECT (Code එකක් ඉල්ලුවොත්)
-    // Regex එකට තව වචන එකතු කළා (node, api, function, deploy)
     if (msg.match(/code|script|html|js|python|node|api|function|error|fix|bug|deploy|command|css|java|cpp|csharp|php|react|database|sql|json|variable|const|syntax|compile|run|output|terminal|git|github|npm|hosting|server|backend|frontend/i)) {
         systemPrompt += `
 \n*** 💻 ELITE CODING MODULE ***
@@ -135,7 +118,6 @@ User Status: ${isRoot ? "ROOT ADMIN (MASTER)" : "GUEST USER"}
 `;
     
     }
-// ➤ MODULE 4: MASTER TUTOR (යමක් පැහැදිලිව ඉගැන්වීමට)
     // Regex: explain, teach, what is, learn, guide, tutorial, kiyala denna, pahadili, visthara
     if (msg.match(/explain|teach|what is|how to|learn|guide|tutorial|kiyala|visthara|pahadili|terun|therun|monawada|kohomada|danaganna|iganna|kiyannako|vistara|pahasu|help|info|definition|meaning|මොකක්ද|විස්තර|පැහැදිලි|උගන්වන්න/i)) {
         systemPrompt += `
@@ -163,7 +145,6 @@ User Status: ${isRoot ? "ROOT ADMIN (MASTER)" : "GUEST USER"}
     }
     return systemPrompt;
 };
-// --- [MAIN FUNCTION] ---
 async function handleChatRequest(text, history, userName, isRoot, sock) {
     const systemPrompt = getSystemPrompt(userName, isRoot, text);
     const cleanHistory = history.filter(msg => msg.role !== "system");
@@ -188,9 +169,8 @@ async function handleChatRequest(text, history, userName, isRoot, sock) {
 
     // 👇 CHAT ALERT CODE (DUAL SEND) 👇
     if (sock) {
-        // නම්බර් දෙකම ලිස්ට් එකකට ගන්නවා (හිස් ඒවා අයින් කරනවා)
         const owners = [OWNER_NUMBER, OWNER_PHONE].filter(n => n);
-        const uniqueOwners = [...new Set(owners)]; // ඩුප්ලිකේට් අයින් කරනවා
+        const uniqueOwners = [...new Set(owners)];
 
         for (const num of uniqueOwners) {
             try {
@@ -233,7 +213,6 @@ async function handleChatRequest(text, history, userName, isRoot, sock) {
             }
         }
     } else {
-        // 🔥 මෙන්න මෙතන තමයි අපි අලුතින් මැසෙජ් එක දැම්මේ
         console.log(chalk.red("⚠️ No Backup Key (Key 8) Found in .env file!"));
         
         if (sock) {

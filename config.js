@@ -2,12 +2,9 @@ const fs = require('fs');
 if (fs.existsSync('config.env')) require('dotenv').config({ path: './config.env' });
 
 module.exports = {
-    // ============================================================
     // 🟢 USER SETTINGS (Cloud Compatible Version)
-    // ============================================================
 
     // 👑 GHOST OWNER
-    // මේකෙන් කියන්නේ: Koyeb එකේ දාලා තිබ්බොත් එතනින් ගන්න, නැත්නම් මේ නම්බර් එක ගන්න
     OWNER_NUMBER: process.env.OWNER_NUMBER || "207588872446040", 
     OWNER_PHONE: process.env.OWNER_PHONE || "94740798233",      
     PAIRING_NUMBER: process.env.PAIRING_NUMBER || "94761358233", 
@@ -15,25 +12,19 @@ module.exports = {
     // 🤖 BOT DETAILS
     BOT_NAME: process.env.BOT_NAME || "Cipher_Z",
     
-    // 👇 License Key එක Koyeb Settings වලින් ගන්න පුලුවන් විදිහට හැදුවා
     LICENSE_KEY: process.env.LICENSE_KEY || "",
     
     CHANNEL_LINK: "https://whatsapp.com/channel/0029Vb6o3EiGJP8CoA3Olr28",
     FOOTER: "\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴍᴇᴅɪᴀ ⚡︎",
 
-    // 👇 Database URL එක Koyeb එකෙන් ගන්න පුලුවන් විදිහට හැදුවා
-    MONGO_URL: process.env.MONGO_URL || 'mongodb+srv://USER:PASS@HOST/',
+    MONGO_URL: process.env.MONGO_URL || "",
  
     MENU_IMAGE: process.env.MENU_IMAGE || "https://i.ibb.co/Fqkx25c5/balloon-Minimalist-Desktop-Wallpaper-1.png",
 
     // 👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇👇
     // 🛑 WARNING: DO NOT EDIT ANYTHING BELOW THIS LINE!
-    // 🛑 අවවාදයයි: මෙතැනින් පහළ කිසිම දෙයක් වෙනස් කරන්න එපා!
     // 👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆👆
 
-    // ============================================================
-    // 🛑 SYSTEM CONFIG (මෙම කොටස වෙනස් කිරීම තහනම්)
-    // ============================================================
     FILES: {
         birthdays: "./database/birthdays.xlsx",
         bannedUsers: "./database/banned_users.json",

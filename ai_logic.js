@@ -20,7 +20,6 @@ const PRIMARY_KEYS = [
 const BACKUP_KEY = process.env.GROQ_API_KEY_8;
 const { OWNER_NUMBER, OWNER_PHONE } = require('./config.js');
 
-// 📂 අලුත් ෆයිල් දෙක සම්බන්ධ කරගැනීම
 const routerAI = require('./ai_router');
 const chatAI = require('./ai_chat');
 
@@ -34,7 +33,6 @@ const CONFIG = {
 // 🔥 BIG AI SWITCH (DEFAULT: ON)
 let BIG_AI_ACTIVE = true;
 
-// --- [LAYER 0: IDENTITY & VERIFICATION SYSTEM] ---
 let VERIFICATION_STATUS = {}; 
 
 const checkIdentity = (userId, text) => {
@@ -91,39 +89,29 @@ const checkIdentity = (userId, text) => {
     return { isRoot: false, reply: null };
 };
 
-// --- [LAYER 0.5: BAD WORDS LIST] ---
 const BAD_WORDS = [
-    // --- English Standard ---
     "fuck", "shit", "bitch", "asshole", "bastard", "dick", "pussy", "cunt", "motherfucker", "suck", "deepshit", "fucker", "fucking", "idiot", "stupid", "dumb", "hell", "slut", "whore",
 
-    // --- Singlish (Commonly used phonetic versions) ---
     "ponnaya", "hutto", "hutta", "paka", "pakaya", "wesige", "hukana", "kari", "balla", "kariya", 
     "ammata", "hukanawa", "puka", "paiya", "wal", "ballige", "thopi", "nodakin", "musalaya", 
     "kalakanni", "gona", "haraka", "moodaya", "ammapa", "hukannala", "pakala", "wesiyo", "huththa",
     "payiya", "kariya", "kalla", "baduwa", "thattu", "ponna", "gonna", "gonno", "walaththaya", 
     "paraya", "genta", "gu", "guu", "kannaya", "kannada",
-    // --- 🔞 NSFW Keywords (Newly Added) ---
     "sex", "porn", "xxx", "nude", "naked", "erotic", "xvideo", "brazzers", "adult", "xnxx", "xhamster",
-    // --- Sinhala Unicode (සිංහල අකුරින්) ---
     "පක", "හුත්ත", "හුකන", "පොන්න", "කැරි", "වේසි", "බල්ලා", "පුක", "පයිය", "පකයා", "වේසිගෙ", 
     "අම්මට", "වල්", "කැරියා", "කාලකන්නි", "මූසලයා", "ගොනා", "හරකා", "මෝඩයා", "නොදකින්", "පරයා", 
     "වේසිගෙපුතා", "හුත්ති", "ගූ", "කන්නයා", "බල්ලො", "පොන්නය", "පොන්නයෝ", "බල්ලි", "හුත්තෝ",
     "හුකපන්", "පකය", "තිරිසනා", "අමනයා", "කුපාඩියා", "අවජාතකයා", "සක්කිලියා",
 
-    // --- Variations & Abbreviations ---
     "wesi", "hukapan", "fck", "shit", "bitchy", "pko", "huttoh", "huththo"
 ];
 
 
-// මේ පේළිය හොයාගෙන මේ විදිහට වෙනස් කරන්න
-// --- [UPDATED TOXIC CHECKER] ---
 const isToxic = (text) => {
     const t = text.toLowerCase();
-    // 1. මේ වචන තිබ්බොත් කෙලින්ම Block (කොටසක් තිබ්බත් ඇති - Partial Match)
     const strictRoots = ["ponna", "huth", "huk", "pakay", "wesig", "kariya", "thopi", "paiya", "wesi", "ballige"];
     if (strictRoots.some(root => t.includes(root))) return true;
 
-    // 2. ඉතුරු සම්පූර්ණ වචන ලිස්ට් එක Check කිරීම (Whole Word Only - Hello බේරගන්න)
     return BAD_WORDS.some(w => new RegExp(`\\b${w}\\b`, 'i').test(t));
 };
 
@@ -139,7 +127,6 @@ async function aiSecurityCheck(text, sock) {
 
         try {
             const groq = new Groq({ apiKey: apiKey });
-            // ... (API Call logic එක එලෙසම තියෙනවා - කෙටි කර දැක්වූවෙමි) ...
             const completion = await groq.chat.completions.create({
                 messages: [
                     {
@@ -253,7 +240,6 @@ Reply ONLY with:
     // 3. 🚨 ALL PRIMARY KEYS FAILED -> SWITCH TO BACKUP (KEY 8)
     console.error(chalk.red("⚠️ Logic AI: All Primary Keys Failed! Switching to Backup..."));
 
-    // TODO: මෙතනට පස්සෙ 'Logic AI Failed' මැසෙජ් එක Owner ට යවන කෑල්ල එන්න ඕනේ.
     // Message Text: "⚠️ *CRITICAL WARNING* ⚠️\n\nLogic/Security AI Keys Failed!\nSystem switching to BACKUP KEY (Key 8) now."
     console.error(chalk.red("⚠️ Logic AI: All Primary Keys Failed! Switching to Backup..."));
     
@@ -412,10 +398,9 @@ Reply ONLY with:
     }
     // 👆 UPDATED BACKUP LOGIC 👆
 
-    return "0"; // Fail වුණොත් Safe කියලා යවනවා
+    return "0";
 }
 
-// --- [LAYER 1: NATIVE FILTER] ---
 const isNativeCommand = (text) => {
     const t = text.trim();
     const low = t.toLowerCase();
@@ -426,7 +411,6 @@ const isNativeCommand = (text) => {
     return false;
 };
 
-// --- [LAYER 2: ROUTER KEYWORDS (FULL UPDATED LIST)] ---
 const isRouterIntent = (text) => {
     const keywords = [
         // 1. ➤ Media: Song/Audio
@@ -497,7 +481,6 @@ const isRouterIntent = (text) => {
     return keywords.some(regex => regex.test(text));
 };
 
-// --- [SESSION MANAGER] ---
 async function getSession(userId) {
     const filePath = path.join(CONFIG.SESSION_DIR, `${userId.replace(/[^a-zA-Z0-9]/g, '_')}.json`);
     try {
@@ -523,7 +506,6 @@ async function deleteSession(userId) {
     try { await fs.unlink(path.join(CONFIG.SESSION_DIR, `${userId.replace(/[^a-zA-Z0-9]/g, '_')}.json`)); return true; } catch { return false; }
 }
 
-// --- [MAIN CONTROLLER FUNCTION] ---
 async function getMachanResponse(userId, messageText, isGroup, sock, userName = "User") {
     try {
         if (!messageText) return null;
@@ -546,35 +528,28 @@ async function getMachanResponse(userId, messageText, isGroup, sock, userName = 
         }
 
         // 🚫 3. TOXIC BLOCK (First Line of Defense)
-        // මේක Router එකට උඩින් තියෙන නිසා "Sex video" වගේ ඒවා Router එකට යන්න කලින්ම නවතිනවා.
-        // (BAD_WORDS ලිස්ට් එකේ sex/porn තියෙන්න ඕනේ)
         if (!identity.isRoot && isToxic(cleanText)) {
             console.log(chalk.red(`🚫 Toxic Block: ${userName}`));
             return "🚩 **[TOXICITY DETECTED]**\n\nYour message was flagged for toxic behavior. Foul language and harassment are strictly prohibited within this system.\n\nAdhere to community guidelines immediately or face a **PERMANENT BAN** from the system! 🚫\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ ᴍᴏᴅᴇʀᴀᴛɪᴏɴ 🛡️\n> ID: CF-9920 | Status: Flagged";
         }
 
         // ⚡ 4. ROUTER CHECK (Smart Pass-Through)
-        // කුණුහර්ප ෆිල්ටර් එකෙන් පාස් වුණොත් විතරයි මේකට එන්නේ.
         if (isRouterIntent(cleanText)) {
             console.log(chalk.yellow(`⚡ Checking Router Intent: "${cleanText}"`));
             const routerResponse = await routerAI.handleRouterRequest(cleanText, userName, sock);
             
-            // Router එකෙන් "PASS" ආවේ නැත්නම් (ඒ කියන්නේ Command එකක් නම්) කෙලින්ම යවනවා.
             try {
                 const json = JSON.parse(routerResponse);
                 if (json.intent !== "PASS") {
                     return routerResponse; 
                 }
-                // PASS නම්, අපි පහළට යන්න දෙනවා (Safety Check & Big AI වෙත)
                 console.log(chalk.gray(`⤵️ Router PASSED. Dropping to Safety Check...`));
             } catch (e) {
                 console.error("Router JSON Error:", e);
-                // JSON Error ආවොත් ආරක්ෂාවට පහළට යවනවා
             }
         }
 
         // 🛡️ 5. AI INTELLIGENT SECURITY CHECK (Final Safety Net)
-        // Router එකෙන් PASS වුන ඒවා (Hack/Medical) මෙතනින් අල්ලනවා.
         if (!identity.isRoot) { 
             const riskCode = await aiSecurityCheck(cleanText, sock);
             
@@ -585,7 +560,6 @@ async function getMachanResponse(userId, messageText, isGroup, sock, userName = 
         }
 
         // 🦍 6. CHATBOT CHECK (Big AI - Llama 70B)
-        // ඔක්කොම ෆිල්ටර් වලින් බේරිලා එන ඒවා විතරයි මෙතනට එන්නේ.
         if (!BIG_AI_ACTIVE) {
             console.log(chalk.gray(`💤 Big Root script is OFF.`));
             return null; 

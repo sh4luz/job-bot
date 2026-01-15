@@ -6,15 +6,12 @@ const Media = require('./media_logic');
 const yts = require('yt-search'); 
 const axios = require('axios');
 const mongoose = require('mongoose');
-const { exec } = require("child_process"); // FFmpeg run කරන්න ඕන කෑල්ල
+const { exec } = require("child_process");
 const { downloadMediaMessage } = require('@whiskeysockets/baileys');
 
-// ============================================================
 // 📂 LOCAL FILE STORAGE (SIMPLE AFK SYSTEM)
-// ============================================================
 const AFK_FILE_PATH = path.join(__dirname, 'afk_db.json');
 
-// ෆයිල් එක කියවලා ඩේටා ගන්නවා (Load Data)
 let LOCAL_AFK_DB = {};
 if (fs.existsSync(AFK_FILE_PATH)) {
     try {
@@ -24,14 +21,11 @@ if (fs.existsSync(AFK_FILE_PATH)) {
     }
 }
 
-// ඩේටා සේව් කරන ෆන්ෂන් එක (Save Data)
 const saveLocalAfk = () => {
     fs.writeFileSync(AFK_FILE_PATH, JSON.stringify(LOCAL_AFK_DB, null, 2));
 };
 
-// ============================================================
 // 📂 SYSTEM CONFIGURATION & ASSETS
-// ============================================================
 const GROUPS_DIR = CONFIG.FILES.groupsDir;
 const GLOBAL_SETTINGS_FILE = CONFIG.FILES.settings;
 const BAD_WORDS_FILE = CONFIG.FILES.badWords;
@@ -42,16 +36,12 @@ const DEFAULT_IMG_PATH = path.join(__dirname, 'assets', 'default.jpg');
 
 // 🧠 RUNTIME MEMORY (Volatile)
 let ACTIVE_MATH_GAMES = {}; 
-// බොට්ගේ මතකය (Timer එක Spam නොවී තියාගන්න)
 let TIMER_CACHE = {};
 
 // Ensure Database Directory Exists
 if (!fs.existsSync(GROUPS_DIR)) fs.mkdirSync(GROUPS_DIR, { recursive: true });
 
-// ============================================================
 // 📡 LOAD GLOBAL DATA MODEL
-// ============================================================
-// index.js එකේ හැදූ GlobalData මොඩල් එක මෙතනට ගන්නවා
 const GlobalData = mongoose.models.GlobalData || mongoose.model('GlobalData', new mongoose.Schema({
     _id: String, bannedUsers: Object, badWords: Array, settings: Object, videoUsage: Object
 }));
@@ -63,9 +53,7 @@ const FACTS = [
     "A day on Venus is longer than a year on Venus."
 ];
 
-// ============================================================
 // 💾 MONGODB CONNECTION & SCHEMA
-// ============================================================
 
 
 const groupSchema = new mongoose.Schema({
@@ -77,13 +65,10 @@ const groupSchema = new mongoose.Schema({
     smart_stats: Object
 });
 
-// Model එක කලින් හැදිලා නැත්නම් විතරක් හදනවා
 const GroupDB = mongoose.models.GroupDB || mongoose.model('GroupDB', groupSchema);
 
 
-// ============================================================
 // 🛠️ NEW MONGODB FUNCTIONS (ASYNC)
-// ============================================================
 async function getGroupData(jid) {
 
     let data = await GroupDB.findById(jid).lean(); 
@@ -113,8 +98,6 @@ async function getGroupData(jid) {
 }
 
 async function updateGroupData(jid, data) {
-    // 🔥 FIX: findOneReplace වෙනුවට replaceOne පාවිච්චි කරමු.
-    // මේකෙන් පරණ ඩේටා ඔක්කොම අයින් වෙලා, අලුත් එක විතරක් ඉතුරු වෙනවා (Loop එක නවතී).
     await GroupDB.replaceOne({ _id: jid }, data, { upsert: true });
 }
 // 🎨 [HELPER] CANVAS GENERATOR (Styles 1 & 3 Only)
@@ -123,7 +106,6 @@ async function getWelcomeCanvas(ppUrl, gName, count) {
     const canvas = new Canvas(size, size);
     const ctx = canvas.getContext('2d');
     
-    // Style 1 හෝ 3 විතරයි පාවිච්චි කරන්නේ
     const styleId = Math.random() > 0.5 ? 1 : 3; 
     const watermark = "CIPHER-MD VISUAL ENGINE v2.0";
 
@@ -164,10 +146,9 @@ async function getWelcomeCanvas(ppUrl, gName, count) {
     ctx.fillStyle = beamGrad; ctx.rotate(-15 * Math.PI / 180);
     ctx.fillRect(-size, size / 3, size * 2, 150); ctx.restore();
 
-    // 4. ✅ AVATAR CENTERED (පොටෝ එක හරි මැදට ගත්තා)
     const centerX = size / 2;
-    const centerY = size / 2; // මැදටම ගත්තා
-    const radius = 250; // පොඩ්ඩක් ලොකු කළා ලස්සන නිසා
+    const centerY = size / 2;
+    const radius = 250;
 
     ctx.save();
     ctx.strokeStyle = '#00f2ff'; ctx.lineWidth = 12; ctx.shadowBlur = 40; ctx.shadowColor = '#00f2ff';
@@ -177,26 +158,20 @@ async function getWelcomeCanvas(ppUrl, gName, count) {
     ctx.beginPath(); ctx.arc(centerX, centerY, radius, 0, Math.PI * 2); ctx.clip();
     ctx.drawImage(img, centerX - radius, centerY - radius, radius * 2, radius * 2); ctx.restore();
 
-    // 5. ✅ TEXT LAYOUT (පිළිවෙළට සකස් කළා)
     ctx.textAlign = 'center';
     
-    // 1. "W E L C O M E" Label (මැද රවුමට පහළින්)
     ctx.font = 'bold 60px sans-serif'; 
     ctx.strokeStyle = 'rgba(0, 242, 255, 0.8)';
     ctx.lineWidth = 3; 
     ctx.strokeText("W E L C O M E", centerX, centerY + radius + 120);
 
-    // 2. Group Name & Count (මේක පොඩ්ඩක් ඉහළට ගත්තා)
     ctx.fillStyle = 'rgba(255, 255, 255, 0.7)'; 
     ctx.font = '35px sans-serif';
-    // කලින් තිබ්බ +210 වෙනුවට +190 ට ගත්තා
     ctx.fillText(`${gName} • MEMBER #${count}`, centerX, centerY + radius + 190);
 
-    // 3. Watermark (මේක තවත් පල්ලෙහාට කරා)
     ctx.globalAlpha = 0.3; 
     ctx.font = 'bold 25px sans-serif'; 
     ctx.fillStyle = '#ffffff';
-    // කලින් තිබ්බ size - 50 වෙනුවට size - 30 ට ගත්තා
     ctx.fillText(watermark, centerX, size - 30);
 
     return await canvas.toBuffer('png');
@@ -226,38 +201,31 @@ if (action === 'add') {
             const userJid = participant.id || String(participant);
             if (!userJid.includes('@')) continue;
 
-            // 🕒 1. ටයිම් එක හදාගමු
             const date = new Date().toLocaleDateString('en-GB');
             const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 
-            // 👤 2. [ULTIMATE NAME RESOLVER] - නම්බර් එක වෙනුවට නම ගැනීම
-            let userName = userJid.split('@')[0]; // Default එක නම්බර් එක
+            let userName = userJid.split('@')[0];
             
             try {
-                // ක්‍රමය A: බොට්ගේ Contact Store එකෙන් නම බැලීම
                 const contactName = await sock.getName(userJid);
                 
                 if (contactName && !contactName.includes('@')) {
                     userName = contactName;
                 } else {
-                    // ක්‍රමය B: සර්වර් එකෙන් Notify Name එක කෙලින්ම ඉල්ලීම
                     const [res] = await sock.onWhatsApp(userJid);
                     if (res && res.notify) {
                         userName = res.notify;
                     }
                 }
             } catch (e) {
-                userName = userJid.split('@')[0]; // ඔක්කොම අවුල් නම් නම්බර් එක
+                userName = userJid.split('@')[0];
             }
 
-            // 🖼️ 3. ප්‍රොෆයිල් පික්චර් එක ගැනීම
             let ppUrl;
             try { ppUrl = await sock.profilePictureUrl(userJid, 'image'); } catch (e) { ppUrl = null; }
             
-            // 🎨 4. කැන්වස් එක ඇඳීම (දැන් නම හරියටම පාස් වෙනවා)
            const canvasBuffer = await getWelcomeCanvas(ppUrl, groupMeta.subject, groupMeta.participants.length);
 
-            // 👋 5. වෙල්කම් මැසේජ් එක
             const welcomeCaption = `
 ┏━━━━〔✨𝐖𝐄𝐋𝐂𝐎𝐌𝐄 〕━━━┓
 ┃
@@ -281,7 +249,6 @@ if (action === 'add') {
 ❝ _${db.settings.welcome_msg}_ ❞
             `.trim();
 
-            // 🚀 6. පින්තූරය යැවීම
             await sock.sendMessage(id, { 
                 image: canvasBuffer, 
                 caption: welcomeCaption, 
@@ -290,16 +257,13 @@ if (action === 'add') {
         }
     }
 }    
-// ============================================================
 // ⚙️ MAIN LOGIC CONTROLLER
-// ============================================================
 async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     if (!from.endsWith('@g.us')) return; 
 
     // 1. Global Settings & Bad Words (Database Fix)
     const gData = await GlobalData.findById("bot_master_data");
     
-    // 👇 Playlist Fix: පරණ Database එකක් වුනත් වැඩ කරන්න බලෙන්ම හදනවා
     let GLOBAL_SETTINGS = gData?.settings || {};
     if (GLOBAL_SETTINGS.g_playlist === undefined) GLOBAL_SETTINGS.g_playlist = true;
     if (GLOBAL_SETTINGS.media === undefined) GLOBAL_SETTINGS.media = true;
@@ -308,7 +272,6 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
 
     let db = await getGroupData(from); 
 
-    // 🔥 AUTO-FIX: Settings නැත්නම් බොට් ක්‍රෑෂ් නොවී Default ටික දාගන්නවා
     if (!db.settings) {
         // console.log(`♻️ Auto-Healing Group Data: ${from}`);
         db.settings = {
@@ -321,10 +284,9 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
         };
     }
 
-    let settings = db.settings; // දැන් මේක කවදාවත් undefined වෙන්නේ නෑ
+    let settings = db.settings;
     let saveNeeded = false;
     
-    // 2. Participants විස්තර ගන්නවා (Admin කවුද බලන්න)
     let participants = [];
     try { participants = (await sock.groupMetadata(from)).participants; } catch(e) {}
     const mentions = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
@@ -333,20 +295,15 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     const botNum = sock.user.id.split(':')[0];
     const isBotAdmin = participants.some(p => p.id.includes(botNum) && (p.admin === 'admin' || p.admin === 'superadmin'));
 
-   // ============================================================
     // 🔒 3. ADMIN GATEKEEPER (DUAL CHECK - JID & LID)
-    // ============================================================
     
-    // 1. බොට්ගේ IDs දෙකම ගන්නවා (Phone Number & Long ID)
     const me = sock.authState?.creds?.me || {};
-    const botJid = me.id || sock.user?.id || "";   // සාමාන්‍ය ෆෝන් නම්බර් එක
-    const botLid = me.lid || "";                   // ඔයා ඔය දකින දිග LID එක
+    const botJid = me.id || sock.user?.id || "";
+    const botLid = me.lid || "";
 
-    // දෙකේම අගිසි කපලා නම්බර් ටික විතරක් ගන්නවා
     const botNumber = botJid.split(':')[0].split('@')[0]; 
     const botLidNumber = botLid.split(':')[0].split('@')[0];
 
-    // Debug: ඔයාට Console එකේ බලාගන්න පුලුවන් IDs දෙකම
     // console.log(`🤖 Identity Check: Phone=${botNumber} | LID=${botLidNumber}`);
 
     // 2. Command Check
@@ -354,28 +311,19 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     const isUnlockCmd = cmdText.startsWith('.activate') || cmdText.startsWith('.unlock');
     const isLockCmd = cmdText.startsWith('.lock') || cmdText.startsWith('.deactivate');
 
-    // 3. 🔥 IS BOT MENTIONED? (දෙකෙන් ඕනම එකක් මැච් වුනොත් හරි)
     const isBotMentioned = (
-        // A. Mention List එකේ Phone Number එක හෝ LID එක තියෙනවද?
         mentions.some(jid => jid.includes(botNumber) || jid.includes(botLidNumber)) || 
         
-        // B. බොට්ගේ මැසේජ් එකකට Reply කරලද? (දෙකම චෙක් කරනවා)
         (msg.message?.extendedTextMessage?.contextInfo?.participant?.includes(botNumber)) ||
         (msg.message?.extendedTextMessage?.contextInfo?.participant?.includes(botLidNumber)) ||
 
-        // C. Text එකේ @ ගහලා නම්බර් එක ගහලද? (Phone Num හෝ LID)
         text.includes("@" + botNumber) || 
         text.includes("@" + botLidNumber)
     );
-    // ============================================================
     // 💤 SIMPLE AFK SYSTEM (LOGIC PART)
-    // ============================================================
     
-    // 1. Welcome Back (AFK ඉවත් කිරීම)
-    // මේක Lock එකට කලින් දුවන්න ඕනේ.
     const isAfkCmdCheck = text.toLowerCase().startsWith('.afk') || text.toLowerCase().startsWith('.setafk');
 
-    // ලිස්ට් එකේ ඉන්න කෙනෙක් නම්, සහ මේ ගහන්නේ .afk කමාන්ඩ් එක නෙවෙයි නම් විතරක් අයින් කරනවා
     if (LOCAL_AFK_DB[sender] && !isAfkCmdCheck) {
         delete LOCAL_AFK_DB[sender];
         saveLocalAfk(); // Save Changes
@@ -386,7 +334,6 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
         }, { quoted: msg });
     }
 
-    // 2. Mention Alert (කවුරු හරි AFK කෙනෙක්ව ටැග් කළොත්)
     if (mentions.length > 0) {
         for (let m of mentions) {
             if (LOCAL_AFK_DB[m]) {
@@ -400,7 +347,6 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
                     mentions: [m] 
                 }, { quoted: msg });
 
-                // B. Inbox Alert (DM) - රහසින් කියනවා
                 try {
                     let groupSubject = "Unknown Group";
                     try { const gMeta = await sock.groupMetadata(from); groupSubject = gMeta.subject; } catch(e) {}
@@ -411,12 +357,9 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
             }
         }
     }
-    // ============================================================
     // 🔓 UNLOCK LOGIC
-    // ============================================================
     if (db.isBotLocked) {
         if (isUnlockCmd) {
-            // Admin නම් සහ (Phone එක හෝ LID එක) Tag කරලා නම්
             if (isSenderAdmin && isBotMentioned) {
                 db.isBotLocked = false;
                 await updateGroupData(from, { isBotLocked: false });
@@ -429,9 +372,7 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
         }
         return false; 
     }
-    // ============================================================
     // 🔒 LOCK LOGIC
-    // ============================================================
     if (isLockCmd) {
         if (isSenderAdmin) {
             db.isBotLocked = true;
@@ -440,9 +381,7 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
             return false;
         }
     }
-    // ============================================================
     // 🛡️ 3. SECURITY & AUTOMATION
-    // ============================================================
     
     // A. Anti-Fake (Foreign Numbers)
     if (settings.antifake && !isSenderAdmin) {
@@ -507,11 +446,8 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
         return;
     }
 
-    // ============================================================
     // 🔗 4. AUTO MEDIA DOWNLOADERS (DEBUG MODE 🛠️)
-    // ============================================================
     if (!text.startsWith('.')) {
-        // [DEBUG] ලින්ක් එක බොට්ට පේනවද බලන්න
         console.log(`🔍 [MEDIA DEBUG] Message: ${text.substring(0, 50)}...`);
         console.log(`⚙️ [SETTINGS CHECK] Media=${GLOBAL_SETTINGS.media} | PlaylistGlobal=${GLOBAL_SETTINGS.g_playlist} | GroupAuto=${settings.autoplaylist}`);
 
@@ -537,7 +473,7 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
                                  return;
                              }
                              
-                             const vids = search.videos.slice(0, 10); // පලවෙනි සින්දු 10
+                             const vids = search.videos.slice(0, 10);
                              console.log(`🎵 [MEDIA DEBUG] Found ${vids.length} songs.`);
 
                              for(let v of vids) {
@@ -566,9 +502,7 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
         return;
     }
 
-    // ============================================================
     // 🚀 5. COMMAND EXECUTION CENTER
-    // ============================================================
     const parts = text.trim().split(' ');
     const rawCmd = parts[0].toLowerCase();
     const args = parts.slice(1);
@@ -627,9 +561,7 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
     };
     
     const cmd = cmdMap[rawCmd] || rawCmd;
-    // ---------------------------------------------------
     // ⏰ AUTO TIMER COMMANDS (ADMIN ONLY)
-    // ---------------------------------------------------
     if (cmd === '.auto') {
         if (!isSenderAdmin) return sock.sendMessage(from, { text: "🚫 Admins Only!" });
         
@@ -655,9 +587,7 @@ async function handleGroupLogic(sock, msg, text, sender, from, isOwner) {
         else if (args[0] === 'off') { settings.auto_timer = false; saveNeeded = true; await sock.sendMessage(from, { text: "⏰ Timer OFF" }); }
     }
 
-    // ---------------------------------------------------
     // 🔥 MODERN ADMIN PANEL (Updated with New Features)
-    // ---------------------------------------------------
     if (cmd === '.panel') {
         if (!isSenderAdmin) return sock.sendMessage(from, { text: "🚫 *Access Denied:* Admins Only." });
         
@@ -705,29 +635,23 @@ _Type any command above to toggle or execute._
         await sock.sendMessage(from, { text: "📩 *Dashboard Sent!* Please check your inbox." });
 
     }
-     // ============================================================
     // 💤 SET AFK COMMAND (COMMAND PART)
-    // ============================================================
     if (cmd === '.setafk' || cmd === '.afk') {
         const reason = argText || "Busy";
         
-        // 1. ෆයිල් සිස්ටම් එකට දානවා (නම්බර් එකයි, ගෲප් එකයි, වෙලාවයි)
         LOCAL_AFK_DB[sender] = {
             reason: reason,
             time: Date.now(),
             fromGroup: from 
         };
-        saveLocalAfk(); // ෆයිල් එක Save කරනවා
+        saveLocalAfk();
 
-        // 2. මැසේජ් එක යවනවා
         await sock.sendMessage(from, { 
             text: `💤 *AFK Activated!*\n📝 Reason: ${reason}\n\n_I will notify you in Inbox if someone tags you._` 
         });
     }
     
-    // ---------------------------------------------------
     // 🎮 GAMES & FUN
-    // ---------------------------------------------------
     if (settings.games_sys && GLOBAL_SETTINGS.g_games !== false) {
         if (cmd === '.math') {
             const a = Math.floor(Math.random() * 50) + 1;
@@ -742,9 +666,7 @@ _Type any command above to toggle or execute._
         if (cmd === '.fact') await sock.sendMessage(from, { text: `💡 *Did you know?*\n${FACTS[Math.floor(Math.random() * FACTS.length)]}` });
     }
 
-    // ---------------------------------------------------
     // 👮 ADMIN ACTIONS & TOGGLES
-    // ---------------------------------------------------
     if (isSenderAdmin) {
         // Feature Toggles
         const toggle = async (k, n) => { 
@@ -806,13 +728,11 @@ _Type any command above to toggle or execute._
         if (cmd === '.setdesc') await sock.groupUpdateDescription(from, argText); 
         
        if (cmd === '.addbadword' && args[0]) { 
-            // කුණුහරුපයක් ඇඩ් කරන්න Global Data අප්ඩේට් කරනවා
             await GlobalData.findByIdAndUpdate("bot_master_data", { $push: { badWords: args[0] } }, { upsert: true });
             sock.sendMessage(from, { text: `✅ Word "${args[0]}" added to Global Blocklist.` }); 
         }
 
         if (cmd === '.resetgroup') { 
-            // MongoDB එකෙන් ගෲප් එක ඩිලීට් කරනවා (Reset)
             await GroupDB.findByIdAndDelete(from);
             sock.sendMessage(from, { text: "⚠️ Group Configurations Reset to Default." }); 
         }
@@ -821,7 +741,6 @@ _Type any command above to toggle or execute._
     if (saveNeeded) await updateGroupData(from, db);
     return true;
 }
-// 🕒 Helper Function: වෙලාව හරියට හදාගන්න (Time Parser)
 function parseTime(input) {
     if (!input) return null;
     let clean = input.trim().replace('.', ':');

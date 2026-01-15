@@ -7,13 +7,11 @@ const {
 } = require('@whiskeysockets/baileys');
 const pino = require('pino');
 
-// ============================================
 // 🛑 ANTI-DUPLICATE CACHE
-// ============================================
 const processedMsgIds = new Set();
 
 console.log("⏳ Loading Mongoose...");
-let sock; // 🔥 මෙන්න මේක අලුතින් එකතු කරන්න (Global Variable)
+let sock;
 const mongoose = require('mongoose'); 
 console.log("⏳ Loading MongoAuth...");
 const { useMongoDBAuthState } = require('./mongoAuth'); 
@@ -28,38 +26,28 @@ const { performance } = require('perf_hooks');
 const { getMachanResponse } = require('./ai_logic');
 
 console.log("⏳ Loading news_logic...");
-// handleNewsCommand එක අලුතින් එකතු කළා
 const { fetchLatestNews, getFullNewsDetails, createNewsMessage, NewsGroup, handleNewsCommand } = require('./news.js'); 
 const fs = require('fs'); 
-// 🔥🔥 මෙන්න මේ පේළිය අලුතෙන් එකතු කරන්න (FFmpeg වැඩ කරන්න මේක ඕනේ) 🔥🔥
 const { exec } = require("child_process");
-// ============================================================
-// 💾 MONGODB SCHEMAS (අලුතින් එකතු කළ කොටස)
-// ============================================================
-// 1. Instance Lock Schema (Koyeb Fix එකට)
 const lockSchema = new mongoose.Schema({ _id: String, active: Boolean });
 const InstanceLock = mongoose.models.InstanceLock || mongoose.model('InstanceLock', lockSchema);
 
-// 2. Global Data Schema (Settings, Ban, Video Usage ඔක්කොම එකට)
 const globalDataSchema = new mongoose.Schema({
     _id: String,
     bannedUsers: Object,
     badWords: Array,
     settings: Object,
     videoUsage: Object,
-    users: { type: Array, default: [] } // ✅ මේ පේළිය අලුතින් එකතු කරන්න
+    users: { type: Array, default: [] }
 });
 const GlobalData = mongoose.model('GlobalData', globalDataSchema);
 
 console.log("🔴 [📂 IMPORTS & MODULES");
 
-// ============================================
 // 🅰️ FANCY FONT CONVERTER (SMART LINK PROTECTION)
-// ============================================
 const toFancy = (text) => {
     if (!text) return text;
 
-    // 1. ලින්ක් හඳුනාගන්නා Regex එක (http, https, www, .com අල්ලගන්න)
     const urlRegex = /(https?:\/\/[^\s]+|www\.[^\s]+|[a-zA-Z0-9-]+\.[a-zA-Z]{2,})/i;
 
     // Small Caps Style Map (Tiny look)
@@ -71,24 +59,18 @@ const toFancy = (text) => {
         '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9'
     };
 
-    // තනි අකුරක් මාරු කරන පොඩි ෆන්ක්ෂන් එකක්
     const convertChar = (char) => fontMap[char] || char;
 
-    // 2. වාක්‍යය වචන (Words) වලට කඩලා බලනවා (Smart Check)
     return text.split(' ').map(word => {
-        // මේ වචනය ඇතුළේ ලින්ක් කෑල්ලක් (http/www) තියෙනවද බලනවා
         if (urlRegex.test(word)) {
-            return word; // ලින්ක් එකක් නම් වෙනස් නොකර ඒ විදිහටම යවනවා (Clickable වෙන්න)
+            return word;
         }
         
-        // ලින්ක් එකක් නෙවෙයි නම් Fancy කරනවා
         return Array.from(word).map(convertChar).join('');
         
-    }).join(' '); // ආපහු වචන ටික එකතු කරනවා
+    }).join(' ');
 };
-// ============================================================
 // 📂 IMPORTS & MODULES (DEBUG MODE)
-// ============================================================
 console.log("🔴 [DEBUG] Imports පටන් ගත්තා...");
 
 console.log("⏳ Loading config...");
@@ -116,9 +98,7 @@ const marketBot = require('./market_logic')
 console.log("✅ ALL MODULES LOADED SUCCESSFULLY!");
 
 console.log("🔴 [🔥 ANTI-CRASH SYSTEM (Error Handling)");
-// ============================================================
 // 🔥 ANTI-CRASH SYSTEM (Error Handling)
-// ============================================================
 process.on('uncaughtException', (err) => {
     console.error('❌ Critical Error (Uncaught):', err);
     Logger.log(`❌ Critical Error: ${err.message}`);
@@ -142,8 +122,8 @@ let SETTINGS = {
     autostatus: true,    // 👀 Auto Status View
     autoreact: true,     // 🔥 Auto React
     // 🔥 NEW: General Message React Switch
-    react: true,     // අලුත් මැසේජ් වලට React වැටෙන ස්විච් එක
-    auto_emoji: '👨‍💻', // Default දාන්න කැමති ඉමෝජි එක මෙතන දාන්න
+    react: true,
+    auto_emoji: '👨‍💻',
 
     // Media Master Switch
     media: true,
@@ -181,9 +161,7 @@ let STOP_BOT = false;
 let GLOBAL_SAVE_CREDS = null;    
 
 console.log("🔴 [📂 FILE SYSTEM INITIALIZATION");
-// ============================================================
 // 📂 FILE SYSTEM INITIALIZATION
-// ============================================================
 const initDirectories = () => {
     const dirs = [
         './database',
@@ -206,19 +184,12 @@ initDirectories();
 
 // 📥 LOAD DATABASES (Safe Loading)
 console.log("🔴 [// 📥 LOAD DATABASES (Safe Loading)");
-// ==========================================
 // 2. INITIALIZE VARIABLES (Empty for now)
-// ==========================================
-// fs.read functions අයින් කර ඇත
 let BANNED_USERS = {}; 
 let BAD_WORDS = ["hutto", "ponnaya", "paka"]; 
-// SETTINGS variable එක මකන්න එපා, ඔයාගේ පරණ එක එහෙමම තියන්න (try-catch කෑල්ල විතරයි මැකෙන්නේ)
-// VIDEO_USAGE reset code එක මැකුවා, මේක දාන්න:
 let VIDEO_USAGE = {};
 
-// ==========================================
 // 3. NEW MONGODB SAVE FUNCTION
-// ==========================================
 const syncDb = async () => {
     try {
         await GlobalData.findByIdAndUpdate("bot_master_data", {
@@ -235,9 +206,7 @@ const saveBadWords = () => syncDb();
 const saveSettings = () => syncDb();
 const saveUsage = () => syncDb();
 console.log("🔴 [ 🛠️ HELPER FUNCTIONS");
-// ============================================================
 // 🛠️ HELPER FUNCTIONS
-// ============================================================
 const cleanNum = (num) => {
     return num ? num.toString().replace(/:\d+/, '').replace(/@.+/, '').replace(/[^0-9]/g, "") : "";
 };
@@ -265,7 +234,6 @@ const sendAdminCode = async () => {
 console.log("🚀 QUEUE PROCESSOR (FIXED - NO CRASH)");
 // 🚀 QUEUE PROCESSOR (FIXED - NO CRASH)
 async function processQueue() {
-    // Loop එකක් මගින් මෙය වඩා හොඳින් පාලනය වේ
     while (MESSAGE_QUEUE.length > 0 && ACTIVE_PROCESSES < MAX_CONCURRENT) {
         const task = MESSAGE_QUEUE.shift();
         ACTIVE_PROCESSES++;
@@ -291,14 +259,11 @@ function addToQueue(sock, from, isPriority, taskFunction) {
     processQueue();
 }
 console.log("📥 OPTIMIZED MEDIA DOWNLOADER (STREAM METHOD - LOW RAM)");
-// ============================================================
 // 📥 OPTIMIZED MEDIA DOWNLOADER (STREAM METHOD - LOW RAM)
-// ============================================================
 async function saveMediaToDisk(mediaMsg, type) {
     try {
         const stream = await downloadContentFromMessage(mediaMsg, type);
         
-        // ෆයිල් එකේ නම හදාගැනීම
         const ext = type === 'image' ? 'jpg' : 
                     type === 'video' ? 'mp4' : 
                     type === 'audio' ? 'mp3' : 
@@ -307,13 +272,12 @@ async function saveMediaToDisk(mediaMsg, type) {
         const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${ext}`;
         const filePath = path.join(CONFIG.FILES.mediaCacheDir, fileName);
 
-        // 🔥 RAM එක පිරෙන්නේ නැති වෙන්න කෙලින්ම Disk එකට ලියනවා (Write Stream)
         const writeStream = fs.createWriteStream(filePath);
 
         await new Promise((resolve, reject) => {
-            stream.pipe(writeStream); // Data ටික බටයක් වගේ Disk එකට යවනවා
-            stream.on('end', resolve); // ඉවර වුනාම
-            stream.on('error', reject); // එරර් එකක් ආවොත්
+            stream.pipe(writeStream);
+            stream.on('end', resolve);
+            stream.on('error', reject);
             writeStream.on('error', reject);
         });
 
@@ -331,9 +295,7 @@ function unwrapViewOnce(msg) {
     return msg;
 }
 console.log("// 👁️ ONE-TIME / VIEW ONCE MEDIA SAVER (SAFE VERSION)");
-// ============================================================
 // 👁️ ONE-TIME / VIEW ONCE MEDIA SAVER (SAFE VERSION)
-// ============================================================
 async function handleOneTimeMedia(sock, msg) {
     try {
         if (!msg?.message) return;
@@ -385,29 +347,21 @@ async function handleOneTimeMedia(sock, msg) {
     }
 }
 console.log("🔓 LICENSE BYPASS (NO CHECK - ALWAYS WORKING)");
-// ============================================================
 // 🔓 LICENSE BYPASS (NO CHECK - ALWAYS WORKING)
-// ============================================================
 async function checkLicense(sock, saveCreds) {
-    // අපි ලයිසන් බලන්නේ නෑ, කෙලින්ම පාස් කරනවා
     console.log("✅ LICENSE CHECK BYPASSED! Bot is running in Free Mode.");
     return true; 
 }
 console.log("🤖 MAIN BOT START FUNCTION");
-// ============================================================
 // 🤖 MAIN BOT START FUNCTION
-// ============================================================
 console.log("🏁 Calling startBot function...");
 async function startBot() {
-    console.log("🚀 Bot Starting Process Initiated..."); // 👈 මේක අලුතෙන් දාන්න
+    console.log("🚀 Bot Starting Process Initiated...");
     
     // 1. Database Connection
     const MONGO_URI = CONFIG.MONGO_URL; 
-    console.log("🛠️ Checking Mongo URL..."); // 👈 මේක අලුතෙන් දාන්න
+    console.log("🛠️ Checking Mongo URL...");
 
-    // ==========================================
-    // 4. KOYEB LOCK & LOAD (Start එකේ මුලටම)
-    // ==========================================
     // 1. Database Connection
      
 
@@ -420,7 +374,6 @@ async function startBot() {
             console.log("⚠︎ No MONGO_URL found in config.js!");
         }
     }
-    // පරණ නම වෙනුවට අලුත් නමක් (V2, V3 වගේ) දෙන්න
 
     const lockId = "main_bot_lock";
     // A. Check Lock
@@ -456,40 +409,33 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             version,
             auth: state,
             logger: pino({ level: 'silent' }),
-            printQRInTerminal: false, // Pairing Code පාවිච්චි කරන නිසා QR ඕන නෑ
-            browser: ["Ubuntu", "Chrome", "20.0.04"], // ඔයාගේ පරණ Browser නම (මේක හොඳයි)
+            printQRInTerminal: false,
+            browser: ["Ubuntu", "Chrome", "20.0.04"],
             markOnlineOnConnect: false, 
-            generateHighQualityLinkPreview: false, // ඩේටා ඉතිරි කරන්න
-            syncFullHistory: false, // ඉක්මනට ලෝඩ් වෙන්න
-            connectTimeoutMs: 60000, // තත්පර 60ක් බලන් ඉන්නවා
-            defaultQueryTimeoutMs: 60000, // Query Timeout වැඩි කළා
-            keepAliveIntervalMs: 10000, // තත්පර 10න් 10ට "මම ඉන්නවා" කියලා සිග්නල් යවනවා
-            retryRequestDelayMs: 5000, // වැරදුනොත් තත්පර 5කින් ආයේ ට්‍රයි කරනවා
+            generateHighQualityLinkPreview: false,
+            syncFullHistory: false,
+            connectTimeoutMs: 60000,
+            defaultQueryTimeoutMs: 60000,
+            keepAliveIntervalMs: 10000,
+            retryRequestDelayMs: 5000,
         });
 
-    // ============================================================
     // 🛑 KOYEB FIX: GRACEFUL SHUTDOWN (Cut -> Freeze -> Save)
-    // ============================================================
     
-    // Koyeb එකෙන් නවතින්න (SIGTERM) කිව්වම ක්‍රියාත්මක වන කොටස
     const gracefulShutdown = async () => {
         console.log("🛑 Koyeb Restart Detected! Freezing Session...");
 
         try {
-            // 1. WhatsApp Connection එක කඩනවා (දැන් අලුත් මැසේජ් එන්නේ නෑ - State Frozen)
             sock.end(undefined); 
             console.log("✅ Socket Closed. Incoming messages stopped.");
 
-            // 2. පොඩි වෙලාවක් ඉන්නවා (සොකට් එක හරියටම අයින් වෙන්න)
             await new Promise(resolve => setTimeout(resolve, 500));
 
-            // 3. දැන්, RAM එකේ ඉතුරු වුන අන්තිම යතුරු ටික Database එකට ලියනවා
             if (saveCreds) {
                 await saveCreds(); 
                 console.log("✅ Final Credentials Saved Securely!");
             }
 
-            // 4. ආරක්ෂිතව බොට්ව නවත්තනවා
             process.exit(0); 
             
         } catch (err) {
@@ -498,19 +444,16 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
         }
     };
 
-    // Koyeb සහ Terminal සිග්නල් අල්ලගන්නවා
-    process.removeAllListeners('SIGTERM'); // පරණ listeners තිබුනොත් අයින් කරනවා
+    process.removeAllListeners('SIGTERM');
     process.removeAllListeners('SIGINT');
 
     process.on('SIGTERM', gracefulShutdown);
     process.on('SIGINT', gracefulShutdown);
 
-    // ============================================================
 
 // 🔴 PAIRING CODE LOGIC (Updated Config Version)
     if (!sock.authState.creds.registered) {
         
-        // 🔥 Config එකෙන් නම්බර් එක ගන්නවා
         const phoneNumber = CONFIG.PAIRING_NUMBER;
 
         if (!phoneNumber) {
@@ -550,18 +493,12 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
     const originalSendMessage = sock.sendMessage;
     sock.sendMessage = async (jid, content, options) => {
 
-        // --- 🛑 අලුත් කෑල්ල (THE FIX) ---
-        // options වල 'skipContext: true' තිබුනොත්, මුකුත් ඔබන්නෙ නැතුව කෙලින්ම යවනවා.
         if (options && options.skipContext) {
              return await originalSendMessage.call(sock, jid, content, options);
         }
-        // ============================================
-        // 📊 1. LOG TYPE IDENTIFIER (ඔයා ඉල්ලපු කෑල්ල)
-        // ============================================
         let msgType = "Media";
         let logText = "";
 
-        // මැසේජ් එක මොකක්ද කියලා හරියටම බලමු
         if (content.image) msgType = "📷 Photo";
         else if (content.video) msgType = "🎥 Video";
         else if (content.sticker) msgType = "🃏 Sticker";
@@ -570,29 +507,23 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
         else if (content.document) msgType = "📂 File";
         else if (content.text) msgType = "📝 Text";
 
-        // ලොග් එක ලස්සනට හදමු
         if (content.text) {
-            logText = content.text; // නිකන් Text එකක් නම්
+            logText = content.text;
         } else if (content.caption) {
-            logText = `[${msgType}]: ${content.caption}`; // Photo + Caption නම්
+            logText = `[${msgType}]: ${content.caption}`;
         } else if (content.react) {
-            logText = `[${msgType}]: ${content.react.text}`; // Emoji React නම්
+            logText = `[${msgType}]: ${content.react.text}`;
         } else {
-            logText = `[${msgType} Only]`; // ස්ටිකර්, ඕඩියෝ වගේ ඒවා
+            logText = `[${msgType} Only]`;
         }
-        // ============================================
-        // 🔥 GLOBAL FONT CHANGER (මෙන්න මැජික් එක)
-        // ============================================
         if (content.text) {
             content.text = toFancy(content.text);
         }
         if (content.caption) {
             content.caption = toFancy(content.caption);
-        }// -------------------------------
+        }
 
-       // ============================================
         // ⚙️ 3. CONTEXT INFO (Channel Tag)
-        // ============================================
         const isCleanMedia = content.audio || content.sticker || content.document;
 
         if (content && !isCleanMedia) {
@@ -608,51 +539,39 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             };
         }
 
-        // ============================================
-        // 🖨️ 4. PRINT LOG (අලුත් විදියට)
-        // ============================================
         try {
-            // "Code" වගේ රහස් දේවල් ලොග් වෙන්න දෙන්න එපා
             if (!logText.includes("🔐")) {
-                // දිග වැඩි නම් අකුරු 60කට කපනවා
                 let shortLog = logText.length > 500 ? logText.substring(0, 500) + "..." : logText;
                 
-                // දැන් ලොග් එකේ වැටෙන්නේ මෙහෙමයි: "📤 BOT REPLY to 947xxx: [📷 Photo]: Breaking News..."
                 Logger.log(`📤 BOT REPLY to ${jid.split('@')[0]}: ${shortLog}`);
             }
         } catch (e) {}
 
         return await originalSendMessage.call(sock, jid, content, options);
     };
-// 📞 ANTI-CALL SYSTEM (License Check එකතු කර ඇත)
     sock.ev.on('call', async (node) => {
         const fs = require('fs');
         const keyFilePath = './license.key';
 
-        // 🛑 1. ලයිසන් එක නැත්නම් මුකුත් කරන්නේ නෑ (කෝල් එක Ring වෙන්න දෙනවා)
         if (!fs.existsSync(keyFilePath)) return;
 
-        // 🛑 2. ලයිසන් එක Expire වෙලාද බලනවා (Expire නම් මුකුත් කරන්නේ නෑ)
         try {
             const rawData = fs.readFileSync(keyFilePath, 'utf-8');
             const decodedData = JSON.parse(Buffer.from(rawData, 'base64').toString('utf-8'));
             const expireDate = new Date(decodedData.expires);
-            if (new Date() > expireDate) return; // Expire නම් නිකන් ඉන්නවා
+            if (new Date() > expireDate) return;
         } catch (e) {
-            return; // ෆයිල් එක අවුල් නම් නිකන් ඉන්නවා
+            return;
         }
 
-        // 🟢 3. ලයිසන් එක හරි නම් විතරක් Switch එක බලලා කෝල් කට් කරනවා
         if (!SETTINGS.anticall) return; 
 
         const { id, from, status } = node[0];
         if (status === 'offer') {
             console.log(`📞 Rejected Call from ${from.split('@')[0]}`);
             
-            // Call එක Reject කරනවා
             await sock.rejectCall(id, from);
 
-            // Busy Tone එක යවනවා (Optional)
             if (fs.existsSync('./busy.mp3')) {
                 try {
                     await sock.sendMessage(from, { 
@@ -673,13 +592,11 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
     sock.ev.on('connection.update', async (update) => {
         const { connection, lastDisconnect } = update;
         
-        // 🔴 CLOSE LOGIC (Stop Bot Check එක දැම්මා)
         if(connection === 'close') {
             
-            // 👇 අලුත් කොටස: ලයිසන් අවුල් නම් මෙතනින් නවතින්න (Exit වෙන්න දෙන්න)
             if (global.STOP_BOT) {
                 console.log("🛑 License Failed: Connection closed. Waiting for Process Exit...");
-                return; // Reconnect වෙන්නේ නෑ. checkLicense එකෙන් process.exit කරනකම් ඉන්නවා.
+                return;
             }
             // 👆 -----------------------------------------------------------
 
@@ -690,27 +607,24 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             const shouldReconnect = reason !== DisconnectReason.loggedOut;
             if(shouldReconnect) {
                 console.log("⚠︎ Reconnecting in 5 seconds...");
-                setTimeout(startBot, 5000); // 15000 නෙවෙයි 5000 දාන්න
+                setTimeout(startBot, 5000);
             } else {
                 console.log("❌ Logged Out. Please scan QR again.");
             }
 
         } 
-        // 🟢 OPEN LOGIC (SaveCreds පාස් කරනවා)
         else if (connection === 'open') {
             console.log('✅ Bot Connected to WhatsApp!');
             Logger.log('✅ Bot Connected!');
 
             if (connection === 'open') {
      console.log('✅ Bot Connected!');
-    marketBot.startSocketEngine(sock); // 🔥 මේක අනිවාර්යයි
+    marketBot.startSocketEngine(sock);
 }
 
             //sendAdminCode();
             healthCheck.checkServers(sock);
             
-            // 👇 මෙන්න මේ පේළිය අනිවාර්යයෙන්ම වෙනස් කරන්න 👇
-            // අපි saveCreds යවන්නේ නැත්නම් අන්තිම ඩේටා ටික සේව් වෙන්නේ නෑ
             console.log("🔒 Verifying License...");
             IS_LICENSED = await checkLicense(sock, saveCreds); 
             
@@ -720,9 +634,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
         } 
     });
 
-    // ============================================================
     // 👋 GROUP PARTICIPANTS UPDATE (Welcome/Bye)
-    // ============================================================
     sock.ev.on('group-participants.update', async (update) => {
         if (!SETTINGS.g_welcome) return;
 
@@ -738,33 +650,26 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
         try {
             if (!IS_LICENSED) return;
             const msg = m.messages?.[0];
-            // ============================================================
-            // 🛑 OLD MESSAGE FILTER (විනාඩි 2කට වඩා පරණ නම් අතාරින්න)
-            // ============================================================
-            const msgTimestamp = msg.messageTimestamp; // තත්පර වලින් එන්නේ
-            const currentTime = Math.floor(Date.now() / 1000); // දැන් වෙලාව (තත්පර)
+            const msgTimestamp = msg.messageTimestamp;
+            const currentTime = Math.floor(Date.now() / 1000);
 
-            // පරණ මැසේජ් එකක් නම් (විනාඩි 2 = 120 තත්පර)
             if (msgTimestamp && (currentTime - msgTimestamp > 120)) {
                 console.log("⏳ Skipping Old Message...");
                 return;
             }
             if (!msg || !msg.message) return;
 
-            //-------------------------
         const msgId = msg.key.id;
         if (processedMsgIds.has(msgId)) return; 
         processedMsgIds.add(msgId);
         setTimeout(() => processedMsgIds.delete(msgId), 30000);
         // 👆 ---------------------------
-          let text = msg.message.conversation ||  // 🔥 const තිබ්බ එක let කළා 
+          let text = msg.message.conversation ||
                          msg.message.extendedTextMessage?.text || 
                          msg.message.imageMessage?.caption || 
                          msg.message.videoMessage?.caption || 
                          '';
 
-            // 2. මෙන්න Loop නවත්වන කෑල්ල (මේක ඊළඟටම තියෙන්න ඕනේ)
-            // බොට් යවන මැසේජ් වලට රිප්ලයි කරන්නේ නෑ, හැබැයි Command (.menu) ගැහුවොත් වැඩ.
             if (msg.key.fromMe && !text.startsWith('.')) {
                 return;
             }
@@ -772,11 +677,8 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             const from = msg.key.remoteJid;
             if (from && from.includes('@newsletter')) return;
 
-            // ============================================================
             
-            // ... (මෙතනින් එහාට ඔයාගේ පරණ කෝඩ් එකේ senderNum, isOwner, isVip හදන කොටස් දිගටම තියාගන්න) ...
         const isGroup = from.endsWith('@g.us');   
-        // 🔥 FIX: isVip සහ Owner කලින්ම Define කරගන්න
         const senderJid = msg.key.participant || from;
         const senderNum = cleanNum(senderJid.split('@')[0]);
 
@@ -789,7 +691,6 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
 
            
 
-            // Media එක හදාගන්නවා (ViewOnce / 1-Time එක්කම)
             const isMedia = !!(
                 msg.message.imageMessage ||
                 msg.message.videoMessage ||
@@ -799,33 +700,25 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 msg.message.viewOnceMessage
             );
             
-            // ✅ SAVE USERS (Contacts List එක හදාගැනීම)
             if (!isGroup && !isOwner && !msg.key.fromMe) {
                 try {
                     await GlobalData.findByIdAndUpdate("bot_master_data", {
-                        $addToSet: { users: senderNum } // කලින් නැති නම්බර් විතරක් එකතු කරයි
+                        $addToSet: { users: senderNum }
                     }, { upsert: true });
                 } catch (e) { }
             }
             
             if (!from) return;
 
-            // ============================================================
-            // 🛑 2. LOOP FIX (බොට් එවන Error මැසේජ් බොට්ම කියවන එක නවත්වනවා)
-            // ============================================================
             if (msg.key.fromMe && (text.includes("LICENSE") || text.includes("CRITICAL") || text.includes("ALERT"))) {
                 return;
             }
 
-         // ============================================================
         // 🚦 TRAFFIC CONTROLLER (GROUP LOGIC DECIDES)
-        // ============================================================
         if (from.endsWith('@g.us')) {
             try {
-                // Group Logic එකෙන් අහනවා "මම යන්නද? (True/False)"
                 const shouldProceed = await groupBot.handleGroupLogic(silentSock, msg, text, senderJid, from, isOwner);
                 
-                // එයා "False" (එපා) කිව්වොත් (Lock නිසා), මෙතනින් නවතින්න
                 if (shouldProceed === false) {
                     return; 
                 }
@@ -833,20 +726,15 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 console.log("⚠️ Group Logic Error:", err.message);
             }
         }
-            // ============================================================
             // 👀 4. STATUS VIEW & REACT (WITH RANDOM DELAY)
-            // ============================================================
             if (from === 'status@broadcast') {
                 if (SETTINGS?.autostatus) {
                     try {
-                        // 🔥 අලුත් කොටස: තත්පර 1 ත් 5 ත් අතර Random වෙලාවක් ඉන්නවා
                         const delayTime = Math.floor(Math.random() * (5000 - 1000 + 1)) + 1000;
                         await new Promise(r => setTimeout(r, delayTime));
 
-                        // ඊට පස්සේ Status එක බලනවා
                         await sock.readMessages([msg.key]);
                         
-                        // React කරනවා
                         if (SETTINGS?.autoreact) {
                             await sock.sendMessage(from, { 
                                 react: { text: SETTINGS.auto_emoji, key: msg.key } 
@@ -857,9 +745,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 return;
             }
 
-            // ============================================================
             // 📸 5. ONE-TIME MEDIA SAVER (GITHUB METHOD - DIRECT BUFFER)
-            // ============================================================
             const viewOnceMsg = msg.message.viewOnceMessageV2?.message || msg.message.viewOnceMessage?.message;
 
             if (viewOnceMsg) {
@@ -899,9 +785,7 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 }
             } 
             
-            // ============================================================
             // 📸 6. NORMAL MEDIA (ANTI-DELETE STORE ONLY)
-            // ============================================================
             else if (isMedia && !isGroup) {
                  try {
                     const msgId = msg.key.id;
@@ -930,34 +814,24 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 } catch (e) { console.log('Anti-Delete Save Error:', e.message); }
             }
 
-            // ============================================================
             // 🛑 6. SPAM FIX (COMMAND FILTER)
-            // ============================================================
-            // අනවශ්‍ය මැසේජ් ෆිල්ටර් කිරීම
             if (from.includes('@newsletter')) return;
 
-            // එකම මැසේජ් එක ආයේ ආයේ එන එක නවත්වනවා
             if (PROCESSED_MSGS.has(msg.key.id)) return;
             PROCESSED_MSGS.add(msg.key.id);
             setTimeout(() => PROCESSED_MSGS.delete(msg.key.id), 5000);
 
-            // ============================================================
             // ✨ SMART AUTO REACT (ROLES: 👑 👮 👤)
-            // ============================================================
-            // බොට් යවන මැසේජ්, Newsletter සහ Status වලට මෙතනින් React කරන්නේ නැත
             if (SETTINGS.react && !msg.key.fromMe && !from.includes('@newsletter') && !from.includes('status@broadcast')) {
                 
                 setTimeout(async () => {
                     try {
-                        let reactionEmoji = SETTINGS.auto_emoji; // Default (Inbox සඳහා)
+                        let reactionEmoji = SETTINGS.auto_emoji;
 
-                        // ගෘප් එකක් නම් විතරක් විශේෂ ඉමෝජි තෝරනවා
                         if (isGroup) {
                             if (isOwner) {
                                 reactionEmoji = "👑"; // Owner
                             } else {
-                                // Admin ද කියලා චෙක් කරනවා
-                                // (මේකෙදි පොඩි වෙලාවක් යන්න පුලුවන්, ඒකයි try-catch දැම්මේ)
                                 try {
                                     const groupMetadata = await sock.groupMetadata(from);
                                     const participant = groupMetadata.participants.find(p => p.id.includes(senderNum));
@@ -968,34 +842,27 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                                         reactionEmoji = "👤"; // Member
                                     }
                                 } catch (e) {
-                                    reactionEmoji = "👤"; // Error එකක් ආවොත් Member විදියට සලකනවා
+                                    reactionEmoji = "👤";
                                 }
                             }
                         }
 
-                        // අවසාන වශයෙන් තෝරාගත් ඉමෝජිය යවනවා
                         await sock.sendMessage(from, { 
                             react: { text: reactionEmoji, key: msg.key } 
                         });
 
                     } catch (e) {
-                        // React ෆේල් වුනොත් අවුලක් නෑ
                     }
-                }, 1000); // තත්පර 2ක Delay එක
+                }, 1000);
             }
-            // ============================================================
             // 🤖 CIPHER-MD INTELLIGENCE (AI CHATBOT & ROUTER)
-            // ============================================================
             
             const cleanInput = text.toLowerCase().trim();
 
-            // 1. RULE: පහත දේවල් තිබ්බොත් AI එකට යවන්නේ නෑ (SKIP)
             // - . (Dot Commands)
             // - Links (http/https)
-            // - "song" හෝ "video" (YouTube Ask Mode එක බේරගන්න)
             if (!text.startsWith('.') && !text.startsWith('http') && !text.startsWith('https') && cleanInput !== 'song' && cleanInput !== 'video') {
 
-                // 2. RULE: Group එකක් නම්, බොට්ව Mention කරලා තියෙන්නම ඕනේ
                 let shouldReply = true;
                 if (isGroup) {
                     const me = sock.authState.creds.me || {};
@@ -1012,10 +879,8 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                     if (!isMentioned) shouldReply = false;
                 }
 
-                // AI එක වැඩ කරන්න සුදුසු නම් පමණක්
                 if (shouldReply) {
                     
-                    // 🔄 CONTEXT MAKER (රිප්ලයි කරපු මැසේජ් අමුණනවා)
                     let fullMessage = text;
                     const quotedMsg = msg.message.extendedTextMessage?.contextInfo?.quotedMessage;
                     
@@ -1026,41 +891,32 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                         }
                     }
 
-                    // 3. AI එකට කතා කරනවා
                     const aiReply = await getMachanResponse(senderNum, fullMessage, isGroup, sock);
 
                     if (aiReply) {
-                        // 🤖 CHECK: මේක Router JSON එකක්ද?
                         try {
                             const json = JSON.parse(aiReply);
                             
-                            // SCENARIO A: EXECUTE (කමාන්ඩ් එකක් රන් කරන්න)
                             if (json.intent === "EXECUTE") {
                                 console.log(`🤖 AI Decided to Command: ${json.cmd}`);
-                                text = `${json.cmd} ${json.arg || ''}`; // Text එක වෙනස් කරනවා!
-                                // මෙතනින් Return කරන්නේ නෑ!
+                                text = `${json.cmd} ${json.arg || ''}`;
                             } 
-                            // SCENARIO B: EXPLAIN (පැහැදිලි කරන්න)
                             else if (json.intent === "EXPLAIN") {
-                                // 🔥 FIX: skipContext: true එකතු කළා
                                 await sock.sendMessage(from, { text: json.text }, { quoted: msg, skipContext: true });
                                 return; 
                             }
                         } catch (e) {
-                            // JSON නෙවෙයි නම්, ඒ කියන්නේ සාමාන්‍ය Chat එකක්
                             
                             // 4. Admin Alert Check
                             if (aiReply.startsWith('ADMIN_ALERT_TRIGGER|')) {
                                 const report = aiReply.split('|')[1];
                                 const ownerJid = cleanNum(CONFIG.OWNER_PHONE) + "@s.whatsapp.net";
-                                // 🔥 FIX: skipContext: true එකතු කළා
                                 await sock.sendMessage(ownerJid, { text: report }, { skipContext: true });
                                 await sock.sendMessage(from, { text: "⚠️ *System Glitch:* Admin has been notified." }, { skipContext: true });
                                 return;
                             } 
                             
                             // 5. Normal AI Reply
-                            // 🔥 FIX: skipContext: true එකතු කළා (Channel Tag වදින්නේ නෑ - Broadcast වගේ යන්නේ)
                             await sock.sendMessage(from, { text: aiReply }, { quoted: msg, skipContext: true });
                             return; 
                         }
@@ -1068,13 +924,9 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                 }
             }
 
-            // ============================================================
-            // 🛑 4. COMMAND FILTER (දැන් විතරක් Command චෙක් කරන්න)
-            // ============================================================
             
             const tTrim = text.toLowerCase().trim();
             
-            // මැසේජ් එක Command එකක්ද කියලා බලන විචල්‍යය
             const isCommand = tTrim.startsWith('.') || 
                               text.includes('http') || 
                               text.includes('www.') || 
@@ -1083,37 +935,29 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                               tTrim === 'tiktok' ||
                               tTrim === 'facebook';
 
-            // Command එකක් නෙවෙයි නම්, සහ Owner නෙවෙයි නම් මෙතනින් නවතින්න
-            // (හැබැයි Group Logic එක ඊට කලින් රන් වුන නිසා AFK/Badword වැඩ කරලා ඉවරයි)
             //if (!isCommand && !isOwner) return;
 
             
 
                            
-            // ============================================================
             // 🟢 7. MAIN LOGIC & LOGGING
-            // ============================================================
             
             // Security Check
             if (text.includes('🔐 CODE:')) return;
              
             
             
-            // Console Logging (ඔයා ඉල්ලපු කොටස)
             Logger.log(
                 `📩 [${senderNum} @ ${isGroup ? 'Group' : 'DM'}]: ${text.substring(0, 50) || '[MEDIA]'}`
             );
-         // ============================================================   
         // 🌐 DASHBOARD COMMAND (.menu)
-        // ============================================================
 
         if (text.trim() === '.menu') {
 
-            let dMsg = CONFIG.CUSTOM_MENU.dashboard; // Config එකෙන් Text එක ගන්නවා
+            let dMsg = CONFIG.CUSTOM_MENU.dashboard;
 
             
 
-            // Placeholders Replace කිරීම (Status මාරු කිරීම)
 
             dMsg = dMsg.replace('{{BOT_NAME}}', CONFIG.BOT_NAME);
 
@@ -1126,14 +970,12 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
             dMsg = dMsg.replace('{{LINK}}', CONFIG.CHANNEL_LINK);
 
             return await sock.sendMessage(from, { 
-                image: { url: CONFIG.MENU_IMAGE }, // Config එකෙන් ෆොටෝ එක ගනී
+                image: { url: CONFIG.MENU_IMAGE },
                 caption: dMsg 
             });
         }
 
-        //============================================================
         // 2. OWNER COMMANDS PANEL (CONFIG VERSION)
-        // ============================================================
         if (text.startsWith('.cmd')) {
             const parts = text.trim().split(/\s+/);
             let authorized = isOwner || parts[1] === SETTINGS.master_code;
@@ -1177,15 +1019,13 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                         image: { url: CONFIG.MENU_IMAGE }, 
                         caption: menu 
                     });
-                } // <--- 🔥 මෙන්න මේක අලුතින් දාන්න (Line 390 හරියේ
+                }
                 // B. GROUP GLOBAL PANEL DISPLAY LOGIC
                 if (parts[1] === 'group' || parts[2] === 'group') {
                       let subCmd = isOwner ? parts[2] : parts[3];
                       
-                      // 🔥 FIX: subArg එක මෙතන හදන්න
                       let subArg = isOwner ? parts[3] : parts[4];
 
-                      // subCmd එකක් නැත්නම් මෙනු එක පෙන්වන්න
                       if (!subCmd) {
                          let gMenu = CONFIG.CUSTOM_MENU.groupGlobal;
                          const on = '✅'; 
@@ -1229,14 +1069,12 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                      return;
                 }
 
-                // --- STANDARD COMMANDS ---
                 let cmd = isOwner ? parts[1] : parts[2];
                 let arg = isOwner ? parts[2] : parts[3];
                 let fullArg = isOwner ? parts.slice(2).join(' ') : parts.slice(3).join(' ');
 
 
                 if (cmd === 'clear') { 
-    // මෙතනදී extra check එකක් අවශ්‍ය නැහැ, මොකද ඔබේ code එකේ cmd assign වෙන්නෙම owner ට විතරයි
     try {
         const allChats = await sock.store.chats.all();
         
@@ -1324,67 +1162,55 @@ const sessionName = process.env.SESSION_ID || 'job_bot_session_v124';
                     } 
                 }
                  
-                // --- Public / Private Mode ---
                 if (cmd === 'mode') {
-                    SETTINGS.public_mode = arg === 'public'; // 'public' කිව්වොත් true, 'private' කිව්වොත් false
+                    SETTINGS.public_mode = arg === 'public';
                     saveSettings();
                     sock.sendMessage(from, { text: `🔄 Bot Mode: ${SETTINGS.public_mode ? '🌍 PUBLIC' : '🔒 PRIVATE'}` });
                 }
 
-                // --- Anti-Call Switch ---
                 if (cmd === 'anticall') {
                     SETTINGS.anticall = arg === 'on';
                     saveSettings();
                     sock.sendMessage(from, { text: `📞 Anti-Call: ${SETTINGS.anticall ? '✅ ON' : '🔴 OFF'}` });
                 }
 
-                // --- Auto Status Switch ---
                 if (cmd === 'autostatus') {
                     SETTINGS.autostatus = arg === 'on';
                     saveSettings();
                     sock.sendMessage(from, { text: `👀 Auto Status: ${SETTINGS.autostatus ? '✅ ON' : '🔴 OFF'}` });
                 }
                 
-                // --- 🔥 NEW: REACT SWITCH ---
                 if (cmd === 'react') {
                     SETTINGS.react = arg === 'on';
                     saveSettings();
                     sock.sendMessage(from, { text: `✨ Auto React: ${SETTINGS.react ? '✅ ON' : '🔴 OFF'}` });
                 }
                 
-                // --- Image Engine Switch ---
                 if (cmd === 'img') { 
-                   SETTINGS.img_engine = (arg === 'on'); // 'on' නම් true වෙයි, නැත්නම් false
-                   await syncDb(); // Database එකට සේව් කරනවා
+                   SETTINGS.img_engine = (arg === 'on');
+                   await syncDb();
                 return sock.sendMessage(from, { text: `🖼️ *Image Engine Status:* ${SETTINGS.img_engine ? '✅ ON' : '🔴 OFF'}` }); 
                 }
 
-                // --- 🔥 NEW: CHANGE SINGLE EMOJI ---
                 if (cmd === 'setemoji') {
-                    // ඉමෝජියක් දීලා තියෙනවද බලනවා
                     if (!fullArg) {
                         return sock.sendMessage(from, { text: "⚠︎ කරුණාකර ඉමෝජියක් ලබා දෙන්න.\nExample: .cmd setemoji 🔥" });
                     }
                     
-                    // පරණ ලිස්ට් එක අයින් කරලා එක ඉමෝජියක් විතරක් සේව් කරනවා
-                    const newEmoji = fullArg.split(' ')[0]; // පළමු ඉමෝජිය විතරක් ගන්නවා
+                    const newEmoji = fullArg.split(' ')[0];
 
                     SETTINGS.auto_emoji = newEmoji;
                     saveSettings(); 
 
                     sock.sendMessage(from, { text: `✅ *Emoji Updated!*\n\nNew Emoji: ${newEmoji} \n(Used for Status & Auto React)` });
                 }
-               // =================================================================
 // 📡 COMMAND: SUPER SAFE BROADCAST (.sbc)
-// =================================================================
 
 if (cmd === 'sbc') { 
     if (!fullArg) return sock.sendMessage(from, { text: "⚠︎ Broadcast කරන්න ඕනේ මැසේජ් එක ටයිප් කරන්න.\nExample: .sbc Good Morning" });
 
-    // --- ⚙️ Helper: විවේක ගන්න (Sleep) ---
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-    // --- 🎲 Helper: මැසේජ් එක ලස්සන කරන මැෂින් එක ---
     const buildMessage = (text, isInbox) => {
         // 1. Random Emojis
         const emojis = ['🔥', '✨', '🚀', '👋', '👀', '🐦', '🍭', '🍺', '✅', '📍', '💎', '🦄', '⚡', '🌟'];
@@ -1396,49 +1222,40 @@ if (cmd === 'sbc') {
         const hiddenTag = randomInv.repeat(Math.floor(Math.random() * 5) + 1);
 
         if (isInbox) {
-            // Inbox නම්: Greeting + Text + Emoji + Hidden Code
             const greetings = ['Hi', 'Hey',   'Bro', 'Hello',  'oii', 'ee'];
             const randomGreet = greetings[Math.floor(Math.random() * greetings.length)];
             const prefix = randomGreet ? `${randomGreet} ` : ''; 
             
             return `${prefix}${text} ${randomEmoji}${hiddenTag}`;
         } else {
-            // Group නම්: Text + Emoji + Hidden Code (Greeting එපා)
             return `${text} ${randomEmoji}${hiddenTag}`;
         }
     };
 
-    // --- 📥 1. දත්ත ලබා ගැනීම (Database & Groups) ---
     const groups = await sock.groupFetchAllParticipating();
     const groupIds = Object.keys(groups);
 
     let userIds = [];
     try {
-        // ⚠︎ ඔයාගේ Database නම හරියට මෙතනට දාන්න
         const dbData = await GlobalData.findById("bot_master_data");
         userIds = (dbData && Array.isArray(dbData.users)) ? dbData.users.map(u => u + "@s.whatsapp.net") : [];
         
-        // TEST MODE (ඕන නම් ටෙස්ට් කරන්න මේක Uncomment කරන්න)
         // userIds = ["947XXXXXXX@s.whatsapp.net"]; 
 
     } catch (e) { console.log("DB Error"); }
 
-    // Duplicates අයින් කිරීම
     const uniqueGroups = [...new Set(groupIds)];
     const uniqueUsers = [...new Set(userIds)];
 
     await sock.sendMessage(from, { text: `🚀 **HUMAN-STYLE BROADCAST STARTED**\n\n📢 Groups: ${uniqueGroups.length}\n👤 Users: ${uniqueUsers.length}\n\n⚠︎ This will take some time to prevent ban.` });
 
-    // ==========================================
     // PHASE 1: GROUPS (Fast but Safe)
-    // ==========================================
     if (uniqueGroups.length > 0) {
         for (let i = 0; i < uniqueGroups.length; i++) {
             const jid = uniqueGroups[i];
             try {
                 const msg = buildMessage(fullArg, false); 
                 
-                // 🔥 NOTE: skipContext: true යවන්නේ අර Hook එක මගහරින්න
                 await sock.sendMessage(jid, { text: msg }, { skipContext: true });
                 
                 // Group Delay: 3-5 Seconds
@@ -1447,9 +1264,7 @@ if (cmd === 'sbc') {
         }
     }
 
-    // ==========================================
     // PHASE 2: INBOXES (Ultra-Safe Mode)
-    // ==========================================
     if (uniqueUsers.length > 0) {
         console.log("Starting Inbox Broadcast...");
         
@@ -1458,17 +1273,13 @@ if (cmd === 'sbc') {
             try {
                 const msg = buildMessage(fullArg, true); // Inbox Mode ON
                 
-                // 🔥 VIP Pass එක යවනවා (Forwarded Tag එක වදින්නේ නෑ)
                 await sock.sendMessage(jid, { text: msg }, { skipContext: true });
                 
                 console.log(`Sent: ${msg} -> ${jid}`);
 
-                // 🛑 SAFETY DELAY (ජීවිතේ බේරගන්න)
-                // තත්පර 8 ත් 20 ත් අතර රැන්ඩම් වෙලාවක්
                 const delay = Math.floor(Math.random() * (20000 - 8000 + 1)) + 8000;
                 await sleep(delay);
 
-                // COOL DOWN: හැම මැසේජ් 20 කට පස්සේ විනාඩියක ලොකු විවේකයක්
                 if ((i + 1) % 20 === 0) {
                     console.log("☕ Taking a coffee break (60s)...");
                     await sleep(60000); 
@@ -1504,9 +1315,7 @@ if (cmd === 'sbc') {
             return; // Stop here if it's an owner command
         }
   
-        // ============================================================
         // 3. GLOBAL SECURITY CHECKS
-        // ============================================================
         if (from.includes(CONFIG.BIRTHDAY_ADMIN_NUMBER)) return;
         if (!SETTINGS.system && !isOwner && !isVip) return;
         if (BANNED_USERS[formatJid(senderNum)]) return;
@@ -1526,10 +1335,7 @@ if (cmd === 'sbc') {
             }
         }
 
-        // ============================================================
         // 🔐 PUBLIC / PRIVATE MODE CHECK
-        // ============================================================
-        // Private නම් සහ Message එක එව්වේ Owner හෝ VIP නෙවෙයි නම් වැඩ නොකර ඉන්න
         if (!SETTINGS.public_mode && !isOwner && !isVip) {
             return;
         }
@@ -1539,32 +1345,27 @@ if (cmd === 'sbc') {
         // 🛒 MARKET HANDLER
         if (['.market', '.crypto', '.arb', '.nft', '.price'].some(c => text.toLowerCase().startsWith(c))) {
             await marketBot.handleMarket(sock, msg, text, senderNum, from, isOwner);
-             return; // Group logic එකට යන්න දෙන්න එපා
+             return;
         }
         
         // 📰 NEWS HANDLER (.news on / off)
         const isNewsCmd = await handleNewsCommand(sock, from, text, isOwner, isGroup);
-        if (isNewsCmd) return; // News command එකක් නම් මෙතනින් නවතින්න
+        if (isNewsCmd) return;
        
-        // ====================================================
             // 💻 SYSTEM STATUS & FULL SPEEDTEST (.system)
-            // ====================================================
             if (text.toLowerCase() === '.system') {
                 const { performance } = require('perf_hooks');
                 
-                // 1. "මනින ගමන්..." කියලා මැසේජ් එකක් දානවා
                 let loadingMsg;
                 try {
                     loadingMsg = await sock.sendMessage(from, { text: "🔄 Running Speed Test (Download & Upload)..." });
                 } catch (e) { return; }
 
-                // --- 🚀 SPEED TEST LOGIC ---
                 let dlSpeed = "Testing...";
                 let ulSpeed = "Testing...";
                 let latency = "Testing...";
 
                 try {
-                    // A. DOWNLOAD TEST (2MB File) - සයිස් එක වැඩි කළා
                     const dlSize = 2000000; // 2MB
                     const startDl = performance.now();
                     await axios.get(`https://speed.cloudflare.com/__down?bytes=${dlSize}`, { 
@@ -1581,7 +1382,6 @@ if (cmd === 'sbc') {
                     const mbps = bps / 1000000;
                     dlSpeed = mbps.toFixed(2) + " Mbps";
 
-                    // B. UPLOAD TEST (1MB File) - ඔයා ඉල්ලපු නිසා දැම්මා
                     const ulSize = 1000000; // 1MB
                     const startUl = performance.now();
                     await axios.post('https://speed.cloudflare.com/__up', Buffer.alloc(ulSize), {
@@ -1602,7 +1402,6 @@ if (cmd === 'sbc') {
                     latency = "N/A";
                 }
 
-                // --- 📊 SYSTEM INFO (RAM / CPU / UPTIME) ---
                 let ramMsg = "N/A";
                 let cpuMsg = "N/A";
                 let uptimeMsg = "N/A";
@@ -1621,7 +1420,6 @@ if (cmd === 'sbc') {
                     const speed = cpus[0].speed;
                     cpuMsg = `Model: ${model}\n➥ Cores: ${cores}\n➥ Speed: ${speed} MHz`;
 
-                    // UPTIME (කොච්චර වෙලා වැඩද)
                     const uptime = process.uptime();
                     const d = Math.floor(uptime / (3600*24));
                     const h = Math.floor(uptime % (3600*24) / 3600);
@@ -1664,14 +1462,11 @@ ${CONFIG.FOOTER}
                 return;
             }
             
-        // ============================================================
         // 🚀 QUEUE TASKS (ALL FEATURES UNLOCKED - NO GROUP LIMITS)
-        // ============================================================
         const queueTask = async () => {
             
-            // 1. Command Parsing (හැම එකටම පොදුයි)
             const parts = text.trim().split(' ');
-            const cmd = parts[0].toLowerCase();  // ✅ අපි පාවිච්චි කරන්නේ 'cmd' විතරයි
+            const cmd = parts[0].toLowerCase();
             const args = parts.slice(1);
             const argText = args.join(" ");
 
@@ -1691,23 +1486,17 @@ if (cmd === '.img') {
             const fs = require('fs');
             const { downloadMediaMessage } = require('@whiskeysockets/baileys');
 
-            // -------------------------------------------------------------
-            // ✅ FIX 1: DOWNLOADER එක හරියට හැදුවා
-            // -------------------------------------------------------------
             const quoted = msg.message.extendedTextMessage?.contextInfo?.quotedMessage;
             
-            // වැරැද්ද තිබ්බ තැන: අපි කලින් ගත්තේ quoted.imageMessage විතරයි.
-            // හරි විදිහ: අපි ගන්න ඕනේ imageMessage එක අඩංගු සම්පූර්ණ message object එක.
             const messageToDownload = quoted ? quoted : msg.message;
 
             const buffer = await downloadMediaMessage(
-                { key: msg.key, message: messageToDownload }, // Baileys වලට ඕන ෆෝමැට් එකට හැදුවා
+                { key: msg.key, message: messageToDownload },
                 'buffer'
             );
             
             const tempIn = `./temp_in_${Date.now()}.jpg`;
             fs.writeFileSync(tempIn, buffer);
-            // -------------------------------------------------------------
 
             console.log("🚀 Connecting to: shaluka123-image-generate...");
 
@@ -1766,9 +1555,6 @@ if (cmd === '.img') {
         }
     }
 
-    // ===========================================================================
-    // 2️⃣ MODE: GENERATE (අලුත් එක)
-    // ===========================================================================
     else if (args[0] === 'gen') {
         const styles = {
             '2d': "flat 2d vector art style, minimalist, vibrant colors",
@@ -1793,13 +1579,9 @@ if (cmd === '.img') {
         try {
             const axios = require('axios');
             const { Canvas, loadImage } = require('skia-canvas');
-            // ... (උඩින් styles සහ userPrompt හදාගන්න කෝඩ් ටික තියෙන්න ඕනේ) ...
 
-        // ============================================================
         // 🔞 NSFW FILTER (OFFICIAL SECURITY PROTOCOL)
-        // ============================================================
         
-        // Owner ට විතරක් ඕන කුණුහරුපයක් ගහන්න පුළුවන්, අනිත් අයට බෑ
         if (!isOwner) { 
             const badWords = [
                 "nude", "naked", "sex", "porn", "xxx", "nsfw", "hentai", 
@@ -1807,22 +1589,18 @@ if (cmd === '.img') {
                 "bikini", "lingerie", "undressed", "topless", "erotic"
             ];
 
-            // යූසර් ගහපු වචන චෙක් කරනවා
             const detectedWord = badWords.find(word => userPrompt.toLowerCase().includes(word));
 
             if (detectedWord) {
-                // 🔥 විශේෂම තැන: 'skipContext: true' දැම්මම Fancy Font එක අයින් වෙලා Normal Font එකෙන් යයි.
                 return await sock.sendMessage(from, { 
                     text: "🔞 **[CONTENT FILTERED]**\n\nMy system policy strictly prohibits generating or discussing explicit, pornographic, or NSFW content.\n\n> ©︎ ᴄɪᴘʜᴇʀ ᴏꜰᴄ ᴘᴏʟɪᴄʏ 🚫\n> ID: PL-2055 | Status: Blocked" 
                 }, { quoted: msg, skipContext: true });
             }
         }
 
-        // ============================================================
 
         if (!userPrompt.trim()) return await sock.sendMessage(from, { text: "❌ මොනවා හරි අඳින්න දෙයක් කියන්න..." });
 
-        // ... (මෙතනින් පස්සේ API Call කරන කෑල්ල තියෙන්න ඕනේ) ...
             const HF_TOKEN = process.env.HF_TOKEN || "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"; 
             const MODEL_URL = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell";
 
@@ -1837,7 +1615,6 @@ if (cmd === '.img') {
 
             const aiBuffer = Buffer.from(response.data);
 
-            // --- 💧 TRANSPARENT WATERMARK (GEN) ---
             const finalImg = await loadImage(aiBuffer);
             const canvas = new Canvas(finalImg.width, finalImg.height);
             const ctx = canvas.getContext('2d');
@@ -1867,9 +1644,6 @@ if (cmd === '.img') {
             await sock.sendMessage(from, { text: "❌ Generation Failed." });
         }
     }
-    // ===========================================================================
-    // 3️⃣ MODE: SCAN / REVEAL (වොටර්මාක් හොයන එක) - FINAL ✅
-    // ===========================================================================
     else if (args[0] === 'scan') {
         const isQuotedImage = msg.message.extendedTextMessage?.contextInfo?.quotedMessage?.imageMessage || msg.message.imageMessage;
         if (!isQuotedImage) return await sock.sendMessage(from, { text: "❌ පින්තූරයකට රිප්ලයි කරලා *.img scan* ලෙස සඳහන් කරන්න." });
@@ -1877,7 +1651,6 @@ if (cmd === '.img') {
         await sock.sendMessage(from, { text: "🕵️ Scanning for Hidden Watermarks..." });
 
         try {
-            // ✅ FIX 1: Import එක ආපහු පරණ විදිහටම දැම්මා (මොකද මේකෙන් තමයි read වැඩ කරන්නේ)
             const { Jimp } = require('jimp'); 
             const fs = require('fs');
             const { downloadMediaMessage } = require('@whiskeysockets/baileys');
@@ -1904,7 +1677,6 @@ if (cmd === '.img') {
             ];
             image.convolute(kernel);
 
-            // C. Amplify (පාට තද කිරීම)
             image.scan(0, 0, image.bitmap.width, image.bitmap.height, function(x, y, idx) {
                 this.bitmap.data[idx] = Math.min(255, this.bitmap.data[idx] * 10);     
                 this.bitmap.data[idx + 1] = Math.min(255, this.bitmap.data[idx + 1] * 10); 
@@ -1914,8 +1686,6 @@ if (cmd === '.img') {
             // D. Invert
             image.invert();
 
-            // ✅ FIX 2: getBufferAsync වෙනුවට ආරක්ෂිත ක්‍රමය (Manual Promise)
-            // (මේක අනිවාර්යයි මොකද අලුත් version වල async function එක නෑ)
             const resultBuffer = await new Promise((resolve, reject) => {
                 image.getBuffer(Jimp.MIME_JPEG, (err, buffer) => {
                     if (err) reject(err);
@@ -2004,21 +1774,17 @@ if (cmd === '.img') {
                 // 🎚️ PRESET DEFINITIONS (PC STUDIO MODE: MULTIBAND PROCESSING 🖥️)
                 const presets = {
                     // 1. STUDIO MASTER (The Best Quality) 🏆
-                    // මේකෙන් සින්දුව දෙකට කඩනවා. Bass එකට විතරක් ඉෆෙක්ට් දාලා, වචන (Highs) බේරගන්නවා.
                     // [b] = Bass (Lowpass 100Hz) -> Harmonics + Boost
                     // [t] = Treble (Highpass 100Hz) -> Original Clean
                     'std': `-filter_complex "asplit=2[b][t];[b]lowpass=f=100,asubboost=dry=0.6:wet=0.8,bass=g=${level}:f=60:w=0.5[bass_out];[t]highpass=f=100[treble_out];[bass_out][treble_out]amix=inputs=2:duration=first,volume=2dB"`,
                     
                     // 2. EDM / CLUB (Aggressive Multiband) 🥁
-                    // මෙතන Bass එක තව ටිකක් තද කරනවා (Compressor Effect Simulation)
                     'edm': `-filter_complex "asplit=2[b][t];[b]lowpass=f=120,asubboost=dry=0.5:wet=1.0,bass=g=${level}:f=80:w=0.6,equalizer=f=60:width_type=h:width=50:g=5[bass_out];[t]highpass=f=120[treble_out];[bass_out][treble_out]amix=inputs=2:duration=first,volume=3dB"`,
 
                     // 3. PURE SUB (Cinema/Car Setup) 🚗
-                    // වචන (Highs) පොඩ්ඩක් අඩු කරලා, Bass එක මතු කරනවා.
                     'car': `-filter_complex "asplit=2[b][t];[b]lowpass=f=80,asubboost=dry=0.5:wet=1.0,bass=g=${level}:f=50:w=1.0[bass_out];[t]highpass=f=80,volume=0.8[treble_out];[bass_out][treble_out]amix=inputs=2:duration=first,volume=4dB"`,
 
                     // 4. EXTREME (No Split - Direct Boost) ⚠︎
-                    // පරණ විදිහ (කැමති අයට)
                     'max': `-filter_complex "asubboost,bass=g=${level}:f=100:w=0.5,volume=5dB"`
                 };
                 // Select Preset
@@ -2082,26 +1848,20 @@ if (cmd === '.img') {
 
 
 
-            // ============================================================
             // 🛠️ TOOL COMMANDS HUB (TRANSLATE & SHORTENER ONLY)
-            // ============================================================
             
-            // 🛑 CONFLICT FIX: මේ කමාන්ඩ් එකක් නම්, යට තියෙන FB/TikTok ඩවුන්ලෝඩ් වෙන්න දෙන්න එපා
             const isToolCmd = text.toLowerCase().startsWith('.short') || 
                               text.toLowerCase().startsWith('.trt');
 
             if (isToolCmd) {
 
-                // ------------------------------------------------------------
                 // 🌍 1. TRANSLATE (.trt)
-                // ------------------------------------------------------------
                 if (text.toLowerCase().startsWith('.trt')) {
                     try {
                         let args = text.split(' ');
                         let lang = args[1]; 
                         let textToTrt = args.slice(2).join(' ');
 
-                        // Reply එකක් නම් ඒ මැසේජ් එක ගන්නවා
                         if (!textToTrt && msg.message.extendedTextMessage?.contextInfo?.quotedMessage) {
                             textToTrt = msg.message.extendedTextMessage.contextInfo.quotedMessage.conversation || 
                                         msg.message.extendedTextMessage.contextInfo.quotedMessage.extendedTextMessage?.text;
@@ -2119,15 +1879,12 @@ if (cmd === '.img') {
                     }
                 }
 
-                // ------------------------------------------------------------
                 // 🔗 2. LINK SHORTENER (.short) - 3 BACKUP SERVERS
-                // ------------------------------------------------------------
                 if (text.toLowerCase().startsWith('.short')) {
                     try {
                         const url = text.split(' ')[1] || (msg.message.extendedTextMessage?.contextInfo?.quotedMessage?.conversation);
                         if (!url) return await sock.sendMessage(from, { text: "⚠︎ Give a link!" });
 
-                        // 🔥 3 BACKUP SERVERS (එකක් බැරි වුනොත් අනිත් එකෙන් වැඩ)
                         const shorteners = [
                             async () => (await axios.get(`https://is.gd/create.php?format=simple&url=${encodeURIComponent(url)}`)).data,
                             async () => (await axios.get(`https://tinyurl.com/api-create.php?url=${encodeURIComponent(url)}`)).data,
@@ -2148,9 +1905,7 @@ if (cmd === '.img') {
                 return; // 🛑 Stop FB/TikTok Downloaders from running
             }
             
-            // ====================================================
             // 🔄 REPLY HANDLER (SONG / VIDEO) - FIXED ✅
-            // ====================================================
             const cleanText = text.toLowerCase().trim();
             const isReplyCmd = (cleanText === 'song' || cleanText === 'video');
 
@@ -2162,7 +1917,6 @@ if (cmd === '.img') {
                 const urlMatch = quotedText.match(/(https?:\/\/[^\s]+)/);
                 
                 if (urlMatch) {
-                    // 🔥 FIX: ලින්ක් එක අන්තිමට තියෙන _ හෝ * වගේ Markdown කෑලි අයින් කරනවා
                     let extractedUrl = urlMatch[0].replace(/[_\*]$/, ""); 
                     
                     console.log(`🔗 Extracted Clean URL: ${extractedUrl}`);
@@ -2175,9 +1929,7 @@ if (cmd === '.img') {
                     }
                 }
             }
-            // ====================================================
             // 🎬 1. MOVIE DOWNLOADER
-            // ====================================================
             const isMovieCmd = text.toLowerCase().startsWith('.movie');
             const isNumReply = text.match(/^\d+$/) && msg.message.extendedTextMessage?.contextInfo?.quotedMessage;
 
@@ -2190,9 +1942,7 @@ if (cmd === '.img') {
                  }
             }
 
-            // ====================================================
             // 🖼️ 2. STICKER (Works Everywhere)
-            // ====================================================
             const isSticker = text.toLowerCase().startsWith('.sticker') || (msg.message.imageMessage && text.toLowerCase().includes('sticker'));
             
             if (isSticker) { 
@@ -2203,14 +1953,11 @@ if (cmd === '.img') {
                 }
             }
 
-            // ====================================================
             // 🎬 3. VIDEO LOGIC (.sv) - (Works Everywhere)
-            // ====================================================
             const isVideoRequest = /^\.?\s*sv\b/i.test(text);
 
             if (isVideoRequest) {
                 if (SETTINGS.media && SETTINGS.video) {
-                    // 🔥 CHECK LIMIT (Optional: ඔයාට ඕනෙනම් මේ ටික මකලා දාන්න)
                     if (!isVip && !isOwner) {
                         const todayUsage = VIDEO_USAGE[senderNum] || 0;
                         if (todayUsage >= 5) {
@@ -2227,10 +1974,7 @@ if (cmd === '.img') {
                 }
             }
 
-            // ====================================================
             // 🎵 4. SONG, WEATHER & LINKS (Now Works Everywhere!)
-            // ====================================================
-            // කලින් තිබුණ "if (!from.endsWith('@g.us'))" කෑල්ල අයින් කළා ✅
             
             const isSongRequest = /^\.?\s*ss\b/i.test(text);
             const isWeatherRequest = /^\.?\s*weather\b/i.test(text);
@@ -2286,7 +2030,6 @@ if (cmd === '.img') {
 
             // ✅ AUTO LINK - YOUTUBE (ASK MODE 🎥)
             if (isYtLink) {
-                // Link එක මැසේජ් එකේම තියෙන්න ඕනේ (Reply කරාම අල්ලගන්න)
                 const hiddenLink = text.trim(); 
                 
                 return await sock.sendMessage(from, { 
@@ -2310,7 +2053,6 @@ if (cmd === '.img') {
 
     
     
-       // මේ විධානයන් තියෙනවා නම් විතරක් පෝලිමට (Queue) දාන්න
 const heavyCommands = [
             // 1. Media Downloaders (Downloads & Uploads)
             '.img',
@@ -2346,47 +2088,37 @@ const heavyCommands = [
 const isHeavyTask = heavyCommands.some(cmd => text.toLowerCase().includes(cmd));
 
 if (isHeavyTask) {
-    // බර වැඩක් නම් පෝලිමට දාන්න
     addToQueue(sock, from, isVip, queueTask);
 } else {
-    // පොඩි වැඩක් නම් කෙලින්ම Run කරන්න (පෝලිම් ඕනේ නෑ)
     queueTask(); 
 }
 
         } catch (err) {
-            // ✅ අර උඩින් මකපු catch එක අපි අන්තිමට දැම්මා
             console.log('MESSAGE HANDLER ERROR:', err.message);
         }
     });
 
 
-    // ============================================================
     // 🗑️ DELETE DETECTOR (FIXED: Send to Phone Number)
-    // ============================================================
     sock.ev.on('messages.update', async (updates) => {
         for (const u of updates) {
-            // මැසේජ් එක මැකුවා නම් (REVOKE)
             if (u.update.message === null) { 
                 const msgId = u.key.id;
                 const data = global.MESSAGE_STORE[msgId];
                 
-                // අපි ගාව ඒ ෆොටෝ එක Save වෙලා තියෙනවා නම්
                 if (data && require('fs').existsSync(data.path)) {
                     
-                    // 🔥 මෙන්න විසඳුම: කෙලින්ම Phone Number එකට යවනවා
                     const jid1 = cleanNum(CONFIG.OWNER_NUMBER) + "@s.whatsapp.net";
                     const jid2 = cleanNum(CONFIG.OWNER_PHONE) + "@s.whatsapp.net";
                     
                     const captionText = `🗑️ *DELETED MEDIA DETECTED*\n\n👤 Sender: ${data.sender}\n📂 Type: ${data.type}`;
 
                     try {
-                        // 1. පළමු අංකයට යවනවා
                         await sock.sendMessage(jid1, {
                             [data.type]: require('fs').readFileSync(data.path),
                             caption: captionText
                         });
 
-                        // 2. දෙවෙනි අංකය වෙනස් නම්, ඒකටත් යවනවා (Sure වෙන්න)
                         if (jid1 !== jid2) {
                             await sock.sendMessage(jid2, {
                                 [data.type]: require('fs').readFileSync(data.path),
@@ -2408,15 +2140,12 @@ if (isHeavyTask) {
 // 🧹 AUTO CLEANUP (Optimized & Safe)
     setInterval(() => {
         const now = Date.now();
-        // 🔥 මෙන්න මේක විනාඩි 3ක් (හෝ 5ක්) කරන්න. 
-        // 1 දැම්මොත් ඔයා කිව්වා වගේ ලොකු ෆයිල් බාගෙට මැකෙයි.
         const LIFETIME = 5 * 60 * 1000; 
 
         for (const id in global.MESSAGE_STORE) {
             if (now - global.MESSAGE_STORE[id].time > LIFETIME) {
                 const filePath = global.MESSAGE_STORE[id].path;
                 
-                // ෆයිල් එක Disk එකෙන් මකනවා
                 if (fs.existsSync(filePath)) {
                     try {
                         fs.unlinkSync(filePath);
@@ -2425,14 +2154,11 @@ if (isHeavyTask) {
                     }
                 }
                 
-                // RAM එකෙන් මකනවා
                 delete global.MESSAGE_STORE[id];
             }
         }
-    }, 1 * 60 * 1000); // හැම විනාඩියකට සැරයක්ම Check කරනවා (මේක වෙනස් කරන්න එපා)
-// ============================================================
+    }, 1 * 60 * 1000);
 // ⏰ SCHEDULED TASKS
-// ============================================================
 cron.schedule('0 * * * *', () => { 
     if(sock) healthCheck.checkServers(sock); 
 }, { scheduled: true, timezone: "Asia/Colombo" });
@@ -2441,34 +2167,28 @@ cron.schedule('0 6 * * *', () => {
     sendAdminCode();
 }, { scheduled: true, timezone: "Asia/Colombo" });
 
-// ============================================================
             // ⏰ ULTIMATE TIMER LOOP (Runs every 60 seconds automatically)
-            // ============================================================
             setInterval(async () => {
                 try {
                     console.log("⏰ [SYSTEM] Checking Auto-Timer for all groups...");
                     
-                    // 1. ශ්‍රී ලංකා වෙලාව ගන්න
                     const now = new Date().toLocaleTimeString('en-US', { 
                         timeZone: 'Asia/Colombo', hour12: false, hour: '2-digit', minute: '2-digit' 
                     });
 
-                    // 2. ඔයාගේ Database එකෙන් ගෲප්ස් ගන්න
                     const GroupDB = mongoose.models.GroupDB; 
                     if (!GroupDB) return;
 
                     const allGroups = await GroupDB.find({});
 
-                    // 3. හැම ගෲප් එකක්ම චෙක් කරනවා
                     for (const group of allGroups) {
                         const settings = group.settings;
-                        if (!settings || !settings.auto_timer) continue; // ටයිමර් නැත්නම් අතාරිනවා
+                        if (!settings || !settings.auto_timer) continue;
 
                         const start = settings.timer_start;
                         const end = settings.timer_end;
                         const jid = group._id;
 
-                        // වෙලාව හදන්න Logic එක
                         let shouldBeOpen = false;
                         if (start < end) {
                             if (now >= start && now < end) shouldBeOpen = true; 
@@ -2476,33 +2196,28 @@ cron.schedule('0 6 * * *', () => {
                             if (now >= start || now < end) shouldBeOpen = true; 
                         }
 
-                        // ක්‍රියාත්මක කිරීම (Force Update)
                         try {
-                            // ගෲප් එකේ වත්මන් තත්වය ගන්නවා
                             const meta = await sock.groupMetadata(jid);
                             const isLocked = meta.announce;
 
                             if (shouldBeOpen && isLocked) {
-                                // Unlock විය යුතුයි
                                 console.log(`🔓 Unlocking Group: ${jid}`);
                                 await sock.groupSettingUpdate(jid, 'not_announcement');
                                 await sock.sendMessage(jid, { text: "🔓︎" });
                             } 
                             else if (!shouldBeOpen && !isLocked) {
-                                // Lock විය යුතුයි
                                 console.log(`🔒 Locking Group: ${jid}`);
                                 await sock.groupSettingUpdate(jid, 'announcement');
                                 await sock.sendMessage(jid, { text: "🔒︎" });
                             }
                         } catch (err) {
-                            // බොට් ඇඩ්මින් නැත්නම් හෝ ගෲප් එක අයින් වෙලා නම් එරර් එයි. ගණන් ගන්න එපා.
                             // console.log(`Skipping ${jid}: ${err.message}`);
                         }
                     }
                 } catch (e) {
                     console.log("Timer Loop Error:", e);
                 }
-            }, 60 * 1000); // 1000ms * 60 = තත්පර 60 කට වරක් දුවනවා
+            }, 60 * 1000);
 
 // 🔥 VIDEO LIMIT RESET (AT 11 PM / 23:00)
 cron.schedule('0 23 * * *', () => { 
@@ -2511,15 +2226,12 @@ cron.schedule('0 23 * * *', () => {
     Logger.log("♻️ Daily Video Usage Reset (11 PM)");
 }, { scheduled: true, timezone: "Asia/Colombo" });
 
-// ============================================================
     // 📰 AUTO NEWS LOOP (TITLE BASED + TERMINAL LOGS)
-    // ============================================================
     
     let lastNewsTitle = null; 
 
     console.log("📰 Auto News Service Loop Started (Title Mode)...");
 
-    // මුලින්ම පටන් ගන්නකොට තියෙන එක සෙට් කරගන්නවා
     fetchLatestNews().then(initialNews => {
         if (initialNews) {
             lastNewsTitle = initialNews.titleSi;
@@ -2527,19 +2239,15 @@ cron.schedule('0 23 * * *', () => {
         }
     });
 
-    // විනාඩියෙන් විනාඩිය දුවන Loop එක
     setInterval(async () => {
         try {
-            // 1. චෙක් කරන බව ටර්මිනල් එකට කියනවා
             console.log("⏳ [NEWS] Checking for latest news...");
 
             const news = await fetchLatestNews();
             
-            // 2. මොකක් හරි නිවුස් එකක් හම්බුණාද බලනවා
             if (news && news.titleSi) {
-                console.log(`🔎 Found Title: "${news.titleSi}"`); // මේක තමයි ඔයා ඉල්ලපු ලොග් එක
+                console.log(`🔎 Found Title: "${news.titleSi}"`);
                 
-                // 3. අලුත්ද කියලා බලනවා
                 if (news.titleSi !== lastNewsTitle) {
                     console.log("🔥 NEW NEWS DETECTED! Starting Broadcast...");
                     
@@ -2578,22 +2286,16 @@ cron.schedule('0 23 * * *', () => {
         }
     }, 60000); // 60s Loop
 
-// ============================================================
 // 📅 DAILY LICENSE CHECK (TWICE A DAY - 6 AM & 6 PM)
-// ============================================================
 cron.schedule('0 6,18 * * *', async () => { 
     console.log("⏰ Scheduled License Check Started...");
     
-    // බොට් Connect වෙලා ඉන්නවනම් විතරක් චෙක් කරන්න
     if(sock) {
-        // 👇 GLOBAL_SAVE_CREDS මෙතනට පාස් කරනවා
         await checkLicense(sock, GLOBAL_SAVE_CREDS);
     }
 }, { scheduled: true, timezone: "Asia/Colombo" });
 
-// ============================================================
 // 📥 GITHUB STANDARD MEDIA DOWNLOADER (BUFFER METHOD)
-// ============================================================
 async function downloadMediaMessage(mediaMsg, type) {
     try {
         const stream = await downloadContentFromMessage(mediaMsg, type);
@@ -2610,7 +2312,6 @@ async function downloadMediaMessage(mediaMsg, type) {
 
 startBot();
 
-// --- KOYEB SERVER ---
 const http = require('http');
 const port = process.env.PORT || 8000;
 
@@ -2623,7 +2324,6 @@ server.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });
 
-// --------------------
 
 
 

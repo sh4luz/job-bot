@@ -12,14 +12,12 @@ const chalk = require('chalk');
 const { OWNER_NUMBER, OWNER_PHONE } = require('./config.js');
 dotenv.config();
 
-// --- [CONFIGURATIONS] ---
 const CONFIG = {
     MODEL: "llama-3.3-70b-versatile", // ⚡ Super Fast & Cheap Model
     TEMPERATURE: 0,                // 0 = Strict Logic (No Creativity)
-    MAX_TOKENS: 200,               // කෙටි උත්තරයක් (JSON) විතරයි ඕන
+    MAX_TOKENS: 200,
 };
 
-// --- [API KEYS ROTATION] ---
 
 const PRIMARY_KEYS = [
     process.env.GROQ_API_KEY_2,
@@ -28,9 +26,6 @@ const PRIMARY_KEYS = [
 ].filter(key => key);
 const BACKUP_KEY = process.env.GROQ_API_KEY_8;
 
-// --- [THE BOT MANUAL (SYSTEM PROMPT)] ---
-// මේක තමයි මුරකාරයාගේ පොත. මෙතන නැති කිසිම දෙයක් එයා කරන්නේ නෑ.
-// --- [THE BOT MANUAL (FULL SYSTEM PROMPT)] ---
 const SYSTEM_PROMPT = `
 *** ROLE: CIPHER-MD INTELLIGENT ROUTER ***
 You are the internal decision-maker for a WhatsApp Bot.
@@ -115,15 +110,12 @@ ONLY match user requests to these specific commands found in the source code.
 - NO Explanations.
 `;
 
-// --- [HELPER: JSON CLEANER] ---
-// සමහර වෙලාවට AI එක JSON එක වටේට වල් පල් ලියනවා. මේකෙන් ඒක සුද්ද කරනවා.
 function cleanJSON(text) {
     if (!text) return null;
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     return jsonMatch ? jsonMatch[0] : text;
 }
 
-// --- [MAIN FUNCTION] ---
 async function handleRouterRequest(text, userName, sock) {
     const userMessage = `User: ${userName}\nMessage: "${text}"\nOutput JSON:`;
 
@@ -135,7 +127,6 @@ async function handleRouterRequest(text, userName, sock) {
         const apiKey = PRIMARY_KEYS[(startIndex + i) % PRIMARY_KEYS.length];
         try {
             const groq = new Groq({ apiKey: apiKey });
-            // ... (API Request Code එක පරණ එකමයි) ...
             const completion = await groq.chat.completions.create({
                  messages: [{ role: "system", content: SYSTEM_PROMPT }, { role: "user", content: userMessage }],
                  model: CONFIG.MODEL, temperature: CONFIG.TEMPERATURE, max_tokens: CONFIG.MAX_TOKENS, stream: false

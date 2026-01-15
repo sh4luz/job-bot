@@ -11,7 +11,6 @@ const NewsSchema = new mongoose.Schema({
 
 const NewsGroup = mongoose.models.NewsGroup || mongoose.model('NewsGroup', NewsSchema);
 
-// 2. මූලික නිවුස් එක ගන්න Function එක (API)
 async function fetchLatestNews() {
     try {
         const url = 'https://esena-news-api-v3.vercel.app/'; 
@@ -28,7 +27,6 @@ async function fetchLatestNews() {
 // 3. 🔥 ADVANCED LOGIC (WITH TIMEOUT PROTECTION)
 async function getFullNewsDetails(link) {
     try {
-        // තත්පර 5ක Timeout එකක් දානවා
         const response = await axios.get(link, { timeout: 5000 });
         const $ = cheerio.load(response.data);
 
@@ -55,7 +53,6 @@ function createNewsMessage(news, fullDesc) {
     
     const link = news.share_url || "https://esana.lk";
     
-    // ඩේටා ටික එකතු කරගන්නවා
     let rawText = fullDesc || ""; 
     if (news.contentSi && Array.isArray(news.contentSi)) {
         rawText = news.contentSi
@@ -66,7 +63,6 @@ function createNewsMessage(news, fullDesc) {
         rawText = news.description || "";
     }
 
-    // 🔥 පිරිසිදු කිරීම (ලින්ක් ඉතිරි වේ)
     let finalDesc = cleanDescription(rawText);
 
     if (!finalDesc || finalDesc === "(Network Slow).") {
@@ -140,11 +136,11 @@ async function handleNewsCommand(sock, from, text, isOwner, isGroup) {
 function cleanDescription(text) {
     if (!text) return "";
     return text
-      .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, "") // Scripts අයින් කරයි
-      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "")   // Styles අයින් කරයි
-      .replace(/<br\s*\/?>/gi, "\n")                    // <br> ටැග් තිබ්බොත් ඒවා Enter විදිහට ගන්නවා
-      .replace(/<[^>]*>/g, "")                          // අනිත් HTML ටැග් මකනවා
-      .replace(/[ \t]{2,}/g, " ")                       // 🔥 FIX: Enter මකන්නේ නැතුව, අනවශ්‍ය හිස්තැන් (Space) විතරක් මකනවා
+      .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, "")
+      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<[^>]*>/g, "")
+      .replace(/[ \t]{2,}/g, " ")
       .trim();
 }
 // Export All Needed Functions
@@ -153,5 +149,5 @@ module.exports = {
     getFullNewsDetails, 
     createNewsMessage, 
     handleNewsCommand, 
-    NewsGroup // Database Model එක Index එකට යවනවා
+    NewsGroup
 };

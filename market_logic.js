@@ -3,9 +3,7 @@ const WebSocket = require('ws');
 const axios = require('axios');
 const fs = require('fs');
 const { Canvas, loadImage } = require('skia-canvas');
-// ============================================================
 // 💾 1. DATABASE ACCESS (DIRECT DRIVER METHOD)
-// ============================================================
 function getGroupCollection() {
     return mongoose.connection.collection('groupdbs');
 }
@@ -28,7 +26,7 @@ async function getP2PRate() {
         
         if (data && data.data.length > 0) {
             const avgPrice = parseFloat(data.data[0].adv.price);
-            saveToP2PHistory(avgPrice); // මිල සේව් කරනවා
+            saveToP2PHistory(avgPrice);
             return avgPrice;
         }
         return null;
@@ -39,7 +37,6 @@ async function getP2PRate() {
 }
 async function getCBSLRate() {
     try {
-        // මහ බැංකු අනුපාතික වලට සමාන දත්ත ලබා දෙන විශ්වාසවන්ත API එකක් පාවිච්චි කරමු
         const { data } = await axios.get('https://api.exchangerate-api.com/v4/latest/USD');
         const lkrRate = parseFloat(data.rates.LKR).toFixed(2);
         saveToForexHistory(parseFloat(lkrRate));
@@ -55,7 +52,7 @@ async function getFearGreedIndex() {
         const val = parseInt(data.data[0].value);
         const classification = data.data[0].value_classification;
         
-        saveToFearHistory(val); // ඉතිහාසයට එක් කරයි
+        saveToFearHistory(val);
         return { value: val, status: classification };
     } catch (e) {
         console.error("❌ Fear & Greed Error:", e.message);
@@ -64,18 +61,15 @@ async function getFearGreedIndex() {
 }
 async function getGoldPrice() {
     try {
-        // ලෝක වෙළඳපොළේ රන් මිල (USD per Ounce) ලබාගැනීම
         const { data } = await axios.get('https://api.gold-api.com/updates'); 
         const spotPriceUSD = parseFloat(data.price); 
         
-        // දැනට තියෙන ඩොලර් රේට් එක මහ බැංකු API එකෙන් ගන්නවා
         const forex = await getCBSLRate();
         const lkrRate = parseFloat(forex);
 
-        // රන් පවුමක (8g) මිල ගණනය කිරීම (Ounce 1 = 31.1035g)
         const pricePerGram = (spotPriceUSD / 31.1035) * lkrRate;
-        const price24K = Math.round(pricePerGram * 8); // 24K පවුම
-        const price22K = Math.round(pricePerGram * 8 * 0.9167); // 22K පවුම
+        const price24K = Math.round(pricePerGram * 8);
+        const price22K = Math.round(pricePerGram * 8 * 0.9167);
 
         saveToGoldHistory(price24K);
         return { poun24: price24K, poun22: price22K, spot: spotPriceUSD };
@@ -86,8 +80,6 @@ async function getGoldPrice() {
 }
 async function getCSEMappings() {
     try {
-        // ලංකාවේ කොටස් වෙළඳපොළ දත්ත ලබා දෙන නිල නොවන නමුත් විශ්වාසවන්ත API එකක් හෝ Scraping ලොජික් එකක්
-        // සටහන: CSE සඳහා සෘජු නොමිලේ API අඩු නිසා අපි කරන්ට් දර්ශකය මෙතැනින් ලබා ගනිමු
         const response = await axios.get('https://www.cse.lk/api/indexData'); 
         const aspi = response.data.find(i => i.indexName === 'ASPI');
         const sp20 = response.data.find(i => i.indexName === 'S&P SL20');
@@ -107,11 +99,9 @@ async function getCSEMappings() {
         return null;
     }
 }
-// ============================================================
 // 🧠 2. GLOBAL CACHE MEMORY
-// ============================================================
 let GROUP_LIST_CACHE = []; 
-let COIN_COOLDOWNS = {}; // එකම කොයින් එක ගැන ආයේ මැසේජ් යවන්න වෙලාව බලන්න
+let COIN_COOLDOWNS = {};
 
 
 const CSE_HISTORY_FILE = './cse_history.json';
@@ -176,19 +166,15 @@ function getForexHistory() {
 function saveToForexHistory(rate) {
     let history = getForexHistory();
     const now = new Date().toLocaleString('en-GB', { day: '2-digit', month: '2-digit' });
-    // මිල වෙනස් නම් විතරක් දිනපතා සේව් කරනවා
     if (history.length === 0 || history[history.length - 1].rate !== rate) {
         history.push({ date: now, rate: rate });
         if (history.length > 20) history.shift();
         fs.writeFileSync(FOREX_HISTORY_FILE, JSON.stringify(history, null, 2));
     }
 }
-// ============================================================
 // 📊 1.1 USDT/LKR HISTORY TRACKER (FOR CHARTS)
-// ============================================================
 const P2P_HISTORY_FILE = './p2p_history.json';
 
-// පරණ මිල ගණන් කියවනවා
 function getP2PHistory() {
     if (fs.existsSync(P2P_HISTORY_FILE)) {
         return JSON.parse(fs.readFileSync(P2P_HISTORY_FILE));
@@ -196,26 +182,21 @@ function getP2PHistory() {
     return [];
 }
 
-// අලුත් මිලක් ආවම ඒක ඉතිහාසයට එකතු කරනවා (මිල ගණන් 20ක් විතර තියාගන්නවා)
 function saveToP2PHistory(price) {
     let history = getP2PHistory();
     const now = new Date().toLocaleString('en-GB', { hour: '2-digit', minute: '2-digit' });
     
-    // අවසන් මිලට වඩා වෙනස් නම් විතරක් සේව් කරමු
     if (history.length === 0 || history[history.length - 1].price !== price) {
         history.push({ time: now, price: price });
-        if (history.length > 20) history.shift(); // පරණම එක අයින් කරනවා
+        if (history.length > 20) history.shift();
         fs.writeFileSync(P2P_HISTORY_FILE, JSON.stringify(history, null, 2));
     }
 }
 
 
-// ============================================================
 // 🖼️ 3. INTERNAL CANVAS CHART GENERATOR (NO MORE 500 ERROR)
-// ============================================================
 async function generateChart(symbol, currentPrice, change) {
     try {
-        // 1. දත්ත ලබා ගැනීම (Candles 80-100ක් අතර ප්‍රමාණයක් හොඳටම ඇති)
         const klineUrl = `https://api.binance.com/api/v3/klines?symbol=${symbol.toUpperCase()}&interval=1h&limit=80`;
         const { data } = await axios.get(klineUrl);
 
@@ -248,7 +229,6 @@ async function generateChart(symbol, currentPrice, change) {
         const priceRange = maxPrice - minPrice;
         const maxVolume = Math.max(...candles.map(c => c.volume));
 
-        // 🔥 FIXED: getY Function එක loop එකෙන් එළියට ගත්තා
         const getY = (price) => paddingTop + (chartH - ((price - minPrice) / priceRange) * chartH);
 
         // 2. Grid Lines (Horizontal)
@@ -273,7 +253,6 @@ async function generateChart(symbol, currentPrice, change) {
             ctx.fillStyle = isUp ? 'rgba(8, 153, 129, 0.15)' : 'rgba(242, 54, 69, 0.15)';
             ctx.fillRect(x, height - paddingBottom, candleWidth, -volH);
 
-            // B. Wick (නූල)
             ctx.strokeStyle = color;
             ctx.lineWidth = 1.5;
             ctx.beginPath();
@@ -281,7 +260,6 @@ async function generateChart(symbol, currentPrice, change) {
             ctx.lineTo(x + candleWidth / 2, getY(c.low));
             ctx.stroke();
 
-            // C. Body (මැද කොටස)
             ctx.fillStyle = color;
             const bodyTop = getY(Math.max(c.open, c.close));
             const bodyBottom = getY(Math.min(c.open, c.close));
@@ -318,13 +296,10 @@ async function generateChart(symbol, currentPrice, change) {
 }
 
 
-// ============================================================
 // 📊 3.1 ARBITRAGE DASHBOARD (BINANCE, BYBIT, KUCOIN, OKX, MEXC)
-// ============================================================
 async function generateArbChart(symbol) {
     try {
         const coin = symbol.toUpperCase();
-        // Exchanges 5කින් එකපාර data ගන්නවා
         const [binance, bybit, kucoin, okx, mexc] = await Promise.all([
             axios.get(`https://api.binance.com/api/v3/ticker/price?symbol=${coin}USDT`).catch(() => null),
             axios.get(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${coin}USDT`).catch(() => null),
@@ -382,14 +357,10 @@ async function generateArbChart(symbol) {
     } catch (e) { return null; }
 }
 
-// ============================================================
 // 🎨 3.2 NFT TRACKER (OPENSEA FLOOR PRICE CARD)
-// ============================================================
 async function generateNftCard(slug) {
     try {
-        // 1. OpenSea API එකෙන් දත්ත ගන්නවා (Collection Slug එක පාවිච්චි කරලා)
         const url = `https://api.opensea.io/api/v2/collections/${slug}`;
-        // ⚠️ සටහන: OpenSea API එකට API Key එකක් අවශ්‍යයි. දැනට Key එකක් නැතුව ට්‍රයි කරමු.
         const { data } = await axios.get(url, {
             headers: { 'accept': 'application/json' }
         });
@@ -401,7 +372,6 @@ async function generateNftCard(slug) {
         ctx.fillStyle = '#0a0b0d';
         ctx.roundRect(0, 0, 800, 400, 25).fill();
 
-        // 🖼️ Collection Image එක ලෝඩ් කරනවා
         if (data.image_url) {
             const img = await loadImage(data.image_url);
             ctx.save();
@@ -411,7 +381,6 @@ async function generateNftCard(slug) {
             ctx.restore();
         }
 
-        // 📝 විස්තර ලියනවා
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 40px sans-serif';
         ctx.fillText(data.name.substring(0, 20), 270, 80);
@@ -420,7 +389,6 @@ async function generateNftCard(slug) {
         ctx.font = '24px sans-serif';
         ctx.fillText(`Chain: ${data.chain.toUpperCase()}`, 270, 120);
 
-        // Floor Price (විශාලව පෙන්වනවා)
         ctx.fillStyle = '#2081e2'; // OpenSea Blue Color
         ctx.font = 'bold 60px sans-serif';
         ctx.fillText(`${data.floor_price || 'N/A'} ${data.floor_price_symbol || ''}`, 270, 210);
@@ -451,9 +419,9 @@ async function generateNftCard(slug) {
 }
 async function generateP2PChart() {
     const history = getP2PHistory();
-    if (history.length < 2) return null; // අවම මිල ගණන් 2ක්වත් ඕනේ
+    if (history.length < 2) return null;
 
-    const canvas = new Canvas(1000, 500); // skia-canvas භාවිතය
+    const canvas = new Canvas(1000, 500);
     const ctx = canvas.getContext('2d');
 
     // Styling (TradingView Blue/White Theme)
@@ -464,7 +432,6 @@ async function generateP2PChart() {
     const max = Math.max(...prices) * 1.001;
     const range = max - min;
 
-    // Line Chart අඳිනවා
     ctx.beginPath();
     ctx.strokeStyle = '#2081e2'; ctx.lineWidth = 5;
     history.forEach((h, i) => {
@@ -481,7 +448,7 @@ async function generateP2PChart() {
     ctx.font = '35px sans-serif';
     ctx.fillText(`Rs. ${prices[prices.length-1].toFixed(2)}`, 50, 110);
 
-    return await canvas.toBuffer('png'); // await අනිවාර්යයි
+    return await canvas.toBuffer('png');
 }
 async function generateForexChart() {
     const history = getForexHistory();
@@ -490,7 +457,6 @@ async function generateForexChart() {
     const canvas = new Canvas(1000, 500); // skia-canvas
     const ctx = canvas.getContext('2d');
 
-    // Dark Gold Theme (ඩොලර් සහ රත්තරන් වලට ගැලපෙන පාට)
     ctx.fillStyle = '#0d1117'; ctx.fillRect(0, 0, 1000, 500);
     
     const rates = history.map(h => h.rate);
@@ -520,7 +486,7 @@ async function generateFearChart() {
     const history = getFearHistory();
     if (history.length < 2) return null;
 
-    const canvas = new Canvas(1000, 500); // skia-canvas භාවිතය
+    const canvas = new Canvas(1000, 500);
     const ctx = canvas.getContext('2d');
 
     ctx.fillStyle = '#0d1117'; ctx.fillRect(0, 0, 1000, 500);
@@ -596,7 +562,6 @@ async function generateCSEChart() {
     const canvas = new Canvas(1000, 500);
     const ctx = canvas.getContext('2d');
 
-    // Corporate Blue & White Theme (කොටස් වෙළඳපොළට ගැලපෙන පාට)
     ctx.fillStyle = '#f4f7f6'; ctx.fillRect(0, 0, 1000, 500);
     
     const values = history.map(h => h.value);
@@ -624,7 +589,6 @@ async function generateCSEChart() {
 }
 
 
-// Text Panel Generator (Menus සඳහා)
 function getTextPanel(title, status, details) {
     let panel = `┏━━━〔 ${status ? '🟢' : '🔴'} ${title} 〕━━━┓\n┃\n`;
     details.forEach(line => { panel += `┃ ${line}\n`; });
@@ -632,21 +596,16 @@ function getTextPanel(title, status, details) {
     return panel;
 }
 
-// ============================================================
 // ⚙️ 4. MAIN COMMAND HANDLER
-// ============================================================
 async function handleMarket(sock, msg, text, sender, from, isOwner) {
     const args = text.trim().split(/\s+/);
     const cmd = args[0].toLowerCase();
     
-    // --------------------------------------------------------
     // 🛡️ OWNER MASTER CONTROL (.market)
-    // --------------------------------------------------------
     if (cmd === '.market') {
         if (!isOwner) return sock.sendMessage(from, { text: "⛔ *Access Denied*" });
         const subCmd = args[1] ? args[1].toLowerCase() : null;
 
-        // A. 📖 OWNER HELP PANEL (නිකන් .market ගැහුවම එන පැනල් එක)
         if (!subCmd || subCmd === 'help') {
             const ownerMenu = `
 🛡️ *CIPHER-MD OWNER PANEL* 🛡️
@@ -672,7 +631,6 @@ async function handleMarket(sock, msg, text, sender, from, isOwner) {
             return sock.sendMessage(from, { text: ownerMenu });
         }
 
-        // B. 📊 ගෲප් ලැයිස්තුව (Numbered Emoji Status)
         if (subCmd === 'list') {
             const allGroups = await sock.groupFetchAllParticipating();
             GROUP_LIST_CACHE = [];
@@ -687,7 +645,6 @@ async function handleMarket(sock, msg, text, sender, from, isOwner) {
                 
                 GROUP_LIST_CACHE.push({ id: counter, jid: jid, name: rawName });
 
-                // 🔢 ඉලක්කම් ඉමෝජි ලයිට් සිස්ටම් එක
                 const s1 = p.crypto ? '1️⃣🟢' : '1️⃣🔴';
                 const s2 = p.arb    ? '2️⃣🟢' : '2️⃣🔴';
                 const s3 = p.nft    ? '3️⃣🟢' : '3️⃣🔴';
@@ -723,9 +680,7 @@ async function handleMarket(sock, msg, text, sender, from, isOwner) {
         }
     }
 
-    // --------------------------------------------------------
     // 🚦 SECURITY CHECK & PUBLIC COMMANDS
-    // --------------------------------------------------------
     async function checkPermission(moduleName) {
         const db = await getGroupCollection().findOne({ _id: from });
         if (db?.isBotLocked) return { allowed: false, msg: "🔒 *Bot is Locked!*" };
@@ -735,9 +690,7 @@ async function handleMarket(sock, msg, text, sender, from, isOwner) {
 
     
 
-    // ========================================================
     // 1. CRYPTO PANEL
-    // ========================================================
     if (cmd === '.crypto') {
         const check = await checkPermission('crypto');
         if (!check.allowed) return sock.sendMessage(from, { text: check.msg });
@@ -749,11 +702,10 @@ async function handleMarket(sock, msg, text, sender, from, isOwner) {
         }
 
         const details = ["📡 Source: Binance Top 20", "⚡ Alert: > 5% Moves", "💎 Type: Pumps & Dumps", "👉 Command: .crypto on | off"];
-        // Menu එක Text Panel එකක් විදියට යවනවා (Chart Server එක මෙනු හදන්නේ නැති නිසා)
         return sock.sendMessage(from, { text: getTextPanel("CRYPTO SIGNALS", check.isActive, details) });
     }
     if (cmd === '.fear' || cmd === '.fg') {
-        const check = await checkPermission('crypto'); // ක්‍රිප්ටෝ පර්මිෂන් එක බලනවා
+        const check = await checkPermission('crypto');
         if (!check.allowed) return sock.sendMessage(from, { text: check.msg });
 
         await sock.sendMessage(from, { text: "📊 Analyzing Market Sentiment..." });
@@ -771,7 +723,7 @@ async function handleMarket(sock, msg, text, sender, from, isOwner) {
         }
     }
     if (cmd === '.dollar' || cmd === '.forex') {
-        const check = await checkPermission('price'); // පර්මිෂන් චෙක් එක
+        const check = await checkPermission('price');
         if (!check.allowed) return sock.sendMessage(from, { text: check.msg });
 
         await sock.sendMessage(from, { text: "🏦 Fetching Official CBSL Rates..." });
@@ -789,7 +741,7 @@ async function handleMarket(sock, msg, text, sender, from, isOwner) {
         }
     }
     if (cmd === '.gold' || cmd === '.goldprice') {
-        const check = await checkPermission('price'); // price පර්මිෂන් එක පාවිච්චි කරමු
+        const check = await checkPermission('price');
         if (!check.allowed) return sock.sendMessage(from, { text: check.msg });
 
         await sock.sendMessage(from, { text: "🟡 Fetching Real-time Gold Market Rates..." });
@@ -826,9 +778,7 @@ async function handleMarket(sock, msg, text, sender, from, isOwner) {
             }
         }
     }
-    // ========================================================
     // 2. ARBITRAGE PANEL
-    // ========================================================
     if (cmd === '.arb') {
         const check = await checkPermission('arb');
         if (!check.allowed) return sock.sendMessage(from, { text: check.msg });
@@ -844,9 +794,7 @@ async function handleMarket(sock, msg, text, sender, from, isOwner) {
         const arbImg = await generateArbChart(coin);
         if (arbImg) return sock.sendMessage(from, { image: arbImg, caption: `✅ *${coin} Arbitrage Scan Complete*` });
     }
-    // ========================================================
     // 3. NFT TRACKER COMMAND
-    // ========================================================
     if (cmd === '.nft') {
         const check = await checkPermission('nft');
         if (!check.allowed) return sock.sendMessage(from, { text: check.msg });
@@ -857,7 +805,6 @@ async function handleMarket(sock, msg, text, sender, from, isOwner) {
             return sock.sendMessage(from, { text: `🎨 NFT Tracker: *${isOn ? 'ON' : 'OFF'}*` });
         }
 
-        // Collection Slug එක ගන්නවා (උදා: .nft boredapeyachtclub)
         const slug = args[1];
         if (!slug) return sock.sendMessage(from, { text: "⚠️ Collection Slug එක ලබා දෙන්න.\nඋදා: `.nft boredapeyachtclub`" });
 
@@ -876,9 +823,7 @@ async function handleMarket(sock, msg, text, sender, from, isOwner) {
     
 }
 
-// ============================================================
 // 📡 5. REAL-TIME WEBSOCKET ENGINE (WITH STARTUP FIX)
-// ============================================================
 async function startSocketEngine(sock) {
     console.log("🚀 Market Engine Started: Monitoring Top 20 Coins...");
    
@@ -889,12 +834,10 @@ async function startSocketEngine(sock) {
         'atomusdt', 'ftmusdt', 'nearusdt', 'sandusdt', 'manausdt'
     ];
 
-    // 🔥 1. BURST PREVENT: බොටා ස්ටාර්ට් වෙද්දී එකපාර මැසේජ් යන එක නවත්වනවා
     coins.forEach(c => {
         COIN_COOLDOWNS[c.toUpperCase()] = Date.now(); 
     });
 
-    // 🚀 2. STARTUP SIGNAL: ස්ටාර්ට් වෙලා තත්පර 15කින් BTC ගැන විතරක් යවනවා
     setTimeout(async () => {
         try {
             const { data } = await axios.get('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT');
@@ -904,7 +847,6 @@ async function startSocketEngine(sock) {
             console.log("🚀 Sending Startup BTC Signal...");
             await broadcastRealTimeAlert(sock, 'BTCUSDT', price, change);
             
-            // BTC එක යැවූ පසු ඒක විතරක් Cooldown එකට දානවා
             COIN_COOLDOWNS['BTCUSDT'] = Date.now();
         } catch (e) { console.log("❌ Startup BTC Alert Failed"); }
     }, 15000);
@@ -925,8 +867,8 @@ async function startSocketEngine(sock) {
 
             const now = Date.now();
             const lastTime = COIN_COOLDOWNS[symbol] || 0;
-            const isCool = (now - lastTime) > 21600000; // පැය 6ක cooldown
-            const isBigMove = Math.abs(change) >= 5.0; // 5% ක අවම වෙනස
+            const isCool = (now - lastTime) > 21600000;
+            const isBigMove = Math.abs(change) >= 5.0;
 
             if (isBigMove && isCool) {
                 COIN_COOLDOWNS[symbol] = now;
@@ -938,11 +880,9 @@ async function startSocketEngine(sock) {
 
     ws.on('close', () => {
         console.log("⚠️ WS Closed. Reconnecting in 10s...");
-        setTimeout(() => startSocketEngine(sock), 10000); // 10s කින් රිකනෙක්ට් වෙනවා
+        setTimeout(() => startSocketEngine(sock), 10000);
     });
 
-    // 🕒 3. DAILY BROADCAST: පැය 12කට වතාවක් දුවන ටයිමර් එක
-    // global check එකක් දාන්නේ රිකනෙක්ට් වෙද්දී ටයිමර්ස් දෙකක් හැදෙන එක නවත්තන්නයි.
     if (!global.dailyBroadcastInterval) {
         global.dailyBroadcastInterval = setInterval(() => {
             broadcastDailyMarketUpdates(sock);
@@ -972,35 +912,27 @@ async function broadcastRealTimeAlert(sock, symbol, price, change) {
     for (const group of validGroups) {
         try {
             if (imgBuffer) {
-                // Chart එකත් එක්ක යවනවා
                 await sock.sendMessage(group._id, { image: imgBuffer, caption: msgText });
             } else {
-                // Chart එක ෆේල් වුනොත් Text විතරක් යවනවා
                 await sock.sendMessage(group._id, { text: msgText });
             }
-            // තත්පර 2ක පරතරයක් තියලා යවනවා (Ban නොවෙන්න)
             await new Promise(r => setTimeout(r, 2000)); 
         } catch (e) { console.log(`❌ Failed: ${group._id}`); }
     }
 }
 
-// ============================================================
 // 📢 6. DAILY MARKET BROADCAST (AUTO EVERY 12 HOURS)
-// ============================================================
 async function broadcastDailyMarketUpdates(sock) {
     console.log("🕒 Starting Daily Market Broadcast...");
 
-    // 1. Permission තියෙන ගෲප් විතරක් තෝරාගන්නවා (Price Permission එක බලනවා)
     const validGroups = await getGroupCollection().find({
         "isBotLocked": false,
         "owner_perms.price": true,
-        // සටහන: ඇඩ්මින්ලාට මේක On/Off කරන්න admin_settings.price_on පාවිච්චි කළ හැක
     }).toArray();
 
     if (validGroups.length === 0) return;
 
     try {
-        // 2. දත්ත සහ චාට්ස් ලෑස්ති කරගන්නවා
         const p2pRate = await getP2PRate();
         const p2pChart = await generateP2PChart();
         
@@ -1013,7 +945,6 @@ async function broadcastDailyMarketUpdates(sock) {
         const cseData = await getCSEMappings();
         const cseChart = await generateCSEChart();
 
-        // 3. හැම ගෲප් එකකටම පිළිවෙළට යවනවා
         for (const group of validGroups) {
             try {
                 // P2P Update
@@ -1024,7 +955,6 @@ async function broadcastDailyMarketUpdates(sock) {
 
                 await new Promise(r => setTimeout(r, 2000)); // Delay for safety
 
-                // Forex & Gold Update (මේ දෙක එක මැසේජ් එකක යවමු)
                 if (forexChart) await sock.sendMessage(group._id, { 
                     image: forexChart, 
                     caption: `🏦 *OFFICIAL RATES & GOLD*\n\n💵 USD: Rs. ${forexRate}\n🏆 24K Gold: Rs. ${goldData?.poun24.toLocaleString()}` 
@@ -1039,7 +969,7 @@ async function broadcastDailyMarketUpdates(sock) {
                 });
 
                 console.log(`✅ Broadcast sent to: ${group._id}`);
-                await new Promise(r => setTimeout(r, 5000)); // ගෲප් අතර ලොකු පරතරයක් තියන්න
+                await new Promise(r => setTimeout(r, 5000));
             } catch (err) {
                 console.log(`❌ Broadcast failed for ${group._id}:`, err.message);
             }
@@ -1048,13 +978,10 @@ async function broadcastDailyMarketUpdates(sock) {
         console.error("❌ Daily Broadcast Error:", e.message);
     }
 }
-// ============================================================
 // 🚀 7. BOT STARTUP SIGNAL (ONLY ONE MAIN COIN)
-// ============================================================
 async function sendStartupSignal(sock) {
     console.log("📡 Sending Startup Signal (BTC)...");
 
-    // පර්මිෂන් තියෙන ගෲප් විතරක් ගන්නවා
     const groups = await getGroupCollection().find({
         "isBotLocked": false,
         "owner_perms.crypto": true
@@ -1063,12 +990,10 @@ async function sendStartupSignal(sock) {
     if (groups.length === 0) return;
 
     try {
-        // BTC වල කරන්ට් ඩේටා ගන්නවා
         const { data } = await axios.get('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT');
         const price = parseFloat(data.lastPrice).toFixed(2);
         const change = parseFloat(data.priceChangePercent).toFixed(2);
 
-        // චාට් එක හදනවා
         const chart = await generateChart('BTC', price, change);
 
         const msg = `🚀 *CIPHER-MD ONLINE* 🚀\n\n💎 *Status:* Market Monitoring Active\n🎯 *BTC/USDT:* $${price} (${change}%)\n\n_System restarted successfully._`;

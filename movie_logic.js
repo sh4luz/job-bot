@@ -2,14 +2,10 @@ const puppeteer = require('puppeteer');
 const axios = require('axios');
 const fs = require('fs');
 
-// ==========================================
 // 💾 SESSION STORAGE
-// ==========================================
 let USER_SESSIONS = {}; 
 
-// ==========================================
 // 🕵️ REAL BROWSER ENGINE (Image Based Selector)
-// ==========================================
 
 const browseSinhalaSub = async (query) => {
     let browser = null;
@@ -34,7 +30,6 @@ const browseSinhalaSub = async (query) => {
             console.log("🌏 Visiting Homepage...");
             await page.goto('https://sinhalasub.lk/', { waitUntil: 'domcontentloaded', timeout: 60000 });
             
-            // "Go to Homepage" බටන් එක ආවොත් ඔබනවා
             const [button] = await page.$x("//a[contains(., 'Go to Homepage')]");
             if (button) {
                 console.log("👉 Splash Screen Detected! Clicking...");
@@ -56,24 +51,16 @@ const browseSinhalaSub = async (query) => {
         const results = await page.evaluate(() => {
             let data = [];
             
-            // පේජ් එකේ තියෙන හැම Link (<a>) එකක්ම ගන්නවා
             const allLinks = document.querySelectorAll('a');
 
             allLinks.forEach(el => {
-                // Link එක ඇතුලේ Image එකක් තියෙනවද බලනවා (ෆිල්ම් වලට අනිවාර්යයෙන් තියෙනවා)
                 const imgEl = el.querySelector('img');
                 
-                // Title එක ගන්නවා (Link text එකෙන් හරි Image alt එකෙන් හරි)
                 let title = el.innerText.trim();
                 if (!title && imgEl) title = imgEl.alt.trim();
                 
                 const link = el.href;
 
-                // ෆිල්ම් එකක්ද කියලා බලන කොන්දේසි:
-                // 1. Link එක sinhalasub.lk වෙන්න ඕනේ
-                // 2. Title එකක් තියෙන්න ඕනේ
-                // 3. පින්තූරයක් තියෙන්න ඕනේ (Image එකක් නැත්නම් ෆිල්ම් එකක් වෙන්න බෑ)
-                // 4. Page/Category ලින්ක් නොවෙන්න ඕනේ
                 
                 if (link.includes('sinhalasub.lk') && title.length > 2 && imgEl && !link.includes('/page/') && !link.includes('/category/')) {
                     
@@ -81,7 +68,7 @@ const browseSinhalaSub = async (query) => {
                         title: title,
                         link: link,
                         image: imgEl.src,
-                        year: '' // Year එක මේ ක්‍රමයට ගන්න අමාරුයි, ඒක අවුලක් නෑ
+                        year: ''
                     });
                 }
             });
@@ -90,19 +77,15 @@ const browseSinhalaSub = async (query) => {
 
         console.log(`✅ Raw Found: ${results.length}`);
 
-        // Filter: අපි හොයන නම තියෙනවද බලනවා
         const filtered = results.filter(r => {
             const searchWords = query.toLowerCase().split(' ');
-            // අඩුම තරමේ එක වචනයක් හරි Title එකේ තියෙන්න ඕනේ
             return searchWords.some(w => r.title.toLowerCase().includes(w));
         });
         
-        // ඩූපිකේට් අයින් කරනවා
         const uniqueResults = [...new Map(filtered.map(item => [item['link'], item])).values()];
 
         console.log(`✅ Filtered Movies: ${uniqueResults.length}`);
 
-        // තාමත් 0 නම් Screenshot එකක් ගහලා බලමු
         if (uniqueResults.length === 0) {
             console.log("📸 No movies found. Taking Debug Screenshot...");
             await page.screenshot({ path: 'debug_error.png' });
@@ -136,9 +119,7 @@ const searchYTS = async (query) => {
     } catch (e) { return []; }
 };
 
-// ==========================================
 // 📥 DETAILS FETCHERS
-// ==========================================
 
 const getPuppeteerDetails = async (url) => {
     let browser = null;
@@ -203,9 +184,7 @@ const getYTSDetails = async (movieId) => {
     } catch (e) { return null; }
 };
 
-// ==========================================
 // 🚀 MAIN HANDLER
-// ==========================================
 const handleMovie = async (sock, from, text, senderNum) => {
     try {
         const cleanText = text.trim();

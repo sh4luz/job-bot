@@ -11,9 +11,7 @@ console.log("🔹 [DEBUG] Media Logic: Loading Logger...");
 const Logger = require('./logger');
 console.log("🔹 [DEBUG] Media Logic: Logger bypassed.");
 
-// ============================================================
 // 🔥 HELPER: FORMAT FUNCTIONS
-// ============================================================
 function formatBytes(bytes, decimals = 2) {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
@@ -29,9 +27,7 @@ function formatTime(seconds) {
     return `${m}:${s < 10 ? '0' : ''}${s}`;
 }
 
-// ============================================================
 // 💾 CACHE CHECKER
-// ============================================================
 function checkCache(filename, folder) {
     const filePath = path.join(folder, filename);
     if (fs.existsSync(filePath)) {
@@ -54,9 +50,7 @@ function isValidFile(filepath) {
     } catch (e) { return false; }
 }
 
-// ============================================================
 // 🚀 SMART DOWNLOADER ENGINE (FIXED TIMER)
-// ============================================================
 async function downloadWithProgress(url, filepath, sock, from, startMsg, infoTitle) {
     return new Promise(async (resolve, reject) => {
         try {
@@ -70,7 +64,7 @@ async function downloadWithProgress(url, filepath, sock, from, startMsg, infoTit
                 headers: CONFIG.BROWSER_HEADERS
             });
 
-            const totalLength = response.headers['content-length']; // සමහර විට මේක ලැබෙන්නේ නෑ
+            const totalLength = response.headers['content-length'];
             let downloaded = 0;
             let startTime = Date.now();
             
@@ -82,12 +76,11 @@ async function downloadWithProgress(url, filepath, sock, from, startMsg, infoTit
 
             // 🔄 EDIT MESSAGE LOOP (Every 20 Seconds)
             let updateInterval = setInterval(async () => {
-                if (downloaded === 0) return; // ඩවුන්ලෝඩ් පටන් ගත්තේ නැත්නම් විතරක් නවතිනවා
+                if (downloaded === 0) return;
 
                 const elapsedTime = (Date.now() - startTime) / 1000;
                 const speed = downloaded / elapsedTime;
                 
-                // වෙලාව සහ සයිස් එක හදන තැන (Safe Mode)
                 let timeString = "Calculating...";
                 let sizeString = formatBytes(downloaded);
 
@@ -97,7 +90,6 @@ async function downloadWithProgress(url, filepath, sock, from, startMsg, infoTit
                     timeString = formatTime(estimatedSeconds) + " left...";
                     sizeString += " / " + formatBytes(totalLength);
                 } else {
-                    // Size එක සර්වර් එකෙන් දුන්නේ නැත්නම් මෙහෙම පෙන්නනවා
                     timeString = "Unknown (Server hidden)"; 
                 }
                 
@@ -143,9 +135,7 @@ ${CONFIG.FOOTER}
     });
 }
 
-// ============================================================
 // 🎵 1. SONG DOWNLOADER (.ss)
-// ============================================================
 async function handleSong(sock, from, text) {
     const query = text.replace(/^\.ss\s*/i, "");
     let initMsg;
@@ -176,7 +166,6 @@ async function handleSong(sock, from, text) {
 
        // 🔥 100 EXPLICIT SERVER LINES
         const apis = [
-            // --- Priority Batch 1 ---
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/ytmp3?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/ytmp3?url=${video.url}`)).data.data?.dl,
             async () => (await axios.get(`https://api.widipe.com.pl/download/ytdl?url=${video.url}`)).data.result?.mp3,
@@ -187,7 +176,6 @@ async function handleSong(sock, from, text) {
             async () => (await axios.get(`https://api.dreaded.site/api/ytdl/audio?url=${video.url}`)).data.result?.downloadUrl,
             async () => (await axios.get(`https://api.kalilinux.my.id/download/ytmp3?url=${video.url}`)).data.result?.url,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/ytmp3?url=${video.url}`)).data.result,
-            // --- Priority Batch 2 ---
             async () => (await axios.get(`https://api.kannada-api.site/api/download/ytmp3?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.akuari.my.id/downloader/yt1?link=${video.url}`)).data.mp3,
             async () => (await axios.get(`https://api.betabotz.eu.org/api/download/ytmp3?url=${video.url}&apikey=beta`)).data.result.url,
@@ -198,7 +186,6 @@ async function handleSong(sock, from, text) {
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/ytmp3?url=${video.url}&apikey=xyroinee`)).data.data.url,
             async () => (await axios.get(`https://api.neoxr.eu/api/youtube?url=${video.url}&type=audio&quality=128kbps&apikey=mc4`)).data.data.url,
             async () => (await axios.get(`https://api.rose-life.my.id/downloader/ytmp3?url=${video.url}`)).data.result.url,
-            // --- Redundancy Batch 3 ---
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/ytmp3?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/ytmp3?url=${video.url}`)).data.data?.dl,
             async () => (await axios.get(`https://api.widipe.com.pl/download/ytdl?url=${video.url}`)).data.result?.mp3,
@@ -209,7 +196,6 @@ async function handleSong(sock, from, text) {
             async () => (await axios.get(`https://api.dreaded.site/api/ytdl/audio?url=${video.url}`)).data.result?.downloadUrl,
             async () => (await axios.get(`https://api.kalilinux.my.id/download/ytmp3?url=${video.url}`)).data.result?.url,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/ytmp3?url=${video.url}`)).data.result,
-            // --- Redundancy Batch 4 ---
             async () => (await axios.get(`https://api.kannada-api.site/api/download/ytmp3?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.akuari.my.id/downloader/yt1?link=${video.url}`)).data.mp3,
             async () => (await axios.get(`https://api.betabotz.eu.org/api/download/ytmp3?url=${video.url}&apikey=beta`)).data.result.url,
@@ -220,7 +206,6 @@ async function handleSong(sock, from, text) {
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/ytmp3?url=${video.url}&apikey=xyroinee`)).data.data.url,
             async () => (await axios.get(`https://api.neoxr.eu/api/youtube?url=${video.url}&type=audio&quality=128kbps&apikey=mc4`)).data.data.url,
             async () => (await axios.get(`https://api.rose-life.my.id/downloader/ytmp3?url=${video.url}`)).data.result.url,
-            // --- Deep Retry Batch 5 ---
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/ytmp3?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/ytmp3?url=${video.url}`)).data.data?.dl,
             async () => (await axios.get(`https://api.widipe.com.pl/download/ytdl?url=${video.url}`)).data.result?.mp3,
@@ -231,7 +216,6 @@ async function handleSong(sock, from, text) {
             async () => (await axios.get(`https://api.dreaded.site/api/ytdl/audio?url=${video.url}`)).data.result?.downloadUrl,
             async () => (await axios.get(`https://api.kalilinux.my.id/download/ytmp3?url=${video.url}`)).data.result?.url,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/ytmp3?url=${video.url}`)).data.result,
-            // --- Deep Retry Batch 6 ---
             async () => (await axios.get(`https://api.kannada-api.site/api/download/ytmp3?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.akuari.my.id/downloader/yt1?link=${video.url}`)).data.mp3,
             async () => (await axios.get(`https://api.betabotz.eu.org/api/download/ytmp3?url=${video.url}&apikey=beta`)).data.result.url,
@@ -242,7 +226,6 @@ async function handleSong(sock, from, text) {
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/ytmp3?url=${video.url}&apikey=xyroinee`)).data.data.url,
             async () => (await axios.get(`https://api.neoxr.eu/api/youtube?url=${video.url}&type=audio&quality=128kbps&apikey=mc4`)).data.data.url,
             async () => (await axios.get(`https://api.rose-life.my.id/downloader/ytmp3?url=${video.url}`)).data.result.url,
-            // --- Final Hope Batch 7 ---
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/ytmp3?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/ytmp3?url=${video.url}`)).data.data?.dl,
             async () => (await axios.get(`https://api.widipe.com.pl/download/ytdl?url=${video.url}`)).data.result?.mp3,
@@ -253,7 +236,6 @@ async function handleSong(sock, from, text) {
             async () => (await axios.get(`https://api.dreaded.site/api/ytdl/audio?url=${video.url}`)).data.result?.downloadUrl,
             async () => (await axios.get(`https://api.kalilinux.my.id/download/ytmp3?url=${video.url}`)).data.result?.url,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/ytmp3?url=${video.url}`)).data.result,
-            // --- Final Hope Batch 8 ---
             async () => (await axios.get(`https://api.kannada-api.site/api/download/ytmp3?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.akuari.my.id/downloader/yt1?link=${video.url}`)).data.mp3,
             async () => (await axios.get(`https://api.betabotz.eu.org/api/download/ytmp3?url=${video.url}&apikey=beta`)).data.result.url,
@@ -264,7 +246,6 @@ async function handleSong(sock, from, text) {
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/ytmp3?url=${video.url}&apikey=xyroinee`)).data.data.url,
             async () => (await axios.get(`https://api.neoxr.eu/api/youtube?url=${video.url}&type=audio&quality=128kbps&apikey=mc4`)).data.data.url,
             async () => (await axios.get(`https://api.rose-life.my.id/downloader/ytmp3?url=${video.url}`)).data.result.url,
-            // --- Desperation Batch 9 ---
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/ytmp3?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/ytmp3?url=${video.url}`)).data.data?.dl,
             async () => (await axios.get(`https://api.widipe.com.pl/download/ytdl?url=${video.url}`)).data.result?.mp3,
@@ -275,7 +256,6 @@ async function handleSong(sock, from, text) {
             async () => (await axios.get(`https://api.dreaded.site/api/ytdl/audio?url=${video.url}`)).data.result?.downloadUrl,
             async () => (await axios.get(`https://api.kalilinux.my.id/download/ytmp3?url=${video.url}`)).data.result?.url,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/ytmp3?url=${video.url}`)).data.result,
-            // --- Desperation Batch 10 ---
             async () => (await axios.get(`https://api.kannada-api.site/api/download/ytmp3?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.akuari.my.id/downloader/yt1?link=${video.url}`)).data.mp3,
             async () => (await axios.get(`https://api.betabotz.eu.org/api/download/ytmp3?url=${video.url}&apikey=beta`)).data.result.url,
@@ -296,9 +276,8 @@ async function handleSong(sock, from, text) {
                     await downloadWithProgress(dlUrl, filePath, sock, from, initMsg, video.title);
                     
                     if (isValidFile(filePath)) {
-                        success = true; // ✅ ෆයිල් එක හරි කියලා මාක් කරගන්නවා
+                        success = true;
 
-                        // 📨 මැසේජ් යවන එක වෙනම Try එකක් ඇතුලට දානවා (එතකොට මේක ෆේල් වුනාට Loop එක යන්නේ නෑ)
                         try {
                             await sock.sendMessage(from, { image: { url: video.thumbnail }, caption: `✅ *Downloaded:*\n${video.title}\n⏱️ ${video.timestamp}${CONFIG.FOOTER}` });
                             await sock.sendMessage(from, { audio: { url: filePath }, mimetype: 'audio/mpeg', ptt: false });
@@ -306,11 +285,10 @@ async function handleSong(sock, from, text) {
                             console.log("⚠️ Media Sending Error (Song):", sendErr.message);
                         }
                         
-                        break; // 🛑 අනිවාර්යයෙන්ම Loop එක කඩනවා (Stop Searching)
+                        break;
                     }
                 }
             } catch (e) {
-                // ඩවුන්ලෝඩ් එක ෆේල් වුනොත් විතරක් ඊළඟ එකට යනවා
             }
         
         }
@@ -319,9 +297,7 @@ async function handleSong(sock, from, text) {
     } catch (e) { await sock.sendMessage(from, { text: "❌ Error: " + e.message, edit: initMsg.key }); }
 }
 
-// ============================================================
 // 🎬 2. VIDEO DOWNLOADER (.sv)
-// ============================================================
 async function handleVideo(sock, from, text, isOwner) {
     const query = text.replace(/^\.sv\s*/i, "");
     let initMsg;
@@ -353,7 +329,6 @@ async function handleVideo(sock, from, text, isOwner) {
 
         // 🔥 100 EXPLICIT SERVER LINES
         const apis = [
-            // --- Batch 1 ---
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/ytmp4?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.widipe.com.pl/download/ytdl?url=${video.url}`)).data.result?.mp4,
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/ytmp4?url=${video.url}`)).data.data?.dl,
@@ -364,7 +339,6 @@ async function handleVideo(sock, from, text, isOwner) {
             async () => (await axios.get(`https://api.dreaded.site/api/ytdl/video?url=${video.url}`)).data.result?.downloadUrl,
             async () => (await axios.get(`https://api.kalilinux.my.id/download/ytmp4?url=${video.url}`)).data.result?.url,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/ytmp4?url=${video.url}`)).data.result,
-            // --- Batch 2 ---
             async () => (await axios.get(`https://api.kannada-api.site/api/download/ytmp4?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.akuari.my.id/downloader/yt2?link=${video.url}`)).data.mp4,
             async () => (await axios.get(`https://api.betabotz.eu.org/api/download/ytmp4?url=${video.url}&apikey=beta`)).data.result.url,
@@ -375,7 +349,6 @@ async function handleVideo(sock, from, text, isOwner) {
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/ytmp4?url=${video.url}&apikey=xyroinee`)).data.data.url,
             async () => (await axios.get(`https://api.neoxr.eu/api/youtube?url=${video.url}&type=video&quality=720p&apikey=mc4`)).data.data.url,
             async () => (await axios.get(`https://api.rose-life.my.id/downloader/ytmp4?url=${video.url}`)).data.result.url,
-            // --- Batch 3 ---
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/ytmp4?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.widipe.com.pl/download/ytdl?url=${video.url}`)).data.result?.mp4,
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/ytmp4?url=${video.url}`)).data.data?.dl,
@@ -386,7 +359,6 @@ async function handleVideo(sock, from, text, isOwner) {
             async () => (await axios.get(`https://api.dreaded.site/api/ytdl/video?url=${video.url}`)).data.result?.downloadUrl,
             async () => (await axios.get(`https://api.kalilinux.my.id/download/ytmp4?url=${video.url}`)).data.result?.url,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/ytmp4?url=${video.url}`)).data.result,
-            // --- Batch 4 ---
             async () => (await axios.get(`https://api.kannada-api.site/api/download/ytmp4?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.akuari.my.id/downloader/yt2?link=${video.url}`)).data.mp4,
             async () => (await axios.get(`https://api.betabotz.eu.org/api/download/ytmp4?url=${video.url}&apikey=beta`)).data.result.url,
@@ -397,7 +369,6 @@ async function handleVideo(sock, from, text, isOwner) {
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/ytmp4?url=${video.url}&apikey=xyroinee`)).data.data.url,
             async () => (await axios.get(`https://api.neoxr.eu/api/youtube?url=${video.url}&type=video&quality=720p&apikey=mc4`)).data.data.url,
             async () => (await axios.get(`https://api.rose-life.my.id/downloader/ytmp4?url=${video.url}`)).data.result.url,
-             // --- Batch 5 ---
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/ytmp4?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.widipe.com.pl/download/ytdl?url=${video.url}`)).data.result?.mp4,
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/ytmp4?url=${video.url}`)).data.data?.dl,
@@ -408,7 +379,6 @@ async function handleVideo(sock, from, text, isOwner) {
             async () => (await axios.get(`https://api.dreaded.site/api/ytdl/video?url=${video.url}`)).data.result?.downloadUrl,
             async () => (await axios.get(`https://api.kalilinux.my.id/download/ytmp4?url=${video.url}`)).data.result?.url,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/ytmp4?url=${video.url}`)).data.result,
-            // --- Batch 6 ---
             async () => (await axios.get(`https://api.kannada-api.site/api/download/ytmp4?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.akuari.my.id/downloader/yt2?link=${video.url}`)).data.mp4,
             async () => (await axios.get(`https://api.betabotz.eu.org/api/download/ytmp4?url=${video.url}&apikey=beta`)).data.result.url,
@@ -419,7 +389,6 @@ async function handleVideo(sock, from, text, isOwner) {
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/ytmp4?url=${video.url}&apikey=xyroinee`)).data.data.url,
             async () => (await axios.get(`https://api.neoxr.eu/api/youtube?url=${video.url}&type=video&quality=720p&apikey=mc4`)).data.data.url,
             async () => (await axios.get(`https://api.rose-life.my.id/downloader/ytmp4?url=${video.url}`)).data.result.url,
-             // --- Batch 7 ---
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/ytmp4?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.widipe.com.pl/download/ytdl?url=${video.url}`)).data.result?.mp4,
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/ytmp4?url=${video.url}`)).data.data?.dl,
@@ -430,7 +399,6 @@ async function handleVideo(sock, from, text, isOwner) {
             async () => (await axios.get(`https://api.dreaded.site/api/ytdl/video?url=${video.url}`)).data.result?.downloadUrl,
             async () => (await axios.get(`https://api.kalilinux.my.id/download/ytmp4?url=${video.url}`)).data.result?.url,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/ytmp4?url=${video.url}`)).data.result,
-            // --- Batch 8 ---
             async () => (await axios.get(`https://api.kannada-api.site/api/download/ytmp4?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.akuari.my.id/downloader/yt2?link=${video.url}`)).data.mp4,
             async () => (await axios.get(`https://api.betabotz.eu.org/api/download/ytmp4?url=${video.url}&apikey=beta`)).data.result.url,
@@ -441,7 +409,6 @@ async function handleVideo(sock, from, text, isOwner) {
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/ytmp4?url=${video.url}&apikey=xyroinee`)).data.data.url,
             async () => (await axios.get(`https://api.neoxr.eu/api/youtube?url=${video.url}&type=video&quality=720p&apikey=mc4`)).data.data.url,
             async () => (await axios.get(`https://api.rose-life.my.id/downloader/ytmp4?url=${video.url}`)).data.result.url,
-             // --- Batch 9 ---
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/ytmp4?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.widipe.com.pl/download/ytdl?url=${video.url}`)).data.result?.mp4,
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/ytmp4?url=${video.url}`)).data.data?.dl,
@@ -452,7 +419,6 @@ async function handleVideo(sock, from, text, isOwner) {
             async () => (await axios.get(`https://api.dreaded.site/api/ytdl/video?url=${video.url}`)).data.result?.downloadUrl,
             async () => (await axios.get(`https://api.kalilinux.my.id/download/ytmp4?url=${video.url}`)).data.result?.url,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/ytmp4?url=${video.url}`)).data.result,
-            // --- Batch 10 ---
             async () => (await axios.get(`https://api.kannada-api.site/api/download/ytmp4?url=${video.url}`)).data.url,
             async () => (await axios.get(`https://api.akuari.my.id/downloader/yt2?link=${video.url}`)).data.mp4,
             async () => (await axios.get(`https://api.betabotz.eu.org/api/download/ytmp4?url=${video.url}&apikey=beta`)).data.result.url,
@@ -467,7 +433,6 @@ async function handleVideo(sock, from, text, isOwner) {
 
 
         let success = false;
-        // handleVideo ඇතුලේ තියෙන Loop එක මෙහෙම වෙනස් කරන්න 👇
         for (let i = 0; i < apis.length; i++) {
             try {
                 const dlUrl = await apis[i]();
@@ -475,9 +440,8 @@ async function handleVideo(sock, from, text, isOwner) {
                     await downloadWithProgress(dlUrl, filePath, sock, from, initMsg, video.title);
                     
                     if (isValidFile(filePath)) {
-                        success = true; // ✅ ෆයිල් එක හරි
+                        success = true;
 
-                        // 📨 මැසේජ් යවන එක වෙනම Try එකක් ඇතුලට (Safe Sending)
                         try {
                             await sock.sendMessage(from, { image: { url: video.thumbnail }, caption: `✅ *Video Ready:*\n${video.title}` });
                             await sock.sendMessage(from, { video: { url: filePath }, caption: `${video.title}${CONFIG.FOOTER}`, mimetype: 'video/mp4' });
@@ -485,7 +449,7 @@ async function handleVideo(sock, from, text, isOwner) {
                              console.log("⚠️ Media Sending Error (Video):", sendErr.message);
                         }
 
-                        break; // 🛑 අනිවාර්යයෙන්ම Loop එක කඩනවා
+                        break;
                     }
                 }
             } catch (e) {}
@@ -496,23 +460,18 @@ async function handleVideo(sock, from, text, isOwner) {
     } catch (e) { await sock.sendMessage(from, { text: "❌ Error: " + e.message, edit: initMsg.key }); }
 }
 
-//============================================================
 // 📱 3. TIKTOK DOWNLOADER (FIXED)
-// ============================================================
 async function downloadTikTok(url, sock, from) {
-    // 1. මුලින්ම Checking මැසේජ් එක දානවා
     const initMsg = await sock.sendMessage(from, { text: "⬇️ TikTok: Checking Cache..." });
 
     try {
         const tikUrl = url.match(/https?:\/\/[^\s]+/)?.[0];
         if(!tikUrl) return;
 
-        // Save Path හදාගැනීම
         const id = tikUrl.split('/').pop().split('?')[0] || Date.now();
         const fileName = `tiktok_${id}.mp4`;
         const filePath = path.join(CONFIG.FILES.videoCacheDir, fileName);
 
-        // Check Cache (කලින් බාපු එකක්ද?)
         if(isValidFile(filePath)) {
              await sock.sendMessage(from, { text: "⬇️ Found in Cache! Uploading...", edit: initMsg.key });
              await sock.sendMessage(from, { video: { url: filePath }, caption: `🎥 TikTok (Cached)${CONFIG.FOOTER}`, mimetype: 'video/mp4' });
@@ -521,9 +480,7 @@ async function downloadTikTok(url, sock, from) {
 
         await sock.sendMessage(from, { text: "⬇️ TikTok Found\n⏳ Calculating Time...\nConnecting to Servers...", edit: initMsg.key });
         
-        // 🔥 FIX 1: නම 'apis' ලෙස වෙනස් කළා (Loop එකට ගැලපෙන්න)
         const apis = [
-            // --- Set 1 ---
             async () => (await axios.post('https://www.tikwm.com/api/', { url: tikUrl })).data.data?.play,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/tiktok?url=${tikUrl}`)).data.data?.play,
             async () => (await axios.get(`https://api.agatz.xyz/api/tiktok?url=${tikUrl}`)).data.data?.data?.[0]?.url,
@@ -538,7 +495,6 @@ async function downloadTikTok(url, sock, from) {
             async () => (await axios.get(`https://api.botcahx.eu.org/api/dowloader/tiktok?url=${tikUrl}&apikey=Admin`)).data.result.video,
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/tiktok?url=${tikUrl}&apikey=xyroinee`)).data.data.video,
             async () => (await axios.get(`https://api.neoxr.eu/api/tiktok?url=${tikUrl}&apikey=mc4`)).data.data.video,
-            // --- Set 2 ---
             async () => (await axios.post('https://www.tikwm.com/api/', { url: tikUrl })).data.data?.play,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/tiktok?url=${tikUrl}`)).data.data?.play,
             async () => (await axios.get(`https://api.agatz.xyz/api/tiktok?url=${tikUrl}`)).data.data?.data?.[0]?.url,
@@ -553,7 +509,6 @@ async function downloadTikTok(url, sock, from) {
             async () => (await axios.get(`https://api.botcahx.eu.org/api/dowloader/tiktok?url=${tikUrl}&apikey=Admin`)).data.result.video,
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/tiktok?url=${tikUrl}&apikey=xyroinee`)).data.data.video,
             async () => (await axios.get(`https://api.neoxr.eu/api/tiktok?url=${tikUrl}&apikey=mc4`)).data.data.video,
-            // --- Set 3 ---
             async () => (await axios.post('https://www.tikwm.com/api/', { url: tikUrl })).data.data?.play,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/tiktok?url=${tikUrl}`)).data.data?.play,
             async () => (await axios.get(`https://api.agatz.xyz/api/tiktok?url=${tikUrl}`)).data.data?.data?.[0]?.url,
@@ -568,7 +523,6 @@ async function downloadTikTok(url, sock, from) {
             async () => (await axios.get(`https://api.botcahx.eu.org/api/dowloader/tiktok?url=${tikUrl}&apikey=Admin`)).data.result.video,
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/tiktok?url=${tikUrl}&apikey=xyroinee`)).data.data.video,
             async () => (await axios.get(`https://api.neoxr.eu/api/tiktok?url=${tikUrl}&apikey=mc4`)).data.data.video,
-            // --- Set 4 ---
             async () => (await axios.post('https://www.tikwm.com/api/', { url: tikUrl })).data.data?.play,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/tiktok?url=${tikUrl}`)).data.data?.play,
             async () => (await axios.get(`https://api.agatz.xyz/api/tiktok?url=${tikUrl}`)).data.data?.data?.[0]?.url,
@@ -583,7 +537,6 @@ async function downloadTikTok(url, sock, from) {
             async () => (await axios.get(`https://api.botcahx.eu.org/api/dowloader/tiktok?url=${tikUrl}&apikey=Admin`)).data.result.video,
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/tiktok?url=${tikUrl}&apikey=xyroinee`)).data.data.video,
             async () => (await axios.get(`https://api.neoxr.eu/api/tiktok?url=${tikUrl}&apikey=mc4`)).data.data.video,
-            // --- Set 5 ---
             async () => (await axios.post('https://www.tikwm.com/api/', { url: tikUrl })).data.data?.play,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/tiktok?url=${tikUrl}`)).data.data?.play,
             async () => (await axios.get(`https://api.agatz.xyz/api/tiktok?url=${tikUrl}`)).data.data?.data?.[0]?.url,
@@ -598,7 +551,6 @@ async function downloadTikTok(url, sock, from) {
             async () => (await axios.get(`https://api.botcahx.eu.org/api/dowloader/tiktok?url=${tikUrl}&apikey=Admin`)).data.result.video,
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/tiktok?url=${tikUrl}&apikey=xyroinee`)).data.data.video,
             async () => (await axios.get(`https://api.neoxr.eu/api/tiktok?url=${tikUrl}&apikey=mc4`)).data.data.video,
-            // --- Set 6 ---
             async () => (await axios.post('https://www.tikwm.com/api/', { url: tikUrl })).data.data?.play,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/tiktok?url=${tikUrl}`)).data.data?.play,
             async () => (await axios.get(`https://api.agatz.xyz/api/tiktok?url=${tikUrl}`)).data.data?.data?.[0]?.url,
@@ -613,7 +565,6 @@ async function downloadTikTok(url, sock, from) {
             async () => (await axios.get(`https://api.botcahx.eu.org/api/dowloader/tiktok?url=${tikUrl}&apikey=Admin`)).data.result.video,
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/tiktok?url=${tikUrl}&apikey=xyroinee`)).data.data.video,
             async () => (await axios.get(`https://api.neoxr.eu/api/tiktok?url=${tikUrl}&apikey=mc4`)).data.data.video,
-            // --- Set 7 ---
             async () => (await axios.post('https://www.tikwm.com/api/', { url: tikUrl })).data.data?.play,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/tiktok?url=${tikUrl}`)).data.data?.play,
             async () => (await axios.get(`https://api.agatz.xyz/api/tiktok?url=${tikUrl}`)).data.data?.data?.[0]?.url,
@@ -628,7 +579,6 @@ async function downloadTikTok(url, sock, from) {
             async () => (await axios.get(`https://api.botcahx.eu.org/api/dowloader/tiktok?url=${tikUrl}&apikey=Admin`)).data.result.video,
             async () => (await axios.get(`https://api.xyroinee.xyz/api/downloader/tiktok?url=${tikUrl}&apikey=xyroinee`)).data.data.video,
             async () => (await axios.get(`https://api.neoxr.eu/api/tiktok?url=${tikUrl}&apikey=mc4`)).data.data.video,
-            // --- Set 8 (To reach 100) ---
              async () => (await axios.post('https://www.tikwm.com/api/', { url: tikUrl })).data.data?.play,
              async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/tiktok?url=${tikUrl}`)).data.data?.play
         ];
@@ -641,7 +591,6 @@ async function downloadTikTok(url, sock, from) {
                 const videoUrl = await apis[i]();
                 
                 if (videoUrl) {
-                    // Download Helper Function එක
                     await downloadWithProgress(videoUrl, filePath, sock, from, initMsg, "TikTok Video");
                     
                     if (isValidFile(filePath)) {
@@ -654,11 +603,10 @@ async function downloadTikTok(url, sock, from) {
                             console.log("⚠️ TikTok Send Error:", sendErr.message);
                         }
 
-                        break; // 🛑 හරි ගියොත් Loop එක නවත්වනවා
+                        break;
                     }
                 }
             } catch (e) {
-                // එක Server එකක් වැඩ නැත්නම් අනිත් එකට යනවා
                 // console.log("Server Fail, Trying Next...");
             }
         }
@@ -666,14 +614,11 @@ async function downloadTikTok(url, sock, from) {
         if(!success) await sock.sendMessage(from, { text: "❌ TikTok Failed (All Servers Busy).", edit: initMsg.key });
 
     } catch(e) { 
-        // 🔥 FIX 2: Logger වෙනුවට console.log දැම්මා
         console.log("TikTok Error: " + e.message); 
         await sock.sendMessage(from, { text: "❌ Error: " + e.message, edit: initMsg.key });
     }
 }
-// ============================================================
 // 📘 4. FB DOWNLOADER (FIXED VARIABLES)
-// ============================================================
 async function downloadFB(url, sock, from) {
     const initMsg = await sock.sendMessage(from, { text: "📘 FB: Initializing..." });
     try {
@@ -687,7 +632,6 @@ async function downloadFB(url, sock, from) {
 
        // 🔥 100 EXPLICIT SERVER LINES
         const apis = [
-            // --- Set 1 ---
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/fbdl?url=${fbUrl}`)).data.data?.[0]?.url,
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/facebook?url=${fbUrl}`)).data.data?.urls?.[0]?.url,
             async () => (await axios.get(`https://api.agatz.xyz/api/facebook?url=${fbUrl}`)).data.data?.data?.[0]?.url,
@@ -708,7 +652,6 @@ async function downloadFB(url, sock, from) {
         let success = false;
         
         // Loop uses 'apis'
-        // downloadFB එකේ Loop එක:
         for (let i = 0; i < apis.length; i++) {
             try {
                 const dlUrl = await apis[i]();
@@ -724,7 +667,7 @@ async function downloadFB(url, sock, from) {
                             console.log("⚠️ FB Send Error:", sendErr.message);
                         }
 
-                        break; // 🛑 Loop එක කඩනවා
+                        break;
                     }
                 }
             } catch (e) {}
@@ -736,9 +679,7 @@ async function downloadFB(url, sock, from) {
         await sock.sendMessage(from, { text: "❌ Error: " + e.message, edit: initMsg.key });
     }
 }
-// ============================================================
 // 🎵 5. SPOTIFY DOWNLOADER (FIXED VARIABLES)
-// ============================================================
 async function downloadSpotify(url, sock, from) {
     const initMsg = await sock.sendMessage(from, { text: "🎵 Spotify: Checking Cache..." });
     try {
@@ -747,7 +688,6 @@ async function downloadSpotify(url, sock, from) {
         const filePath = path.join(CONFIG.FILES.songCacheDir, fileName);
 
        const apis = [
-            // --- Batch 1 ---
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/spotify?url=${spotUrl}`)).data.data,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/spotify?url=${spotUrl}`)).data,
             async () => (await axios.get(`https://api.davidcyriltech.my.id/download/spotify?url=${spotUrl}`)).data.result,
@@ -758,7 +698,6 @@ async function downloadSpotify(url, sock, from) {
             async () => (await axios.get(`https://api.kalilinux.my.id/download/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.dreaded.site/api/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/spotify?url=${spotUrl}`)).data.result,
-            // --- Batch 2 ---
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/spotify?url=${spotUrl}`)).data.data,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/spotify?url=${spotUrl}`)).data,
             async () => (await axios.get(`https://api.davidcyriltech.my.id/download/spotify?url=${spotUrl}`)).data.result,
@@ -769,7 +708,6 @@ async function downloadSpotify(url, sock, from) {
             async () => (await axios.get(`https://api.kalilinux.my.id/download/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.dreaded.site/api/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/spotify?url=${spotUrl}`)).data.result,
-            // --- Batch 3 ---
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/spotify?url=${spotUrl}`)).data.data,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/spotify?url=${spotUrl}`)).data,
             async () => (await axios.get(`https://api.davidcyriltech.my.id/download/spotify?url=${spotUrl}`)).data.result,
@@ -780,7 +718,6 @@ async function downloadSpotify(url, sock, from) {
             async () => (await axios.get(`https://api.kalilinux.my.id/download/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.dreaded.site/api/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/spotify?url=${spotUrl}`)).data.result,
-             // --- Batch 4 ---
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/spotify?url=${spotUrl}`)).data.data,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/spotify?url=${spotUrl}`)).data,
             async () => (await axios.get(`https://api.davidcyriltech.my.id/download/spotify?url=${spotUrl}`)).data.result,
@@ -791,7 +728,6 @@ async function downloadSpotify(url, sock, from) {
             async () => (await axios.get(`https://api.kalilinux.my.id/download/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.dreaded.site/api/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/spotify?url=${spotUrl}`)).data.result,
-            // --- Batch 5 ---
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/spotify?url=${spotUrl}`)).data.data,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/spotify?url=${spotUrl}`)).data,
             async () => (await axios.get(`https://api.davidcyriltech.my.id/download/spotify?url=${spotUrl}`)).data.result,
@@ -802,7 +738,6 @@ async function downloadSpotify(url, sock, from) {
             async () => (await axios.get(`https://api.kalilinux.my.id/download/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.dreaded.site/api/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/spotify?url=${spotUrl}`)).data.result,
-            // --- Batch 6 ---
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/spotify?url=${spotUrl}`)).data.data,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/spotify?url=${spotUrl}`)).data,
             async () => (await axios.get(`https://api.davidcyriltech.my.id/download/spotify?url=${spotUrl}`)).data.result,
@@ -813,7 +748,6 @@ async function downloadSpotify(url, sock, from) {
             async () => (await axios.get(`https://api.kalilinux.my.id/download/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.dreaded.site/api/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/spotify?url=${spotUrl}`)).data.result,
-            // --- Batch 7 ---
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/spotify?url=${spotUrl}`)).data.data,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/spotify?url=${spotUrl}`)).data,
             async () => (await axios.get(`https://api.davidcyriltech.my.id/download/spotify?url=${spotUrl}`)).data.result,
@@ -824,7 +758,6 @@ async function downloadSpotify(url, sock, from) {
             async () => (await axios.get(`https://api.kalilinux.my.id/download/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.dreaded.site/api/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/spotify?url=${spotUrl}`)).data.result,
-            // --- Batch 8 ---
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/spotify?url=${spotUrl}`)).data.data,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/spotify?url=${spotUrl}`)).data,
             async () => (await axios.get(`https://api.davidcyriltech.my.id/download/spotify?url=${spotUrl}`)).data.result,
@@ -835,7 +768,6 @@ async function downloadSpotify(url, sock, from) {
             async () => (await axios.get(`https://api.kalilinux.my.id/download/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.dreaded.site/api/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/spotify?url=${spotUrl}`)).data.result,
-            // --- Batch 9 ---
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/spotify?url=${spotUrl}`)).data.data,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/spotify?url=${spotUrl}`)).data,
             async () => (await axios.get(`https://api.davidcyriltech.my.id/download/spotify?url=${spotUrl}`)).data.result,
@@ -846,7 +778,6 @@ async function downloadSpotify(url, sock, from) {
             async () => (await axios.get(`https://api.kalilinux.my.id/download/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.dreaded.site/api/spotify?url=${spotUrl}`)).data.result,
             async () => (await axios.get(`https://api.yanzbotz.my.id/api/downloader/spotify?url=${spotUrl}`)).data.result,
-             // --- Batch 10 ---
             async () => (await axios.get(`https://api.siputzx.my.id/api/d/spotify?url=${spotUrl}`)).data.data,
             async () => (await axios.get(`https://api.ryzendesu.vip/api/downloader/spotify?url=${spotUrl}`)).data,
             async () => (await axios.get(`https://api.davidcyriltech.my.id/download/spotify?url=${spotUrl}`)).data.result,
@@ -860,7 +791,6 @@ async function downloadSpotify(url, sock, from) {
         ];
 
         let success = false;
-        // downloadSpotify එකේ Loop එක:
         for (let i = 0; i < apis.length; i++) {
             try {
                 const data = await apis[i]();
@@ -877,7 +807,7 @@ async function downloadSpotify(url, sock, from) {
                              console.log("⚠️ Spotify Send Error:", sendErr.message);
                          }
 
-                         break; // 🛑 Loop එක කඩනවා
+                         break;
                     }
                 }
             } catch (e) {}
@@ -887,9 +817,7 @@ async function downloadSpotify(url, sock, from) {
     } catch (e) { Logger.log(e.message); }
 }
 
-// ============================================================
 // 🌤️ HELPER: WEATHER CODE DECODER
-// ============================================================
 function getWeatherDescription(code) {
     const codes = {
         0: "Clear sky ☀️", 1: "Mainly clear 🌤️", 2: "Partly cloudy ⛅", 3: "Overcast ☁️",
@@ -902,9 +830,7 @@ function getWeatherDescription(code) {
     return codes[code] || "Variable Weather 🌤️";
 }
 
-// ============================================================
 // 🌤️ 6. WEATHER (20 SERVER LIST)
-// ============================================================
 async function handleWeather(sock, from, text) {
     const city = text.replace(/^\.weather\s*/i, "").replace("weather", "").trim();
     if (!city) return sock.sendMessage(from, { text: "❌ නගරයේ නම එවන්න (උදා: .weather Colombo)" });
@@ -913,7 +839,6 @@ async function handleWeather(sock, from, text) {
 
     // 🔥 SERVER LIST (20 PROVIDERS/METHODS)
     const providers = [
-        // --- 1. OPENWEATHERMAP (Standard) ---
         async () => {
             const key = "060a6bcfa19809c2cd4d97a212b19273"; 
             const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${key}&units=metric`;
@@ -922,7 +847,6 @@ async function handleWeather(sock, from, text) {
             return `🌤️ *WEATHER REPORT (Server 1)*\n\n🌍 ${w.name}, ${w.sys.country}\n🌡️ Temp: ${w.main.temp}°C\n🤔 Feels: ${w.main.feels_like}°C\n☁️ Sky: ${w.weather[0].description}\n💧 Hum: ${w.main.humidity}%\n💨 Wind: ${w.wind.speed} m/s\n${CONFIG.FOOTER}`;
         },
 
-        // --- 2. OPEN-METEO (Current) ---
         async () => {
             const geo = await axios.get(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&format=json`, { timeout: 4000 });
             const { latitude, longitude, name, country } = geo.data.results[0];
@@ -930,16 +854,13 @@ async function handleWeather(sock, from, text) {
             return `🌤️ *OPEN-METEO (Server 2)*\n\n📍 ${name}, ${country}\n🌡️ Temp: ${w.data.current.temperature_2m}°C\n☁️ Cond: ${getWeatherDescription(w.data.current.weather_code)}\n💨 Wind: ${w.data.current.wind_speed_10m} km/h\n${CONFIG.FOOTER}`;
         },
 
-        // --- 3. WTTR.IN (Visual Format) ---
         async () => (await axios.get(`https://wttr.in/${city}?format=3`, { timeout: 5000 })).data + CONFIG.FOOTER,
 
-        // --- 4. GOWEATHER (Simple) ---
         async () => {
             const res = await axios.get(`https://goweather.herokuapp.com/weather/${city}`, { timeout: 5000 });
             return `🌤️ *GoWeather (Server 4)*\n📍 ${city}\n🌡️ ${res.data.temperature}\n💨 ${res.data.wind}\n☁️ ${res.data.description}\n${CONFIG.FOOTER}`;
         },
 
-        // --- 5. 7TIMER (Civil Light) ---
         async () => {
             const geo = await axios.get(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&format=json`, { timeout: 4000 });
             const { latitude, longitude } = geo.data.results[0];
@@ -949,7 +870,6 @@ async function handleWeather(sock, from, text) {
             return `🌤️ *7Timer (Server 5)*\n📍 ${city}\n🌡️ Temp: ${temp}°C\n☁️ Cond: ${weather}\n${CONFIG.FOOTER}`;
         },
 
-        // --- 6-15. WTTR.IN VARIATIONS (Different Formats) ---
         async () => (await axios.get(`https://wttr.in/${city}?format=4`, { timeout: 5000 })).data + CONFIG.FOOTER, // One line
         async () => "🌤️ " + (await axios.get(`https://wttr.in/${city}?format=%l:+%c+%t`, { timeout: 5000 })).data + CONFIG.FOOTER,
         async () => "🌤️ " + (await axios.get(`https://wttr.in/${city}?format=%C+%t+%w`, { timeout: 5000 })).data + CONFIG.FOOTER,
@@ -961,7 +881,6 @@ async function handleWeather(sock, from, text) {
         async () => (await axios.get(`https://wttr.in/${city}?format=1`, { timeout: 5000 })).data + CONFIG.FOOTER,
         async () => (await axios.get(`https://wttr.in/${city}?format=2`, { timeout: 5000 })).data + CONFIG.FOOTER,
 
-        // --- 16-18. OPEN-METEO VARIATIONS (Different Data Points) ---
         async () => {
             const geo = await axios.get(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&format=json`);
             const { latitude, longitude } = geo.data.results[0];
@@ -981,7 +900,6 @@ async function handleWeather(sock, from, text) {
             return `🌤️ *Today's Range (Server 18)*\n📍 ${city}\n🔺 Max: ${w.data.daily.temperature_2m_max[0]}°C\n🔻 Min: ${w.data.daily.temperature_2m_min[0]}°C\n${CONFIG.FOOTER}`;
         },
 
-        // --- 19-20. OPENWEATHERMAP VARIATIONS ---
         async () => {
             const key = "060a6bcfa19809c2cd4d97a212b19273"; 
             const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${key}&units=imperial`; // Imperial units (Fahrenheit)
@@ -998,7 +916,6 @@ async function handleWeather(sock, from, text) {
 
     // LOOP THROUGH 20 SERVERS
     let success = false;
-   // handleWeather එකේ Loop එක:
     for (let i = 0; i < providers.length; i++) {
         try {
             const reply = await providers[i]();
@@ -1011,7 +928,7 @@ async function handleWeather(sock, from, text) {
                     console.log("⚠️ Weather Send Error:", sendErr.message);
                 }
                 
-                if (success) break; // 🛑 මැසේජ් එක ගියා නම් විතරක් නවතිනවා
+                if (success) break;
             }
         } catch (e) {}
     
